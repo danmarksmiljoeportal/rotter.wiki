@@ -43,3 +43,27 @@ In the following, we will present a general idea on the roles that exist and wha
 
 # Service Operations Common Rules - All Methods
 Service Operations all follow the same process in terms of authentication, authorisation and error handling.
+![Service Operations](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/image1.png)
+
+General Error Messages:
+* Missing Roles: When the roles needed for the service operation are missing
+* Missing CVR: SAML token does not contain the CVR 
+* Unknown CVR: SAML token contains the CVR but does not exist in Myndighed or Bekaempelsesfirm
+* Database Error 
+
+Error Handling:
+* In case of error the client has no other responsibilities. 
+
+Security
+* Access to the method, operations done using the method, as well as data returned from the method will be dependent on the roles that the user has (based on claims) as well as the organization he belongs to. The rules for access are set up in a configuration file for the service. 
+* The calling application must - before using this method - have retrieved a SAML token  
+
+Service Offering
+* The service is offered by DMP to be used within environmental administration of Municipalities and the Ministry of Environment.
+
+Service Quality
+* One response is delivered to the client.
+
+Call Method Category
+* The method is Idempotent. The method can be called with the same parameters multiple times. Only the log system will be updated. 
+
