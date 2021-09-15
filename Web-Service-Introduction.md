@@ -23,3 +23,20 @@ The Rottehullet Web Site and Bekæmper Sites use the same web service, so with a
 > Demo: https://rottehullet.demo.miljoeportal.dk/ and https://bekaemper.demo.miljoeportal.dk
 
 > Production: https://rottehullet.miljoeportal.dk/ and https://bekaemper.miljoeportal.dk
+
+# Roles
+From the Identity Provider, each user will be issued a Claims Based Token. Within this token is a Claim Type with Roles that define the type of access that a user will get in the Web Service. Restrictions apply to how methods can be used as well as what response objects will be returned, given the roles that a user has.
+
+Any user wanting to use any method in the Web Service must have at least access to one role.
+
+In the following, we will present a general idea on the roles that exist and what they are used for.
+
+|Role|Description|
+|--|--|
+|miljoe_rottedata_indberetningsdata_skriv_stat|This role is granted to stakeholders with MST who needs extensive data insight.|
+|miljoe_rottedata_indberetningsdata_administration_skriv_stat |This role is granted to IT-administrator with MST who needs top level access to manage all data. |
+|miljoe_rottedata_administrationsdata_skriv_kom |This role is granted to municipality employees tasked with day to day handling of Rotteanmeldelser and Sikringsordninger.|
+|miljoe_rottedata_administrationsdata_administration_skriv_kom|This role is granted to municipality employees tasked with the right to manage rat related data and information including the yearly reports (Indberetning).|
+|miljoe_rottedata_indberetningsdata_laes_dmpsupport |This role is granted to DMP supporters. It gives them the right to view data but not change any data. |
+|miljoe_rottedata_bekaempelsesfirmadata_skriv_bekaempelsesfirma|This role grants employees working at Bekæmpelsesfirma the right to manage their companies Rotteanmeldelser and Sikringsordning.|
+|miljoe_rottedata_skriv_R2bekaemper|This role grants R2 Bekæmpere the right to create Rotteanmeldelser on their own Properties.|
