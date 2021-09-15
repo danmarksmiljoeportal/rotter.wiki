@@ -40,3 +40,6 @@ In the following, we will present a general idea on the roles that exist and wha
 |miljoe_rottedata_indberetningsdata_laes_dmpsupport |This role is granted to DMP supporters. It gives them the right to view data but not change any data. |
 |miljoe_rottedata_bekaempelsesfirmadata_skriv_bekaempelsesfirma|This role grants employees working at Bekæmpelsesfirma the right to manage their companies Rotteanmeldelser and Sikringsordning.|
 |miljoe_rottedata_skriv_R2bekaemper|This role grants R2 Bekæmpere the right to create Rotteanmeldelser on their own Properties.|
+
+# Service Operations Common Rules - All Methods
+Service Operations all follow the same process in terms of authentication, authorisation and error handling.
