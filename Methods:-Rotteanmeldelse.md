@@ -278,12 +278,35 @@ Add Rotteanmeldelse’s documents to blob storage.
 **Output Object**
 |Properties|Type|Note|
 |--|--|--|
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
-||||
+|Id|Guid|Unique identifier|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message.<br>- Rotteanmeldelse Document Is Null: if requested document is null<br>- File Content Is Null: if file content in request is null|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: GetDocumentsByRotteanmeldelseId
+This method gets all documents’s content that belong to a specific Rotteanmeldelse.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Rotteanmeldelse that you want files from|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier of file|
+|Title|String|The name of the file|
+|FileName|String|The document’s name as identified in the UI.|
+|Extension|String|Type of file e.g. png, doc, ...|
+|Description|String|Description of file|
+|FileDateTime|Datetime|The date of the file|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
