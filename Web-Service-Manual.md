@@ -1,0 +1,1 @@
+The following guideline describes how to use methods for the Rotte Web Service Newest Release. Notice that there are a lot of methods in the web service, which are only used for administrative purposes and will not be used by external service providers. If you cannot find answers to your questions in the guideline, you can contact support at miljoeportal@miljoeportal.dk. 
