@@ -1,0 +1,69 @@
+The following page describes the different methods offered for read, edit, update and delete of Rotteanmeldelse
+
+# Method: UpdateRotteanmeldelse
+The UpdateRotteanmeldelse method will be used to both create and edit Rotteanmeldelse objects.
+
+**Business Rules**
+* If the identifier of the Rotteanmeldelse business object is set to GUID.EMPTY, then it means that the method will create a new Rotteanmeldelse. If the value is different from GUID.EMPTY, then the method will look to update an existing object. Whenever the method is used, the response will include the RotteanmeldelseID as well as ServiceResult. It is expected that applications using the web service will save the RotteanmeldelseID together with the object so as to later be able to update the object – as well as to ensure that the object was properly updated via the service.
+* Municipalities are required to send completed Rotteanmeldelse. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a “Afslutningsdato” as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to ekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
+* You cannot create more than one Rotteanmeldelse on the same address at the same time, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Same address is in the system interpreted as “adgangsadresse”, i.e. “Vejnavn”, “Husnr” and “Postnummer”. So generally, two apartments in the same building is interpreted as the same address. 
+* You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on the same address, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Logic being, that you need to reopen and continue the earlier one instead of making a new one.
+* Municipalities can add and update Rotteanmeldelse within their own borders.
+* Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to them. 
+* From Version 20.3 the users can specify not only the amount of poison that was used (brought out) to combat the rat occurrence, but also how much of this poison was brought back again after completion. From v21.1 this returned poison information will be required for each type of poison used.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|ID|GUID|Set to null when creating new Rotteanmeldelse<br>Set to existing Rotteanmeldelse GUID when updating Rotteanmeldelse
+|IsIndendoers|Bool|Proposed UI title: “Observationssted”<br>Displayed as two options in the UI<br>“Indendørs” (True)<br>“Udendørs” (False)|
+|RoegProeveForetaget|Bool|Whether a smoke test (“røgprøve”) was carried out for the Rotteanmeldelse. Not relevant for R2-bekæmpere.|
+|IngenRoegproeveAarsag|Object Reference|Only used when RoegProeveForetaget = FALSE.<br>The reason that no smoke test was carried out. Options presented as a single select dropdown. Retrieve the possible values using the method: ReadIngenRoegProeveAarsager|
+|BekaempelseForetaget|Bool|Whether extermination efforts were carried out. When values were not added for properties Giftanvendelses and Bekaempelsestypes, you will normally set this value to False. If these properties do have values, you will want to set this value to True.|
+|IngenBekaempelseAarsag|Object Reference|Only used when RoegProeveForetaget = FALSE.<br>The reason that no extermination effort was carried out. Options presented as a single select dropdown. Retrieve the possible values using the method:  ReadIngenBekaempelseAarsager|
+|BeboereInformeret|Bool|True if the residents of the Ejendom were informed of the extermination efforts.|
+|Anmeldelsesdato|Datetime|The date the rat sighting was first observed. Required value for all Rotteanmeldelse.|
+|Afslutningsdato|Datetime|The date the rat extermination effort was completed. This value can be null for Rotteanmeldelser from Bekæmpelsesfirmaer and R2-bekæmpere, since they are allowed to save draft or ongoing work. Municipalities must although always add this date since they are required to only commit Rotteanmeldelser that are completed.|
+|Position|Point {<br>X: double<br>Y: double<br>}|When the actual location where the extermination of the rat took place is different from the position of the Ejendom (as per the coordinates retrieved from DAWA), then Service Provider should insert the exact location values here.<br>Geospatial position identified by x and y coordinates.|
+|Koordinatsystem|Enum|Coordinate System identifies the system used to interpret the coordinates. Possible values are:<br>- 32632 - UTM 32N (ETRS89)<br>- 25832 - Standard (25832)<br>- 3857 - Web Marcator<br>- 4322 - Lat/lon (DD)|
+|Bemaerkning|String|Free text field for comments fromMunicipalities. Cannot be updated by Bekaempelsesfirma and Bekaemper. |
+|FBemaerkning|String|Free text field to be used for comments by Bekaempelsesfirma and Bekaemper. Can be updated by Municipalities.|
+|Dyr|GUID Array Reference|Set the type of animal sighting with this property. Retrieve the possible values using the method: ReadDyr|
+|HaandhaevelseGennemfoert|Bool|Is in UI known as “Håndhævelse gennemført”<br>When set to TRUE, the user will be able to and must give a value for {Paabudstypes} and {Haandhaevelsestype}.|
+|Haandhaevelsestype|Enum|Is now in UI known as “Håndhævelsestype”<br>When a reprimand was given by the municipality to the Bekæmpelsesfirma or R2-bekæmper. Must not be set or seen by Bekæmpelsesfirma or R2-bekæmper. Allowed values are:<br>- Henstilling<br>- Forvarsel om påbud<br>- Påbud<br>From Version 20.3, this field can only and must be given value when {HaandhaevelsesGennemfoert} is TRUE|
+|Paabudstypes|GUID Array Reference|Is now in UI known as “Håndhævelseskategorier”<br>When a reprimand of sorts was given by the municipality to the Bekæmpelsesfirma or R2-bekæmper. Must not be set or seen  by Bekæmpelsesfirma or R2-bekæmper. Retrieve the possible values using the method: ReadPaabudstyper<br>From Version 20.3, this field can only and must be given value when {HaandhaevelsesGennemfoert} is TRUE|
+|RotterObserverets|GUID Array Reference|The possible values to the question of what type of rat sighting there was. Retrieve the possible values using the method: ReadRotterObserveret|
+|Aarsags|GUID Array Reference|The probable reason that the rat problem occured. Retrieve the possible values using the method: ReadAarsager|
+|GiftAnvendelses {Gift Object}|Maengde: Double|Amount of poison used|
+|GiftAnvendelses {Gift Object}|Gift: GUID Reference|Poison used. Retrieve the possible values using the method: ReadGift |
+|GiftAnvendelses {Gift Object}|GiftType: GUID Reference|The categorization of the poison. Retrieve the possible values using the method: ReadGifttyper|
+|GiftAnvendelses {Gift Object}|Datetime: Dato|Date of use|
+|GiftReturned (Object)|Maengde: Double|Amount of poison returned|
+|GiftReturned (Object)|Gift: GUID Reference|Poison returned. Retrieve the possible values using the method: ReadGift |
+|GiftReturned (Object)|GiftType: GUID Reference|The categorization of the poison. Retrieve the possible values using the method: ReadGifttyper|
+|Opfoelgningsdatoer|Date Array|Past or future dates where the Rotteanmeldelse was visited or is planned to be visited again.|
+|Tilsyn|Object Array|Include Tilsyn input objects, if the Rotteanmeldelse was created in connection with a Tilsyn (kampagne).|
+|Bekaempelsesudfoerende|Enum|This value decides who the Rotteanmeldelse belongs to. Possible values are:<br>- “Kommunal bekæmpelse - bekæmpelsesfirma”<br>- “Kommunal bekæmpelse - eget personale”<br>- “Privat bekæmpelse (R1-autorisation)”<br>- “Privat bekæmpelse (R2-autorisation)”|
+|Bekaempelsesfirma|GUID Reference|The Bekæmpelsesfirma or R2-bekæmper responsible for the Rotteanmeldelse. Retrieve the possible values using the method: SearchBekaempelsesfirma|
+|Bekaemper|String|A rotteanmeldelse must always be tagged with either a value for Bekaemper (name) and/or autorisationsnummer. To learn more about autorisationsnummer, please contact https://mab.mst.dk/. |
+|Autorisationsnummer|String|_See above_|
+|DocumentToDelete|Array of GUIDs|Array of DocumentID that user wishes to remove/delete from this Rotteanmeldelse. Can only be done by using this property in this method.|
+|Ejendom {EjendomUpdate Object}|Ejendomsnummer: String|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
+|Ejendom {EjendomUpdate Object}|Vejnavn: String|The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
+|Ejendom {EjendomUpdate Object}|Vejkode: String|A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity.|
+|Ejendom {EjendomUpdate Object}|Husnr: String|The house number of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
+|Ejendom {EjendomUpdate Object}|Postnr: Int|The zip code of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
+|Ejendom {EjendomUpdate Object}|Ejendomstype2: Enum|Enum for type of “Ejendom” - is a required value but since it is a recently added Property, many older Ejendom objects will be missing this value. Possible values are:<br>- ”Tilsynspligtig ejendom”<br>- ”Beboelsesejendom”<br>- "Fødevarevirksomhed”<br>- ”Anden industri”<br>- ”Kommunal institution m.v.”<br>- ”Privat-, statslig- eller regional institution m.v.”<br>- ”Andet”|
+|Ejendom {EjendomUpdate Object}|Side: String|Typically used to state more detailed address information like apartment number. In Denmark, often in the format “2. tv.”|
+|Ejendom {EjendomUpdate Object}|Bemaerkninger: string|Free text field for comments|
+|Ejendom {EjendomUpdate Object}|MyndighedId: Object Reference|Retrieve the possible values using the method: ReadMyndigheder|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseID|GUID Reference|Identifier of a new created Rotteanmeldelse, so that Service Provider can update reference in own system.|
+|Success|String|Indicates if the request was a success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error messages.<br>- Cannot Update Deleted Rotteanmeldelse: User is trying to update a Rotteanmeldelse object where [Rotteanmeldelse].[IsDeleted]=1<br>- Illegal Myndighed Update (UPDATE CASE): IF user does NOT have the Web Service Right ”UpdateRotteanmeldelseAllMunicipalityRights” AND db value for existing [Ejendom].[ID_Myndighed] of the Rotteanmeldelse db record (not value of InputObject) being updated is NOT the same as in the users token, THEN user does not have the right to update the Rotteanmeldelse.<br>- Illegal Myndighed Update (GENERAL CASE): IF user does NOT have the Web Service Right ”UpdateRotteanmeldelseAllMunicipalityRights” AND attribute value for {Ejendom}.{MyndighedID} of the Rotteanmeldelse InputObject (not value of existing database record) is NOT the same as in the users token, THEN user does not have the right to update the Rotteanmeldelse.<br>- Year Already Closed Update: If attribute value {Rotteanmeldelse}.{Afslutningsdato} for the Myndighed of the Rotteanmeldelse being created/updated (see Myndighed via attribute {Ejendom}.{MyndighedID}) is in the same year and myn-dighed as an Indberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt)<br>- Year Already Closed Update (UPDATE CASE): If db value [Rotteanmeldelse].[Afslutningsdato] for the Myndighed of the Rotteanmeldelse being updated (see Myndighed via [Ejendom].[ID_Myndighed]) is in the same year and myndighed as an Indberetning (see year from column [Indberetning].[Aar] and Myn-dighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt)<br>- Use Of Inactive Field (GENERAL CASE): If any option from any of the metadata records are saved to the new Rotteanmeldelse object, where the metadata object is Inactive.<br>- Use Of Inactive Field (UPDATE CASE): If any option from any of the metadata records are saved to the new Rotteanmeldelse object, where the metadata object is Inactive AND the metadata object was not already chosen before update for the specific Rotteanmeldelse.<br>- Lack Required Fields: If any of the fields as specified in the description table for InputObject Rotteanmeldelse is missing, then give an error message as well as list the lacking field(s).<br>- Illegal Identifiers: Checks that all specified Foreign Keys are legal. Most properties are not required when chosen Dyr value is not “Rotte”.<br>- GiftReturned: From V20.3, the new GiftReturned object is offered with several validation rules:<br>-- There must never be GiftReturned objects with Gift/GiftType pair that does not exist in GiftAnvendelse<br>-- There must never be duplicate Gift/GiftType pairs in GiftReturned objects as each object should just return the total for each distinct pair.<br>-- There must never for any Gift/GiftType pair be returned a larger amount of poison that the total used for the same pair inGiftAnvendelse objects.<br>-- GiftReturned: From V21.1, the new GiftReturned object is always required if there is a similar (by distinct Gift/GiftType pair) GiftAnvendelses object as user must for each pair inform system how much poison was returned, even if the amount is 0.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
