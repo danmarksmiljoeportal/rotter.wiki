@@ -380,6 +380,47 @@ One of the new features of the system is that R2-bekæmpere can request municipa
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- Unknown Child Rotteanmeldelse: when requested child Rotteanmeldelse is not existed in DB<br>- Rotteanmeldelse Is Already A Parent Rotteanmeldelse: when the requested child Rotteanmeldelse is already parent of other Rotteanmeldelse<br>- Child Rotteanmeldelse Already Has Parent: when child Rotteanmeldelse already taken over<br>- Child Rotteanmeldelse Already Has Afslutningsdato: when child<br>- Rotteanmeldelse already specify the Afslutningsdato<br>- Child Rotteanmeldelse Is Deleted<br>- Child Rotteanmeldelse Is Not Belong To Current User: when the Bekaempelsesfirma or Myndighed of current user is not same as Child Rotteanmeldelse<br>- Parent Rotteanmeldelse Has Neither Bekaempelsesfirma or Myndighed: when the request does not contains the BekaempelsesfirmaId or MyndighedId<br>- Parent Rotteanmeldelse Has Bekaempelsesfirma and Myndighed: when request contains both MyndighedId and BekaempelsesfirmaId<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Unknown: when request Bekaempelsesfirma  is not exist in DB<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is R2<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Invalid: when the IsBekaempelsesfirma of Bekaempelsesfirma is false<br>- Myndighed Of Parent Rotteanmeldelse Is Unknown: when request Myndighed is not exists
-Parent Rotteanmeldelse Is Not From Child Rotteanmeldelse Myndighed: when requested Myndighed is not same as it child Rotteanmeldelse|
+|ErrorMessage|String|- General error message<br>- Unknown Child Rotteanmeldelse: when requested child Rotteanmeldelse is not existed in DB<br>- Rotteanmeldelse Is Already A Parent Rotteanmeldelse: when the requested child Rotteanmeldelse is already parent of other Rotteanmeldelse<br>- Child Rotteanmeldelse Already Has Parent: when child Rotteanmeldelse already taken over<br>- Child Rotteanmeldelse Already Has Afslutningsdato: when child<br>- Rotteanmeldelse already specify the Afslutningsdato<br>- Child Rotteanmeldelse Is Deleted<br>- Child Rotteanmeldelse Is Not Belong To Current User: when the Bekaempelsesfirma or Myndighed of current user is not same as Child Rotteanmeldelse<br>- Parent Rotteanmeldelse Has Neither Bekaempelsesfirma or Myndighed: when the request does not contains the BekaempelsesfirmaId or MyndighedId<br>- Parent Rotteanmeldelse Has Bekaempelsesfirma and Myndighed: when request contains both MyndighedId and BekaempelsesfirmaId<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Unknown: when request Bekaempelsesfirma  is not exist in DB<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is R2<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Invalid: when the IsBekaempelsesfirma of Bekaempelsesfirma is false<br>- Myndighed Of Parent Rotteanmeldelse Is Unknown: when request Myndighed is not exists<br>- Parent Rotteanmeldelse Is Not From Child Rotteanmeldelse Myndighed: when requested Myndighed is not same as it child Rotteanmeldelse|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: RejectParentRotteanmeldelse
+When R2-bekæmpere hand over a Rotteanmeldelse to either a municipality or a bekæmpelsesfirma, what in reality happens, is that a copy of that Rotteanmeldelse is created and assigned to the municipality or a bekæmpelsesfirma. Before they can start working on this new Rotteanmeldelse they although first need to accept or reject it. When rejecting it, the R2-bekæmper who gets it “returned” in fact just gets his earlier disabled Rotteanmeldelse activated again, while the new copy gets deleted.
+
+**Business Rules**
+* Only anmeldelse which are “parent” and have not yet been accepted or rejected can be used as input value for the method
+* Only municipalities and bekæmpelsesfirmaer can use this method.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|Id of the Rotteanmeldelse to reject. Must be one where NeedsAcceptance = TRUE.|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Current User Not Owned Rotteanmeldelse: when the request Rotteanmeldelse is not belong to the Bekaempelsesfirma or Mydighed of current user<br>- Rotteanmeldelse Has Been Accepted/Rejected: when the request Rotteanmeldelse has already been accepted or rejected|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors|
+
+# Method: AcceptParentRotteanmeldelse
+When R2-bekæmpere hand over a Rotteanmeldelse to either a municipality or a bekæmpelsesfirma, what in reality happens, is that a copy of the Rotteanmeldelse is created and assigned to the municipality or a bekæmpelsesfirma. Before they can start working on this new Rotteanmeldelse they although first need to accept or reject it. When accepting it, they can start working on it as any other Rotteanmeldelse.
+
+**Business Rules**
+* Only anmeldelse which are “parent” and have not yet been accepted or rejected can be used as input value for the method
+* Only municipalities and bekæmpelsesfirmaer can use this method.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Rotteanmeldelse that you want to accept taking over. Must be one where NeedsAcceptance = TRUE|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Current User Not Owned Rotteanmeldelse: when the request Rotteanmeldelse is not belong to the Bekaempelsesfirma or Mydighed of current user<br>- Rotteanmeldelse Has Been Accepted/Rejected: when the request Rotteanmeldelse has been accepted or rejected|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
