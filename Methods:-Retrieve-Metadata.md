@@ -355,3 +355,104 @@ This method returns the complete list of [Ejendomstype] records from the databas
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|General error message.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadGift
+This method returns the complete list of [Gift] records from the database.
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|CountUsage|Int|Is auto calculated attribute. It counts [GiftanvendelseRotteanmeldelse] and [GiftanvendelseBekaempelsesfirma] and [GiftAnvendelseKloak] records that contain the [ID_Gift]|
+|Styrke|Int|Strength of poison:<br>- 0: Weak<br>- 1: Average<br>- 2: Strong|
+|IsR2|Bool|If value is False, then the item cannot be selected by R2-bekæmpere. Generally, this applies to strong poisons, which R2-bekæmpere are not allowed to use.|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadRotterObserveret
+This method returns the complete list of [RotterObserveret] records from the database.
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|CountUsage|Int|Is an auto-calculated attribute that counts [RotteanmeldelseRotterObserveret] records that contain the [ID_RotterObserveret].|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadIngenRoegProeveAarsager
+This method returns the complete list of [IngenRoegProeveAarsag] records from the database.
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|CountUsage|Int|Number of times the option has been used in Rotteanmeldelse|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadAarsagTyper
+This method returns the complete list of [AarsagType] records from the database.
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|ID|Guid|Unique identifier|
+|Navn|String|Name of option|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
