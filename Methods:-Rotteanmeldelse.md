@@ -310,3 +310,76 @@ This method gets all documents’s content that belong to a specific Rotteanmeld
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|General error message.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: GetDocument
+This method is used to get a specific document’s content of a specific Rotteanmeldelse.
+
+**Business Rules**
+* RotteanmeldelseId and DocumentId are both required
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Rotteanmeldelse that you want a file from|
+|DocumentId|Guid|The specific file you want|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Content|Byte[]|The actual file|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- RotteanmeldelseId is empty<br>- DocumentId  is empty|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: GetDocumentInfo
+This method is used to get information of a document. Returned information is described in the output object.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier of file|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier of file|
+|Title|String|The name of the file|
+|FileName|String|The document’s name as identified in the UI.|
+|Extension|String|Type of file e.g. png, doc, ...|
+|Description|String|Description of file|
+|FileDateTime|Datetime|The date of the file|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: CreateParentRotteanmeldelse
+One of the new features of the system is that R2-bekæmpere can request municipalities or bekæmpelsesfirmaer to take over their Rotteanmeldelser. The slightly misleading name of this method (which could perhaps also have been called “DelegateRotteanmeldelse”) reveals that the act of redelegating an “anmeldelse” is done by creating a new one belonging to the entity to take it over. The reason for this is to “freeze” the history of what the R2-bekæmper already has done on the child Rotteanmeldelse. When the parent Rotteanmeldelse is created, a link between “child” and “parent” is maintained, which makes it possible to quickly know where to look up additional information. The “child” Rotteanmeldelse is seen as “disabled” and cannot be updated while it has a parent.
+
+**Business Rules**
+* Rotteanmeldelser can only be delegated to either a bekæmpelsesfirma OR the municipality where the address of the Rotteanmeldelse is in
+* Rotteanmeldelser which have an “afslutningsdato” cannot be delegated
+* Only R2-bekæmpere can delegate
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Id of the “anmeldelse” that R2-bekæmper wishes to be taken over.|
+|MyndighedId|Object Reference|Retrieve the possible values using the method: ReadMyndigheder|
+|BekaempelsesfirmaId|Object Reference|The bekæmpelsesfirma that the R2-bekæmper wishes takes over the Rotteanmeldelse. Retrieve the possible values using the method: SearchBekaempelsesfirma|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Unknown Child Rotteanmeldelse: when requested child Rotteanmeldelse is not existed in DB<br>- Rotteanmeldelse Is Already A Parent Rotteanmeldelse: when the requested child Rotteanmeldelse is already parent of other Rotteanmeldelse<br>- Child Rotteanmeldelse Already Has Parent: when child Rotteanmeldelse already taken over<br>- Child Rotteanmeldelse Already Has Afslutningsdato: when child<br>- Rotteanmeldelse already specify the Afslutningsdato<br>- Child Rotteanmeldelse Is Deleted<br>- Child Rotteanmeldelse Is Not Belong To Current User: when the Bekaempelsesfirma or Myndighed of current user is not same as Child Rotteanmeldelse<br>- Parent Rotteanmeldelse Has Neither Bekaempelsesfirma or Myndighed: when the request does not contains the BekaempelsesfirmaId or MyndighedId<br>- Parent Rotteanmeldelse Has Bekaempelsesfirma and Myndighed: when request contains both MyndighedId and BekaempelsesfirmaId<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Unknown: when request Bekaempelsesfirma  is not exist in DB<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is R2<br>- Bekaempelsesfirma Of Parent Rotteanmeldelse Is Invalid: when the IsBekaempelsesfirma of Bekaempelsesfirma is false<br>- Myndighed Of Parent Rotteanmeldelse Is Unknown: when request Myndighed is not exists
+Parent Rotteanmeldelse Is Not From Child Rotteanmeldelse Myndighed: when requested Myndighed is not same as it child Rotteanmeldelse|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
