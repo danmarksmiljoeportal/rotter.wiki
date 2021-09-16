@@ -66,10 +66,11 @@ Search for Påbud, Henstillinger etc. given to Bekæmpelsesfirma or R2-bekæmper
 |OprettetAfBruger|AuditInformation|Information on the user that created this object.|
 |AendretAfBruger|AuditInformation|Information on the user that last changed this object.|
 |Dato|Datetime|Date of the BekaempelsesfirmaPaabud.|
-||||
-||||
-||||
-||||
-||||
-||||
-||||
+|PaabudstypeId|Metadata Object Reference|When a paabud was given by the municipality to the Bekæmpelsesfirma or R2-bekæmper. Must not be set by Bekæmpelsesfirma or R2-bekæmper. Retrieve the possible values using the method: ReadPaabudstyper|
+|BekaempelsesfirmaId|Metadata Object Reference|Retrieve the possible values using the method: SearchBekaempelsesfirma|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Unknown BekaempelsesfirmaPaabud ID: If {BekaempelsesfirmaPaabudID} is not 0 and does not exist in [BekaempelsesfirmaPaabud]. [ID_BekaempelsesfirmaPaabud]<br>- Illegal Myndighed Update (UPDATE CASE): IF user does NOT have the Web Service Right ”UpdateBekaempelsesfirmaPaabudAllMunicipalityRights” AND db value for existing [BekaempelsesfirmaPaabud].[ID_Myndighed] of the BekaempelsesfirmaPaabud db record (not value of InputObject) being updated is NOT the same as in the users token, THEN user does not have the right to update the BekaempelsesfirmaPaabud<br>- Illegal Myndighed Update (GENERAL CASE): IF user does NOT have the Web Service Right ”UpdateTilsynAllMunicipalityRights” AND attribute value for {Ejendom}.{MyndighedID} of the Tilsyn In-putObject (not value of existing database record) is NOT the same as in the users token, THEN user does not have the right to up-date the Tilsyn.<br>- Year Already Closed Update (GENERAL CASE): If attribute value {BekaempelsesfirmaPaabud}.{Dato} for the Myndighed of the BekaempelsesfirmaPaabud being created/updated (see Myn-dighed via attribute {BekaempelsesfirmaPaabud}.{MyndighedID}) is in the same year and myndighed as an Indberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt)<br>- Year Already Closed Update (UPDATE CASE): If db value [BekaempelsesfirmaPaabud].[Dato] for the Myndighed of the BekaempelsesfirmaPaabud being updated (see Myndighed via [BekaempelsesfirmaPaabud].[ID_Myndighed]) is in the same year and myndighed as an Indberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt)<br>- Use Of Inactive Field (GENERAL CASE): If any option from any of the metadata records are saved to the new BekaempelsesfirmaPaabud object, where the metadata object is Inactive.
+Use Of Inactive Field (UPDATE CASE): If any option from any of the metadata records are saved to the new BekaempelsesfirmaPaabud object, where the metadata object is Inactive AND the metadata object was not already chosen before update for the specific BekaempelsesfirmaPaabud.<br>- Lack Required Fields: If any of the fields as specified in the description table for InputObject BekaempelsesfirmaPaabud is missing, then give an error message as well as list the lacking field(s)<br>- Illegal Identifiers: Checks that all specified Foreign Keys are legal.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
