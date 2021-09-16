@@ -273,3 +273,85 @@ This method returns the complete list of [Paabudstype] records from the database
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|General error message.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadIngenBekaempelseAarsager
+This method returns the complete list of [IngenBekaempelseAarsag]  records from the database
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|CountUsage|Int|Is an auto-calculated attribute that counts [Rotteanmeldelse] rec-ords that contain the [ID_IngenBekaempelseAarsag].|
+|IsR2|Bool|When metadata is requested by an R2-bekæmper, he will get a more limited subset of metadata for some of the objects. Basically, for all metadata that has the IsR2 property, the objects where IsR2=False will not be returned.|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadBekaempelsestyper
+This method returns the complete list of [IngenBekaempelsestyper]  records from the database
+
+**Business Rules**
+* This method is called with no input. Calculated attributes (IsDelete and CountUsage) are also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|CountUsage|Int|Is an auto-calculated attribute that counts [BekaempelseTypeRotteanmeldelse] records that contain the [ID_Bekaempelsestype].|
+|IsGift|Bool|True when the Bekaempelsestype involves poison|
+|IsFaelde|Bool|True when the Bekaempelsestype involves traps|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadEjendomstyper
+This method returns the complete list of [Ejendomstype] records from the database.
+
+**Business Rules**
+* This method is called with no input. Calculated attribute (IsDelete) is  also returned.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|N/A|||
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|Navn|String|Unique for the same type of data.|
+|Index|Int|The order in which the object appears in a list. It must be unique for each object of the same type.|
+|IsDelete|Bool|An auto-calculated attribute that specifies whether this object can be deleted|
+|Aktiv|Bool|Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value.|
+|Branchekode|Int|Distinct code for industry|
+|Landbrug|Bool|True if the ejendomstype is agriculture|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|General error message.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
