@@ -1,5 +1,17 @@
+# General information
+A chart showing the performance of municipality managed Rotteanmeldelse activities.
+
 **Database**
-Results come from table: [report].[Effektiv] and [report].[Effektiv_HeleLandet]
+- Results come from table: [report].[Effektiv] and [report].[Effektiv_HeleLandet]
+
+**Location**
+- Report is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service endpoint: 
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
 
 # Filters
 
@@ -10,9 +22,6 @@ Results come from table: [report].[Effektiv] and [report].[Effektiv_HeleLandet]
 **År (year)**
 - "Fra år" hardcoded to 2015
 - "Til år" always current year
-- No results were manually imported
-- Locked results (meaning they are locked for change): 2015, 2016, 2017
-- Results calculated recurringly: 2018, 2019, 2020
 - The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
 
 # Results
