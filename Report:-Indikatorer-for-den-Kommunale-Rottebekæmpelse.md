@@ -4,9 +4,11 @@ A chart showing the performance of municipality managed Rotteanmeldelse activiti
 **Database**
 - Results come from table: [report].[Effektiv] and [report].[Effektiv_HeleLandet]
 
-**Location**
-- Report is found at: https://public-rottereden.miljoeportal.dk/Public
-- REST service endpoint: 
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: HTML
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/effektiv/{kommune}/{yearfrom}/{yearto}
 
 **Recalculate Logic**
 - No results were manually imported
