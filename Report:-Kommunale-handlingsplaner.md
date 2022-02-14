@@ -1,4 +1,3 @@
-# General information
 A table showing some of the latest information about municipalities' action plans ("handlingsplaner").
 
 **Database**
