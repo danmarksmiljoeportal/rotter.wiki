@@ -46,58 +46,58 @@ Trigger algorithm:<br>
 Besked: Bekæmper fra {firma} ikke startet med en svag gift<br>
 Sendes til: Kommunen<br>
 
-Notifikationstype: Ny anmeldelse 
-MessageType=
-Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.
-Trigger algorithm:  
-Besked:
-Sendes til: Kommunen
+**Notifikationstype: Ny anmeldelse **<br>
+MessageType=<br>
+Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: GiftTypeChange
-MessageType=
-Trigger: Når der skiftes til brug af en ny type gift på den samme rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.
-Trigger algorithm:  
-Besked: 
-Sendes til: Kommunen
+**Notifikationstype: GiftTypeChange**<br>
+MessageType=<br>
+Trigger: Når der skiftes til brug af en ny type gift på den samme rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: GiftUsageBeyondMinMax
-MessageType=
-Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.
-Trigger algorithm:  
-Besked:
-Sendes til: Kommunen
+**Notifikationstype: GiftUsageBeyondMinMax**<br>
+MessageType=<br>
+Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: ParentRAActionToKommune
-MessageType=
-Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til kommunen.
-Trigger algorithm:  
-Besked:
-Sendes til: Kommunen
+**Notifikationstype: ParentRAActionToKommune**<br>
+MessageType=<br>
+Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til kommunen.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: ParentRAActionToR1
-MessageType=
-Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til et bekæmpelsesfirma.
-Trigger algorithm:  
-Besked:
-Sendes til: Bekæmpelsesfirma
+**Notifikationstype: ParentRAActionToR1**<br>
+MessageType=<br>
+Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til et bekæmpelsesfirma.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Bekæmpelsesfirma<br>
 
-Notifikationstype: RAAarsag
-MessageType=
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen.
-Trigger algorithm:  
-Besked:
-Sendes til: Kommunen
+**Notifikationstype: RAAarsag**<br>
+MessageType=<br>
+Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
 
-Notifikationstype: RAOpfoelgning
-MessageType=
-Trigger: Det er muligt for privat rottebekæmper og bekæmpelsesfirma at blive notificeret af systemet før en opfølgningsdato. Bruger kan selv sætte antal dages varsel. Når denne varselsperiode indtræffer, så sendes notifikation.
-Trigger algorithm:  
-Besked:
-Sendes til: Privat rottebekæmper og bekæmpelsesfirma
+**Notifikationstype: RAOpfoelgning**<br>
+MessageType=<br>
+Trigger: Det er muligt for privat rottebekæmper og bekæmpelsesfirma at blive notificeret af systemet før en opfølgningsdato. Bruger kan selv sætte antal dages varsel. Når denne varselsperiode indtræffer, så sendes notifikation.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Privat rottebekæmper og bekæmpelsesfirma<br>
 
-Notifikationstype: NoRotteanmeldelse14Days
-MessageType= 
-Trigger: Hvis kommunen ikke har oprettet nogen ny rotteanmeldelse i 14 dage, så sendes en advarsel om at systemet muligvis er nede.
-Trigger algorithm:  
-Besked: 
-Sendes til: Kommunen
+**Notifikationstype: NoRotteanmeldelse14Days**<br>
+MessageType=<br>
+Trigger: Hvis kommunen ikke har oprettet nogen ny rotteanmeldelse i 14 dage, så sendes en advarsel om at systemet muligvis er nede.<br>
+Trigger algorithm:<br>
+Besked:<br>
+Sendes til: Kommunen<br>
