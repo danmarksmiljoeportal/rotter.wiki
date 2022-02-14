@@ -46,6 +46,7 @@ Trigger algorithm:<br>
 Besked: Bekæmper fra {firma} ikke startet med en svag gift<br>
 Sendes til: Kommunen<br>
 
+
 **Notifikationstype: Ny anmeldelse **<br>
 MessageType=<br>
 Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
