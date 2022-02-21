@@ -113,7 +113,7 @@ Besked: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed om
 Sendes til: Kommunen<br>
 
 **Notifikationstype: Når bekæmper har oprettet en anmeldelse på en adresse som også eksisterer på smileyordningen**<br>
-MessageType=14<br>
+MessageType=15<br>
 Trigger:<br>
 Trigger algorithm:<br>
 Besked: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk<br>
