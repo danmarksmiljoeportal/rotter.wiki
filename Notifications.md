@@ -1,3 +1,10 @@
+**Notifikationstype: Kommune informeres om ny anmeldelse**<br>
+MessageType=0<br>
+Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
+Trigger algorithm:<br>
+Besked: Bekæmper fra {firma} har oprettet en ny rotteanmeldelse<br>
+Sendes til: Kommunen<br>
+
 **Notifikationstype: Kommune informeres om afsluttet anmeldelse**<br>
 MessageType=1<br>
 Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.<br>
@@ -46,59 +53,71 @@ Trigger algorithm:<br>
 Besked: Bekæmper fra {firma} ikke startet med en svag gift<br>
 Sendes til: Kommunen<br>
 
-
-**Notifikationstype: Ny anmeldelse**<br>
-MessageType=<br>
-Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
-Trigger algorithm:<br>
-Besked:<br>
-Sendes til: Kommunen<br>
-
-**Notifikationstype: GiftTypeChange**<br>
-MessageType=<br>
+**Notifikationstype: Bekæmper har skiftet fra en type gift til en anden på samme anmeldelse**<br>
+MessageType=7<br>
 Trigger: Når der skiftes til brug af en ny type gift på den samme rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Kommunen<br>
 
 **Notifikationstype: GiftUsageBeyondMinMax**<br>
-MessageType=<br>
+MessageType=8<br>
 Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Kommunen<br>
 
 **Notifikationstype: ParentRAActionToKommune**<br>
-MessageType=<br>
+MessageType=9<br>
 Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til kommunen.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Kommunen<br>
 
 **Notifikationstype: ParentRAActionToR1**<br>
-MessageType=<br>
+MessageType=10<br>
 Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til et bekæmpelsesfirma.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Bekæmpelsesfirma<br>
 
 **Notifikationstype: RAAarsag**<br>
-MessageType=<br>
+MessageType=11<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Kommunen<br>
 
 **Notifikationstype: RAOpfoelgning**<br>
-MessageType=<br>
+MessageType=12<br>
 Trigger: Det er muligt for privat rottebekæmper og bekæmpelsesfirma at blive notificeret af systemet før en opfølgningsdato. Bruger kan selv sætte antal dages varsel. Når denne varselsperiode indtræffer, så sendes notifikation.<br>
 Trigger algorithm:<br>
 Besked:<br>
 Sendes til: Privat rottebekæmper og bekæmpelsesfirma<br>
 
-**Notifikationstype: NoRotteanmeldelse14Days**<br>
-MessageType=<br>
-Trigger: Hvis kommunen ikke har oprettet nogen ny rotteanmeldelse i 14 dage, så sendes en advarsel om at systemet muligvis er nede.<br>
-Trigger algorithm:<br>
+**Notifikationstype: Sendes til kommunen hvis den ikke har indleveret nye eller redigeret eksisterende anmeldelser i rottehullet i 14 dage eller mere**<br>
+MessageType=13<br>
+Trigger: Hvis kommunen ikke har oprettet/redigeret nogen rotteanmeldelse i 14 dage, så sendes en advarsel om at systemet muligvis er nede.<br>
+Trigger algorithm: Trigger is run nightly and checks for each Municipality(x) IF<br>
+> Any Rotteanmeldelse(y) belonging to Municipality(x) exists where [AendretAfBrugerId] belongs to Municipality(x) AND
+> Rotteanmeldelse(y)'s [AendretDato]< now - 14 days
+
 Besked:<br>
 Sendes til: Kommunen<br>
+
+**Notifikationstype: Når bekæmper har mærket en adresse som fødevarevirksomhed, men adressen ikke er fundet på smileyordningen**<br>
+MessageType=14<br>
+Trigger:<br>
+Trigger algorithm:<br>
+Besked: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
+Sendes til: Kommunen<br>
+
+**Notifikationstype: Når bekæmper har oprettet en anmeldelse på en adresse som også eksisterer på smileyordningen**<br>
+MessageType=14<br>
+Trigger:<br>
+Trigger algorithm:<br>
+Besked: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk<br>
+Sendes til: Kommunen<br>
+
+
+
