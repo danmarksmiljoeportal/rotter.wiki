@@ -62,7 +62,7 @@ Sendes til: Kommunen<br>
 
 **Notifikationstype: Bekæmpelsesfirma har brugt mere eller mindre gift end anbefalet**<br>
 MessageType=8<br>
-Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
+Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma. Lige nu er øvre grænse for alle gifte sat til 100 kg. Der er ikke sat nogen nedre grænse, hvorfor alle værdier ned til 0 godkendes. Negative værdier tillades ikke.<br>
 Trigger algorithm:<br>
 Besked: Bekæmper fra {firma} har brugt mere eller mindre gift end anbefalet<br>
 Sendes til: Kommunen<br>
@@ -83,7 +83,7 @@ Sendes til: Bekæmpelsesfirma<br>
 
 **Notifikationstype: Bekæmper har oprettet en anmeldelse hvis årsag er interessant for kommunen**<br>
 MessageType=11<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen.<br>
+Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen. Senest er de årsagstyper der er markeret som interessante, alle dem som er afløbsrelaterede.<br>
 Trigger algorithm:<br>
 Besked: Bekæmper fra {firma} har noteret at årsagen til anmeldelsen er: {årsag}<br>
 Sendes til: Kommunen<br>
