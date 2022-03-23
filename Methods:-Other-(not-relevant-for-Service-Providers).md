@@ -953,183 +953,197 @@ The purpose of this method is to turn on/off sending emails to a specific user w
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Brugernavn | String |  |
 
 **Output Object**
 |Properties|Type|Note|
 |--|--|--|
+| Id | Guid |  |
+| Brugernavn | String |  |
+| Email | String |  |
+| MyndighedCVR | String | Unique and not null or empty; 8 digit string. |
+| MyndighedNavn | String |  |
+| MyndighedID | Object Reference | Retrieve the possible values using the method: ReadMyndigheder |
+| BekaempelsesfirmaCVR | String | Unique and not null or empty; 8 digit string. |
+| BekaempelsesfirmaNavn | String |  |
+| BekaempelsesfirmaId | Guid | Retrieve the possible values using the method: SearchBekaempelsesfirma |
+| AdminInfoModtager | Bool | Whether this user will receive notifications intended for system administrator. Typically information on completed Indberetninger. |
+| Autorisationsnummer | String | If an autorisationsnummer from MAB was added to the user, then we can get it retrieved. To learn more about autorisationsnummer, please contact https://mab.mst.dk/. |
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Illegal Brugernavn: The username does not exist|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateIndbyggertal
+This method updates an array of [Indbyggertal] records in the database that share the same value in [Indbyggertal].[Aar]. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an Aar and an array of IndbyggertalUpdate.
+* Aar must be in range from 2000 to 2100.
+* Indbyggertal.MyndighedId not null
+* Indbyggertal.Indbyggertal not null and must be in range from 0 to 10000000.
+* Delete all [Indbyggertal] records where Aar = [Indbyggertal].[Aar] then insert new ones.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| MyndighedId | Guid | Retrieve the possible values using the method: ReadMyndigheder |
+| Indbyggertal | Int | In range from 0 to 10000000 |
+| Aar | Int | A year formatted as YYYY e.g. ‘2019’ |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Faulty Myndighed ID: Validate that all MyndighedId in array of IndbyggertalObjects, exist in [Myndighed].[ID_Myndighed].<br>- Doublet Myndighed ID: Validate that all MyndighedId in array of IndbyggertalObjects, are unique in the array being imported<br>- Not Valid Year: Validate that there exists a value in {Aar} that is an integer from 2000 to 2100.<br>- Not Valid Indbyggertal: Validate that Indbyggertal is an integer from 0 to 10,000,000|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadIndbyggertal
+This method is used to retrieve a complete list of Indbyggertal by a specific year.
+
+**Business Rules**
+* This method sends a year {Aar} to the server and returns the complete list of [Indbyggertal] records from the database where {Aar}=[Indbyggertal].[Aar].
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| Aar | Int | A year formatted as YYYY e.g. ‘2019’ |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier|
+|MyndighedId|Guid|Retrieve the possible values using the method: ReadMyndigheder|
+|Indbyggertal|Int|In range from 0 to 10000000|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Not Valid Year: Validate that the year is an integer from 2000 to 2100.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: DeleteIndbyggertal
+This method deletes all [Indbyggertal] records in the database that have the same Aar as input
+
+**Business Rules**
+* This method is called with an Aar and deletes all [Indbyggertal] records in the database that have the same Aar as input
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| Aar | Int |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Not Valid Year: Validate that Aar is an integer from 2000 to 2100.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: CheckIndberetningIsDone
+The method checks it is possible to change the status of Indberetning object to Indberettet. It used to warn user in advance about the possibility of changing Indberetning’s status to Indberettet.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | IndberetningID |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Lacking fields|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: LookupCvr
+The LookupCvr method is used to get related information of input CVR
+
+**Business Rules**
+* CVR must be a valid number
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| Cvrnr | Int | Unique and not null or empty; 8 digit string. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+| Cvrnr | Int | Unique and not null or empty; 8 digit string. |
+| Navn | String | Name of the company |
+| Postnr | Int | The zip code of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Bynavn | String | City of the company |
+| Kommunenavn | String | Municipality of the company |
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- CVR is not exist|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: ReadBruger 
+The method is used to retrieve users. The method can be called with a specific username and will then return the user with this username. The method can also be called without specifying a username, in which case it will return all users that exist on the database.
+
+**Business Rules**
+* A brugernavn is a username (a string) that corresponds with a unique username in the underlying Rottedata database. By use of a specific brugernavn the service will retrieve and return user whose username starts with brugernavn. By not specifying any brugernavn, the service will retrieve and return all users.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| Brugernavn | String | Username |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+| Id | Guid | Unique |
+| Brugernavn | String | Unique and not null or empty |
+| Email | String | User’s registered email |
+| MyndighedCVR | String | This value will be null when bekaempelsesfirmaCVR has a value. |
+| MyndighedNavn | String | This value will be null when bekaempelsesfirmaNavn has a value. |
+| MyndighedID | Object Reference | This value will be null when bekaempelsesfirmaId has a value. Retrieve the possible values using the method: ReadMyndigheder |
+| BekaempelsesfirmaCVR | String | This value will be null when MyndighedCVR has a value. |
+| BekaempelsesfirmaNavn | String | This value will be null when MyndighedNavn has a value. |
+| BekaempelsesfirmaId | Guid | This value will be null when MyndighedNavn has a value.Retrieve the possible values using the method: SearchBekaempelsesfirma |
+| AdminInfoModtager | Bool | Whether this user will receive notifications intended for system administrator. Typically information on completed Indberetninger. |
+| Autorisationsnummer | String | A user can be pretagged with a autorisationsnummer. To learn more about autorisationsnummer, please contact https://mab.mst.dk/.  |
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|- General error message<br>- |
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-...
+# Method: GetBy 
+The GetBy method is used to get one and only specific user using username
 
 **Business Rules**
-* 
+* N/A
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|  |  |  |
+| Navn | String | Username |
 
 **Output Object**
 |Properties|Type|Note|
 |--|--|--|
+| Brugernavn | String | Unique and not null or empty |
+| Email | String | User’s registered email |
+| MyndighedId | Object Reference | This value will be null when BekaempelsesfirmaId has a value. Retrieve the possible values using the method: ReadMyndigheder |
+| BekaempelsesfirmaId |  | This value will be null when MyndighedId has a value. Retrieve the possible values using the method: SearchBekaempelsesfirma |
+| AdminInfoModtager | Bool | Whether this user will receive notifications intended for system administrator. Typically information on completed Indberetninger. |
+| Roles | Array of Strings | Roles that this user received from the Identity and Access Management system, i.e. the roles in the token. |
+| Autorisationsnummer | String | If an autorisationsnummer from MAB was added to the user, then we can get it retrieved. To learn more about autorisationsnummer, please contact https://mab.mst.dk/.  |
+| ContactInfo | Object | Contact information of the user |
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-...
-
-**Business Rules**
-* 
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|  |  |  |
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- |
+|ErrorMessage|String|General error message|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
