@@ -282,36 +282,109 @@ The UpdateMinEjendom method will be used to both create and edit Ejendom objects
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Ejendomsnummer | Int | A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity. |
+| Vejnavn | String | The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Vejkode | String | A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity. |
+| Husnr | String | The house number of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Postnr | Int | The zip code of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Side | String | Typically used to state more detailed address information like apartment number. In Denmark, often in the format “2. tv.” |
+| Ejendomstype2 | Enum | Enum for type of “Ejendom” - is a required value but since it is a recently added Property, many older Ejendom objects will be missing this value.<BR>Possible values are: <BR>”Tilsynspligtig ejendom”<BR>”Beboelsesejendom”<BR>”Fødevarevirksomhed”<BR>”Anden industri”<BR>”Kommunal institution m.v.”<BR>”Privat-, statslig- eller regional institution m.v.”<BR>”Andet” |
+| Position | X and Y | Geospatial position of the Ejendom identified by x and y coordinates.  |
+| Koordinatsystem | Enum | Geospatial position of the Ejendom identified by x and y coordinates. The Coordinate System identifies the system used to interpret the coordinates. <BR>Possible values are:<BR>32632 - UTM 32N (ETRS89)<BR>25832 - Standard (25832)<BR>3857 - Web Marcator<BR>4322 - Lat/lon (DD)|
+| MyndighedId | Guid | Retrieve the possible values using the method: ReadMyndigheder |
 
 **Output Object**
 |Properties|Type|Note|
 |--|--|--|
+| MinEjendomId | Guid | Id of the newly created Ejendom record|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Unknown Mine Ejendom ID: If {MinEjendomID} is not 0 and does not exist in [MinEjendom]. [MinEjendomId]<br>- Lack Required Fields: If any of the fields as specified in the description table for InputObject MinEjendom is missing, then give an error message as well as list the lacking field(s)|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: DeleteMinEjendom
+A simple method that deletes an [Ejendom] record.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|Id|Guid|Unique identifier of the record to be deleted|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Unknown Ejendom ID: If {MinEjendomID} does not exist in [MinEjendom]. [Id]<br>- In Use Cannot Delete: If there are any foreign keys pointing to this Ejendom record from Sikringsordning, Tilsyn or Rotteanmeldelse, then deletion should not be allowed|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: SearchMinEjendomInAll
+The method SearchMinEjendomInAll is used to get a list of MinEjendom with provided filters
+
+**Business Rules**
+* When Ids is specified all others filter will be ignored
+* The search structure will use just those attributes where value is not null. Between all attributes there are ”AND” clauses.
+* The result is limited up to 1000 records.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| MaxRecords | Int | The max number of records to be returned from the search. System may have a default if none is set by the System Provider to avoid unnecessary load on the database. |
+| Ids | Array of Guids | Return a specific set of Objects based on their Ids |
+| MyndighedId | Guid | Retrieve the possible values using the method: ReadMyndigheder |
+| Ejendomstype2 | String | Enum for type of “Ejendom” - is a required value but since it is a recently added Property, many older Ejendom objects will be missing this value.<br>Possible values are: <br>”Tilsynspligtig ejendom”<br>”Beboelsesejendom”<br>”Fødevarevirksomhed”<br>”Anden industri”<br>”Kommunal institution m.v.”<br>”Privat-, statslig- eller regional institution m.v.”<br>”Andet”|
+| BekaempelsesfirmaCvr | String | The owner of ”MinEjendom” is always a Bekæmpelsesfirma or R2-bekæmper. This reference to CVR registers which one. |
+| PageInfo | PageInfo | For support of paging |
+| FreeTextSearch | String | Search for an address by part of its address, city or municipality name. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+| Id | Guid | Id of the ”MinEjendom” for update. Leave empty if creating a new MinEjendom. |
+| Ejendomsnummer | Int | Code of the Ejendom as found via DAWA. Service Providers must use DAWA to ensure that the service will validate it correctly. |
+| Vejnavn | String | The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Vejkode | String | A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity. |
+| Husnr | String | The house number of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Postnr | Int | The zip code of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it. |
+| Ejendomstype2 | String | Enum for type of “Ejendom” - is a required value but since it is a recently added Property, many older Ejendom objects will be missing this value.<br>Possible values are: <br>”Tilsynspligtig ejendom”<br>”Beboelsesejendom”<br>”Fødevarevirksomhed”<br>”Anden industri”<br>”Kommunal institution m.v.”<br>”Privat-, statslig- eller regional institution m.v.”<br>”Andet”|
+| Side | String | Typically used to state more detailed address information like apartment number. In Denmark, often in the format “2. tv.” |
+| MyndighedId | Metadata | Retrieve the possible values using the method: ReadMyndigheder |
+| Position | X and Y | Geospatial position of the Ejendom identified by x and y coordinates.  |
+| Koordinatsystem | Enum | Geospatial position of the Ejendom identified by x and y coordinates. The Coordinate System identifies the system used to interpret the coordinates. <BR>Possible values are:<BR>32632 - UTM 32N (ETRS89)<BR>25832 - Standard (25832)<BR>3857 - Web Marcator<BR>4322 - Lat/lon (DD)|
+| Zone | Metadata | Retrieve the possible values using the method: ReadZone |
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|- General error message<br>- ?|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateBekaempelsesfirma
+The UpdateBekaempelsesfirma  method is used to create or update a Bekaempelsesfirma 
 
 **Business Rules**
-* This method ...
+* If the identifier of the Bekaempelsesfirma business object is set to GUID.EMPTY, then it means that the method will create a new Bekaempelsesfirma . If the value is different from GUID.EMPTY, then the method will look to update an existing object. Whenever the method is used, the response will include the BekaempelsesfirmaID as well as ServiceResult. It is expected that applications using the web service will save the BekaempelsesfirmaID together with the object so as to later be able to update the object – as well as to ensure that the object was properly updated via the service.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Adresse | String | Address |
+| Cvr | String | Unique and not null or empty; 8 digit string. |
+| FirmaLukketDato | Datetime | Date only of when the company was closed. Null if not closed. |
+| IsBekaempelsesfirma | Bool | Set to true if the company is a Bekæmpelsesfirma. |
+| IsGiftleverandoer | Bool | Set to true if you want Bekaempelsesfirma as option in GiftLeverandør selection in Indberetning. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere. |
+| ContactEmails | String | Array of emails of the bekæmpelsesfirma, R2-bekæmper or municipality that the logged in user belongs to. |
+| ContactSMS | String | SMS Notifications not yet supported, so should not be used for now!<br>Array of phone numbers of the bekæmpelsesfirma, R2-bekæmper or municipality that the logged in user belongs to. |
+| Opfoelgningsvarsel | Int | A number (from 0 to 6) specifying the number of days in advance that the user wants to be warned that he needs to do follow up visit on a Rotteanmeldelse. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -319,19 +392,19 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Bekaempelsesfirma CVR Is Invalid<br>- Bekaempelsesfirma Is Not Exist<br>- Bekaempelsesfirma CVR Is Not Unique|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: DeleteBekaempelsesfirma
+A simple method to delete Bekaempelsesfirma object
 
 **Business Rules**
-* This method ...
+* N/A
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|BekaempelsesfirmaId|Guid|Unique identifier of the record to be deleted. Retrieve the possible values using the method: SearchBekaempelsesfirma|
 
 **Output Object**
 |Properties|Type|Note|
@@ -339,19 +412,27 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Bekaempelsesfirma Is Reference By Other Object: when Bekaempelsesfirma is reference by: Rotteanmeldelse, Bruger, BFGift, BekaempelsesfirmaPaabud, BekaempelsesmiddelLeverandoer, GiftAnvendelseBekaempelsesfirma, Indberetning, Sikringsordning|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateZoner
+This method updates the complete list of [Zone] records in the data-base. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* This method is called with an array of Zone.
+* When Zone.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Zone.Navn must be unique and not null
+* Zone.Index the order in which the object appear in a list and must be unique for each record.
+* Zone.IsDelete is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -359,47 +440,8 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-This method ...
-
-**Business Rules**
-* This method ...
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|?|?|?|
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
-|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
-
-# Method: 
-This method ...
-
-**Business Rules**
-* This method ...
-
-**Input Object**
-|Properties|Type|Note|
-|--|--|--|
-|?|?|?|
-
-**Output Object**
-|Properties|Type|Note|
-|--|--|--|
-|Success|String|Indicates if the service is success or failed.|
-|ReasonCode|Int|The number to identify the error. 0 means success.|
-|ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Zone Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Zone] records, that exist in database and have relations to [Ejendom], also exist in in the returned array of Zone Objects. If they do not, it means that the web service user has deleted a Zone Object, that must not be deleted
+Illegal Naming: Check that all Zone Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Zone Objects have unique index numbers (within the array) and that none of the index numbers are null|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: 
