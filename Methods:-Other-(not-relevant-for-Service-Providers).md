@@ -440,20 +440,28 @@ This method updates the complete list of [Zone] records in the data-base. It is 
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Zone Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Zone] records, that exist in database and have relations to [Ejendom], also exist in in the returned array of Zone Objects. If they do not, it means that the web service user has deleted a Zone Object, that must not be deleted
-Illegal Naming: Check that all Zone Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Zone Objects have unique index numbers (within the array) and that none of the index numbers are null|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Zone Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Zone] records, that exist in database and have relations to [Ejendom], also exist in in the returned array of Zone Objects. If they do not, it means that the web service user has deleted a Zone Object, that must not be deleted.<br>- Illegal Naming: Check that all Zone Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Zone Objects have unique index numbers (within the array) and that none of the index numbers are null|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateGifttyper 
+This method updates the complete list of [Gifttyper] records in the database. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* This method is called with an array of Gifttyper.
+* When Gifttyper.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Gifttyper.Navn must be unique and not null
+* Gifttyper.Index the order in which the object appear in a list and must be unique for each record.
+* Gifttyper.IsDelete is not applicable for this operation.
+* Gifttyper.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -461,19 +469,28 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Gifttyper Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Gifttyper] records, that exist in da-tabase and have relations to [Gift], also exist in in the returned ar-ray of Gifttyper Objects. If they do not, it means that the web service user has deleted a Gifttyper Object, that must not be deleted.<br>- Illegal Naming: Check that all Gifttyper Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Gifttyper Objects have unique index numbers (within the array) and that none of the in-dex numbers are null.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateBekaempelsesfirmaPaabudstyper
+This method updates the complete list of [Bekaempelsesfir-maPaabudstype] records in the database. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* This method is called with an array of BekaempelsesfirmaPaabudstype.
+* When BekaempelsesfirmaPaabudstype.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* BekaempelsesfirmaPaabudstype.Navn must be unique and not null
+* BekaempelsesfirmaPaabudstype.Index the order in which the object appear in a list and must be unique for each record.
+* BekaempelsesfirmaPaabudstype.IsDelete is not applicable for this operation.
+* BekaempelsesfirmaPaabudstype.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -481,19 +498,23 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|General error message|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateAarsager 
+This method updates the complete list of [Aarsager] records in the database. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* N/A.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -501,19 +522,29 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|General error message|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdatePaabudstyper
+This method updates the complete list of [Paabudstyper] records in the database. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* This method is called with an array of Paabudstyper.
+* When Paabudstyper.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Paabudstyper.Navn must be unique and not null
+* Paabudstyper.Index the order in which the object appear in a list and must be unique for each record.
+* Paabudstyper.IsDelete is not applicable for this operation.
+* Paabudstyper.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere.|
 
 **Output Object**
 |Properties|Type|Note|
@@ -521,19 +552,28 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of PaabudstyperObjects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Paabudstyper] records, that exist in database and have relations to [Paabud], also exist in in the re-turned array of PaabudstyperObjects. If they do not, it means that the web service user has deleted a PaabudstyperObject, that must not be deleted.<br>- Illegal Naming: Check that all PaabudstyperObjects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all PaabudstyperObjects have unique index numbers (within the array) and that none of the index numbers are null.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateTilsynsresultater
+This method updates the complete list of [Tilsynsresultater] records in the database. It is used for both update, edit and delete actions.
 
 **Business Rules**
-* This method ...
+* This method is called with an array of Tilsynsresultater.
+* When Tilsynsresultater.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Tilsynsresultater.Navn must be unique and not null
+* Tilsynsresultater.Index the order in which the object appear in a list and must be unique for each record.
+* Tilsynsresultater.IsDelete is not applicable for this operation.
+* Tilsynsresultater.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -541,19 +581,38 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Tilsynsresultater Ob-jects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Tilsynsresultater] records, that exist in database and have relations to [Tilsyn], also exist in in the returned array of Tilsynsresultater Objects. If they do not, it means that the web service user has deleted a Tilsynsresultater Object, that must not be deleted.<br>- Illegal Naming: Check that all Tilsynsresultater Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Tilsynsresultater Objects have unique index numbers (within the array) and that none of the index numbers are null.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateBFGift
+The UpdateBFGift method will be used to both create and edit BFGift objects.
 
 **Business Rules**
-* This method ...
+* This method is called with BFGiftUpdate object.
+If the identifier of the BFGift business object is set to GUID.EMPTY, then it means that the method will create a new BFGift. If the value is different from GUID.EMPTY, then the method will look to update an existing object. Whenever the method is used, the response will include the BFGiftID as well as ServiceResult. It is expected that applications using the web service will save the BFGiftID together with the object so as to later be able to update the object – as well as to ensure that the object was properly updated via the service.
+* There is a special treatment for unknown {BFGift}.{BekaempelsesfirmaCVR}<br>
+If the CVR is legal (8 digit number and does not exist in [Bekaempelsesfirma] table, then:<br>
+a.Create new [Bekaempelsesfirma] record; Set:<br>
+_i.[Bekaempelsesfirma].[Navn] = ”Ukendt {0}” where {0} is now() datetime<br>_
+_ii.[CVR]= {BekaempelsesfirmaCVR}<br>_
+_iii.[IsBekaempelsesfirma]=True<br>_
+_iv.[IsGiftLeverandoer]=False<br>_
+_v.[Active]=False<br>_
+b.Send email to all useres where [Bruger].[AdminInfoModtager]=True<br>
+_vi.Subject ”Ukendt CVR tilføjet Rottedatabasen”<br>_
+_vii.Text ”Følgende ukendte CVR er tilføjet til Rottedatabasen: {0}” where {0} is the CVR of the new [Bekaempelsesfirma] record<br>_
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Maengde | Decimal | Amount of poison used |
+| Aar | Int | Year |
+| MyndighedId | Guid | Retrieve the possible values using the method: ReadMyndigheder |
+| GiftId | Guid | Retrieve the possible values using the method: ReadGift |
+| GifttypeId | Guid | The categorization of the poison. Retrieve the possible values using the method: ReadGifttyper |
+| Bekaempelsesfirmald | Guid | Retrieve the possible values using the method: ReadBekaempelsesfirma  |
+| BekaempelsesfirmaCvr | String | Unique and not null or empty; 8 digit string. |
 
 **Output Object**
 |Properties|Type|Note|
@@ -561,7 +620,8 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Unknown BFGift ID: If {BFGiftID} is not 0 and does not exist in [BFGift]. [ID_BFGift]
+Illegal Bekaempelsesfirma Update (UPDATE CASE): For a user whose CVR is Bekaempelsesfirma. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Bekaempelsesfirma].[CVR] column AND db value for existing [BFGift].[ID_Bekaempelsesfirma] of the BFGift db record (not value of InputObject) being updated is NOT the same as in the users token AND value for {BFGift}.{BekaempelsesfirmaID} of the BFGift InputObject is not the same as in the users token, THEN user does not have the right to update the BFGift record.<br>- Illegal Bekaempelsesfirma Update (GENERAL CASE): For a user whose CVR is Bekaempelsesfirma. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Bekaempelsesfirma].[CVR] column AND value for {BFGift}.{BekaempelsesfirmaID} of the BFGift InputObject is not the same as in the users token, THEN user does not have the right to update the BFGift record.<br>- Illegal Myndighed Update (UPDATE CASE): For a user whose CVR is Myndighed. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Myndighed].[MynCVR] column AND db value for existing [BFGift].[ID_Myndighed] of the BFGift db record (not value of In-putObject) being updated is NOT the same as in the users token AND value for {BFGift}.{MyndighedID} of the BFGift InputObject is not the same as in the users token, THEN user does not have the right to update the BFGift record.<br>- Illegal Myndighed Update (GENERAL CASE): For a user whose CVR is Myndighed. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Myndighed].[MynCVR] column AND value for {BFGift}.{MyndighedID} of the BFGift InputObject is not the same as in the users token, THEN user does not have the right to up-date the BFGift record.<br>- Year Already Closed Update (GENERAL CASE): If attribute value {BFGift}.{Aar} for the Myndighed of the BFGift being creat-ed/updated (see Myndighed via attribute {BFGift}.{MyndighedID}) is in the same year and myndighed as an Indberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt).<br>- Year Already Closed Update (UPDATE CASE): If db value [BFGift].[Aar] for the Myndighed of the BFGift being updated (see Myndighed via [BFGift].[ID_Myndighed]) is in the same year and myndighed as an Indberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indbe-retning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt).<br>- Lack Required Fields: If any of the fields as specified in the de-scription table for InputObject BekaempelsesfirmaPaabud is missing, then give an error message as well as list the lacking field(s).<br>- Not Owned Sikringsordning: If has association with a Sikringsordning. For a user whose CVR is Bekaempelsesfirma. IF {BFGift.SikringsordningID} is pointing to a [Sikringsordning] record where [Sikringsordning].[ID_Bekaempelsesfirma] != the Bekaempelsesfirma of the user or Sikringsordning.Bekaempelsesfirma = null<br>- Not Owned Sikringsordning: If has association with a Sikringsordning. For a user whose CVR is Myndighed. IF {BFGift.SikringsordningID} is pointing to a [Sikringsordning]->[Ejendom] record where [Ejendom].[ID_Myndighed] != the Myn-dighed of the user.<br>- Inconsistency BFGift Sikringsordning: If has association with a Sikringsordning. If {BFGift.MyndighedID} != [Sikringsordning].[Ejendom].[ID_Myndighed] OR {BFGift.BekaempelsesfirmaID} != [Sikringsordning].[ID_Bekaempelsesfirma]<br>- Use Of Inactive Field (GENERAL CASE): If any option from any of the metadata records are saved to the new BFGift object, where the metadata object is Inactive.<br>- Use Of Inactive Field (UPDATE CASE): If any option from any of the metadata records are saved to the new BFGift object, where the metadata object is Inactive AND the metadata object was not already chosen before update for the specific BFGift.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: 
