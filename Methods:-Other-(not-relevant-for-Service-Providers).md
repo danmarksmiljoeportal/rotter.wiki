@@ -659,15 +659,15 @@ The method for SearchBFGift is both used for search as well as read, since the m
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: DeleteBFGift 
-This method ...
+A simple method that deletes a [BFGift] record.
 
 **Business Rules**
-* This method ...
+* N/A
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|ID|Guid|Unique identifier of the record to be deleted.|
 
 **Output Object**
 |Properties|Type|Note|
@@ -675,19 +675,315 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Unknown Ejendom ID: If {EjendomID} does not exist in [Ejendom]. [ID_Ejendom]<br>- Illegal Myndighed Delete: For a user whose CVR is Myndighed. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Myndighed].[MynCVR] column AND db value for existing [BFGift].[ID_Myndighed] of the BFGift db record being deleted is NOT the same as in the users token THEN user does not have the right to delete the BFGift record.<br>- Illegal Bekaempelsesfirma Delete: For a user whose CVR is Bekaempelsesfirma. IF user does not have the Web Service Right ”UpdateBFGiftAllCVRRights” AND User’s CVR does not exist in [Bekaempelsesfirma].[CVR] column AND db value for [BFGift].[ID_Bekaempelsesfirma] of the BFGift db record being deleted is NOT the same as in the users token, THEN user does not have the right to update the BFGift record.<br>- Year Already Closed Delete: If db value [BFGift].[Aar] for the Myndighed of the BFGift being updated (see Myndighed via [BFGift].<br>- [ID_Myndighed]) is in the same year and myndighed as an Giftindberetning (see year from column [Indberetning].[Aar] and Myndighed from [Indberetning].[ID_Myndighed]), THEN give an error if the [Status] of the indberetning is equal to 1 (Indberettet) OR 2 (Godkendt)|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateGift
+This method updates the complete list of [Gift] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of Gift.
+* When Gift.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Gift.Navn must be unique and not null
+* Gift.Index the order in which the object appear in a list and must be unique for each record.
+* Gift.IsDelete is not applicable for this operation.
+* Gift.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data and not null or empty. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| MinVaerdi | Double | Nullable. The idea behind this field is to define the minimum value for Maengde that should be allowed for this type of Gift in connection with create/update Rotteanmeldelse object. For now it is although not used for any validations and can be ignored. |
+| MaxVaerdi | Double | Nullable. The idea behind this field is to define the maximum value for Maengde that should be allowed for this type of Gift in connection with create/update Rotteanmeldelse object. For now it is although not used for any validations and can be ignored. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| Styrke | Int |  |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Gift Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Gift] records, that exist in data-base and have relations to [GiftanvendelseRotteanmeldelse], also exist in in the returned array of Gift Objects. If they do not, it means that the web service user has deleted a Gift Object, that must not be deleted
+Illegal Naming: Check that all Gift Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Gift Objects have unique in-dex numbers (within the array) and that none of the index numbers are null.<br>- Illegal min-max values: check if a Gift Object has values of Min-Max; and Max is larger than Min.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateIngenRoegProeveAarsager
+This method updates the complete list of [IngenRoegProeveAarsag] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of IngenRoegProeveAarsag.
+* When IngenRoegProeveAarsag.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* IngenRoegProeveAarsag.Navn must be unique and not null
+* IngenRoegProeveAarsag.Index the order in which the object appear in a list and must be unique for each record.
+* IngenRoegProeveAarsag.IsDelete is not applicable for this oper-ation.
+* IngenRoegProeveAarsag.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of IngenRoegProeveAar-sagObjects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [IngenRoegProeveAarsag] rec-ords, that exist in database and have relations to [Rotteanmeldelse], also exist in in the returned array of Ingen-RoegProeveAarsagObjects. If they do not, it means that the web service user has deleted a IngenRoegProeveAarsagObject, that must not be deleted.<br>- Illegal Naming: Check that all IngenRoegProeveAarsag Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all IngenRoegProeveAarsagObjects have unique index numbers (within the array) and that none of the index numbers are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateRotterObserveret 
+This method updates the complete list of [RotterObserveret] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of RotterObserveret.
+* When RotterObserveret.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* RotterObserveret.Navn must be unique and not null
+* RotterObserveret.Index the order in which the object appear in a list and must be unique for each record.
+* RotterObserveret.IsDelete is not applicable for this operation.
+* RotterObserveret.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | Index | Unique for the same type of data. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of RotterObserveretObjects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [RotterObserveret] records, that exist in database and have relations to [RotterObserveretRotteanmeldelse], also exist in in the returned array of Rot-terObserveretObjects. If they do not, it means that the web service user has deleted a RotterObserveret Object, that must not be deleted.<br>- Illegal Naming: Check that all RotterObserveret Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all RotterObserveret Objects have unique index numbers (within the array) and that none of the index numbers are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateEjendomstyper
+This method updates the complete list of [Ejendomstype] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of Ejendomstype.
+* When Ejendomstype.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Ejendomstype.Navn must be unique and not null
+* Ejendomstype.Index the order in which the object appear in a list and must be unique for each record.
+* Ejendomstype.IsDelete is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| Branchekode | Int |  |
+| Landbrug | Bool |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of Ejendomstype Objects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Ejendomstype] records, that exist in database and have relations to [Ejendom], also exist in in the returned array of Ejendomstype Objects. If they do not, it means that the web service user has deleted a Ejendomstype Object, that must not be deleted.<br>- Illegal Naming: Check that all Ejendomstype Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Ejendomstype Objects have unique index numbers (within the array) and that none of the index numbers are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateDyr
+This method updates the complete list of [Dyr] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of Dyr.
+* When Dyr.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Dyr.Navn must be unique and not null
+* Dyr.Index the order in which the object appear in a list and must be unique for each record.
+* Dyr.IsDelete is not applicable for this operation.
+* Dyr.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| CountUsage | Int | Number of times the option has been used in Rotteanmeldelse |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of DyrObjects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Dyr] records, that exist in data-base and have relations to [Rotteanmeldelse], also exist in in the returned array of DyrObjects. If they do not, it means that the web service user has deleted a DyrObject, that must not be deleted.<br>- Illegal Naming: Check that all DyrObjects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all DyrObjects have unique index numbers (within the array) and that none of the index numbers are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateIngenBekaempelseAarsager 
+This method updates the complete list of [IngenBekaempelseAarsag] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of IngenBekaempelseAarsag.
+* When IngenBekaempelseAarsag.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* IngenBekaempelseAarsag.Navn must be unique and not null
+* IngenBekaempelseAarsag.Index the order in which the object appear in a list and must be unique for each record.
+* IngenBekaempelseAarsag.IsDelete is not applicable for this operation.
+* IngenBekaempelseAarsag.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| IsR2 | Bool | Set to true if the item can be used by R2-bekæmpere. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of IngenBekaempelseAar-sagerObjects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [IngenBekaempelseAarsager] rec-ords, that exist in database and have relations to [Rotteanmeldelse], also exist in in the returned array of In-genBekaempelseAarsagerObjects. If they do not, it means that the web service user has deleted a IngenBekaempelseAarsagerObject, that must not be deleted.<br>- Illegal Naming: Check that all IngenBekaempelseAarsager Ob-jects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all IngenBekaempelseAar-sagerObjects have unique index numbers (within the array) and that none of the index numbers are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateBekaempelsestyper
+This method updates the complete list of [Bekaempelsestyper] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of Bekaempelsestyper.
+* When Bekaempelsestyper.Id set to 00000000-0000-0000-0000-000000000000, it will mean that a new record is to be created.
+* Bekaempelsestyper.Navn must be unique and not null
+* Bekaempelsestyper.Index the order in which the object appear in a list and must be unique for each record.
+* Bekaempelsestyper.IsDelete is not applicable for this operation.
+* Bekaempelsestyper.CountUsage is not applicable for this operation.
+* Records that exist in Database - and which can be deleted  and do not exist in the input object - will be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Index | Int | The order in which the object appears in a list. It must be unique for each object of the same type. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| IsGift | Bool | Used to identify when the Bekaempelsestype is a type of trap. |
+| IsFaelde | Bool | Used to identify when the Bekaempelsestype is a type of poison. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Missing ID: Validate that all Id in array of BekaempelsestyperOb-jects, which are different from GUID.EMPTY, exists in the database.<br>- Faulty Deletion: Check that all [Bekaempelsestyper] records, that exist in database and have relations to [Bekaempel-sestypeRotteanmeldelse], also exist in in the returned array of BekaempelsestyperObjects. If they do not, it means that the web service user has deleted a BekaempelsestyperObject, that must not be deleted<br>- Illegal Naming: Check that all Bekaempelsestyper Objects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal Index Numbers: Check that all Bekaempelsestyper Objects have unique index numbers (within the array) and that none of the index numbers are null.<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: SetBrugerAutorisationsnummer
+The SetBrugerAutorisationsnummer method is used to set a provided Authorization Number to a specific User.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| BrugerID | Guid | User reference |
+| Autorisationsnummer | String | Autorisationsnummer |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- User Is Not Exist<br>- Authorization Number Is Already Exist|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateMyndigheder
+This method updates the complete list of [Myndighed] records in the database. It is used for both update, edit and delete actions.
+
+**Business Rules**
+* This method is called with an array of MyndighedObject.
+* When Myndighed.Id set to 00000000-0000-0000-0000-000000000000, it means a new record is to be created.
+* Myndighed.Navn must be unique and not null
+* Myndighed.Cvr must be unique and not null; format must be 8 number string
+* Myndighed.IsDelete is not applicable for this operation.
+* Records are in db but in input array shall be deleted.
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+| ID | Guid | Unique. If it is GUID.EMPTY, a new record is to be created. |
+| Navn | String | Unique for the same type of data. |
+| Cvr | String | Unique and not null or empty; 8 digit string. |
+| IsKommune | Bool | It is only Myndighed of type Kommune on which can be registered Rottebekaempelse, Indberetning, etc. So to make this possible, this value should be set to True. |
+| Aktiv | Bool | Whether the object is active. When not active it cannot be used as chosen reference value for new objects, but it can update existing objects and keeping reference to the value. |
+| MuniciplaityCode | Int |  |
+| ContactEmails | String | Array of emails of the bekæmpelsesfirma, R2-bekæmper or municipality that the logged in user belongs to. |
+| ContactSMS | String | SMS Notifications not yet supported, so should not be used for now!<br>Array of phone numbers of the bekæmpelsesfirma, R2-bekæmper or municipality that the logged in user belongs to. |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- Myndighed Missing ID: Validate that all Id in array of MyndighedObjects, which are different from GUID.EMPTY, exists in the database. It is an error if some exist in array but do not exist in database<br>- Faulty Deletion: Check that all [Myndighed] records, that exist in database and have relations to [Indberetning], [BekaempelsesfirmaPaabud],  [Rotteanmeldelse] OR [Ejendom], also exist in in the returned array of MyndighedObjects. If they do not, it means that the web service user has deleted a MyndighedObject that must not be deleted,<br>- Illegal Naming: Check that all MyndighedObjects have unique names (within the array) and none of the names are more than 255 chars and that none are null or consist of just spaces.<br>- Illegal CVR: Check that all MyndighedObjects have unique CVR (within the array) and none of the names are illegally formatted (legal format is 8 number string e.g. (12345678) and that none are null.|
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: UpdateAdminInfoModtager
+The purpose of this method is to turn on/off sending emails to a specific user when there is a critical issue happening. If value is currently True, then method will set it to False. If value is currently False, then method will set it to True.
+
+**Business Rules**
+* N/A
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: 
-This method ...
+...
 
 **Business Rules**
-* This method ...
+* 
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|  |  |  |
 
 **Output Object**
 |Properties|Type|Note|
@@ -695,19 +991,19 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- |
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: 
-This method ...
+...
 
 **Business Rules**
-* This method ...
+* 
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|  |  |  |
 
 **Output Object**
 |Properties|Type|Note|
@@ -715,19 +1011,19 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- |
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: 
-This method ...
+...
 
 **Business Rules**
-* This method ...
+* 
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|  |  |  |
 
 **Output Object**
 |Properties|Type|Note|
@@ -735,5 +1031,105 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: 
+...
+
+**Business Rules**
+* 
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: 
+...
+
+**Business Rules**
+* 
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: 
+...
+
+**Business Rules**
+* 
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: 
+...
+
+**Business Rules**
+* 
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
+|Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: 
+...
+
+**Business Rules**
+* 
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|  |  |  |
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|Success|String|Indicates if the service is success or failed.|
+|ReasonCode|Int|The number to identify the error. 0 means success.|
+|ReasonMessage|String|Descriptive text to explain the code.|
+|ErrorMessage|String|- General error message<br>- |
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
