@@ -188,31 +188,51 @@ The method for SearchIndberetning is both used for search as well as read, since
 | KloakAntalElektroniskeFaelder | Int | Statistical data |
 | Firmakontraktsum | Decimal | Statistical data |
 | KommunalBekaempelseSum | Decimal | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  | Statistical data |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
+| IndkoebSum | Decimal | Statistical data |
+| LoenudgifterSum | Decimal | Statistical data |
+| AntalRottespaerer | Int | Statistical data |
+| AntalKommunaleInstitutioner | Int | Statistical data |
+| AntalInstitutionerMedRottespaerer | Int | Statistical data |
+| AntalSikringsordninger | Int | Statistical data |
+| AntalPaabudResistensstrategi | Int | Statistical data |
+| AntalPaabudOplysningerOmGift | Int | Statistical data |
+| AntalPaabudBygningsgennemgang | Int | Statistical data |
+| AntalPaabudAndre | Int | Statistical data |
+| Bemaerkning | String | Free text field |
+| MyndighedId | Guid | Retrieve the possible values using the method: ReadMyndigheder |
+| BekaempelsesmiddelLeverandoers | List<Metadata> | Retrieve the possible values using the method: SearchBekaempelsesfirma (where IsGiftleverandoer=1) |
+| GiftAnvendelseBekaempelsesfirmas | Maengde: Double | Amount of poison used |
+|  | BekaempelsesfirmaId: Guid | Retrieve the possible values using the method: SearchBekaempelsesfirma |
+|  | BekaempelsesfirmaCvr: String | Unique and not null or empty; 8 digit string. |
+|  | GifttypeId: Guid | The categorization of the poison. Retrieve the possible values using the method: ReadGifttyper |
+|  | GiftId: Guid | Retrieve the possible values using the method: ReadGift |
+| AntalTilsyn | Int | Auto-calculated value that shows how many Tilsyn objects that are in the same Year and Myndighed as this Indberetning. |
+| AntalRotteanmeldelser | Int | Auto-calculated value that shows how many Rotteanmeldelse objects that are in the same Year and Myndighed as this Indberetning. |
+| TilsynspligtigeEjendomme | Int | Statistical data |
+| RestriktionPrivatFirma | Bool | Statistical data |
+| RestriktionPrivatErhverv | Bool | Statistical data |
+| AntalPrivateInstitutioner | Int | Statistical data |
+| AntalPrivateInstitutionerMedRottespaerer | Int | Statistical data |
+| AntalRottespaererPaaPrivate | Int | Statistical data |
+| AntalPrivateNejTilRottespaerer | Int | Statistical data |
+| AntalPaabudSikringsordning | Int | Statistical data |
+| AntalPaabudBekaempelse | Int | Statistical data |
+| GiftAnvendelseKloaks | Maengde: Double | Amount of poison used |
+|  | Ansvarlig: Int | Who was responsible for using the poison:<br>1: Kommunen<br>2: Spildevandsforsyningsselskabet |
+|  | Gift: GiftMetadata | Poison used. Retrieve the possible values using the method: ReadGift  |
+|  | Gifttype: Metadata | The categorization of the poison. Retrieve the possible values using the method: ReadGifttyper |
+| OprettetAfBruger | AuditInformation | Information on the user that created this object. |
+| AendretAfBruger | AuditInformation | Information on the user that last changed this object |
+| StatusAendrings | AendretAfBruger: Object | Information on the user who changed the status for the related Indberetning object. |
+|  | Kommentar: String | Any comment that was added with this change of status. Typically comments from the person sending in the Indberetning object to the one who needs to approve it. |
+|  | Status: Integer | The status of the object. There are three possible states:<br>1: Kladde<br>2: Indberettet<br>3: Godkendt |
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|General error message|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
+# Method: DeleteIndberetning
 This method ...
 
 **Business Rules**
