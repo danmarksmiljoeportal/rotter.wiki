@@ -233,15 +233,15 @@ The method for SearchIndberetning is both used for search as well as read, since
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
 # Method: DeleteIndberetning
-This method ...
+A simple method that updates a [Indberetning] record and sets [IsDeleted]=True
 
 **Business Rules**
-* This method ...
+* N/A
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|Id|Guid|Unique identifier of the record to be deleted|
 
 **Output Object**
 |Properties|Type|Note|
@@ -249,19 +249,19 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: RestoreIndberetning
+Restore a deleted Indberetning
 
 **Business Rules**
-* This method ...
+* N/A
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|Id|Guid|Required|
 
 **Output Object**
 |Properties|Type|Note|
@@ -269,19 +269,29 @@ This method ...
 |Success|String|Indicates if the service is success or failed.|
 |ReasonCode|Int|The number to identify the error. 0 means success.|
 |ReasonMessage|String|Descriptive text to explain the code.|
-|ErrorMessage|String|- General error message<br>- ?|
+|ErrorMessage|String|- General error message<br>- Unknown Indberetning ID: If {IndberetningID} does not exist in [Indberetning]. [ID_Indberetning]<br>- Illegal Myndighed Delete: IF user does NOT have the Web Service Right ”DeleteIndberetningAllMunicipalityRights” AND [Ejendom].[ID_Myndighed] of the Indberetning being deleted is NOT the same as in the users token, THEN user does not have the right to update the Indberetning<br>- Already Indleveret Cannot Be Deleted: If [Indberetning].[Status]>0 then it cannot be deleted|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
-This method ...
+# Method: UpdateMinEjendom
+The UpdateMinEjendom method will be used to both create and edit Ejendom objects
 
 **Business Rules**
-* This method ...
+* This method is called with MinEjendomUpdate object.
+* If the identifier of the Ejendom business object is set to GUID.EMPTY, then it means that the method will create a new Ejendom. If the value is different from GUID.EMPTY, then the method will look to update an existing object. Whenever the method is used, the response will include the MinEjendomID as well as ServiceResult. 
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
-|?|?|?|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 **Output Object**
 |Properties|Type|Note|
