@@ -27,7 +27,7 @@ The UpdateRotteanmeldelse method will be used to both create and edit Rotteanmel
 |Position|Point {<br>X: double<br>Y: double<br>}|When the actual location where the extermination of the rat took place is different from the position of the Ejendom (as per the coordinates retrieved from DAWA), then Service Provider should insert the exact location values here.<br>Geospatial position identified by x and y coordinates.|
 |Koordinatsystem|Enum|Coordinate System identifies the system used to interpret the coordinates. Possible values are:<br>- 32632 - UTM 32N (ETRS89)<br>- 25832 - Standard (25832)<br>- 3857 - Web Marcator<br>- 4322 - Lat/lon (DD)|
 |Bemaerkning|String|Free text field for comments fromMunicipalities. Cannot be updated by Bekaempelsesfirma and Bekaemper. |
-|FBemaerkning|String|Free text field to be used for comments by Bekaempelsesfirma and Bekaemper. Can be updated by Municipalities.|
+|BFBemaerkning|String|Free text field to be used for comments by Bekaempelsesfirma and Bekaemper. Can be updated by Municipalities.|
 |Dyr|GUID Array Reference|Set the type of animal sighting with this property. Retrieve the possible values using the method: ReadDyr|
 |HaandhaevelseGennemfoert|Bool|Is in UI known as “Håndhævelse gennemført”<br>When set to TRUE, the user will be able to and must give a value for {Paabudstypes} and {Haandhaevelsestype}.|
 |Haandhaevelsestype|Enum|Is now in UI known as “Håndhævelsestype”<br>When a reprimand was given by the municipality to the Bekæmpelsesfirma or R2-bekæmper. Must not be set or seen by Bekæmpelsesfirma or R2-bekæmper. Allowed values are:<br>- Henstilling<br>- Forvarsel om påbud<br>- Påbud<br>From Version 20.3, this field can only and must be given value when {HaandhaevelsesGennemfoert} is TRUE|
