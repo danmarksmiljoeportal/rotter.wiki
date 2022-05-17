@@ -26,7 +26,7 @@ The UpdateSikringsordning method will be used to both create and edit Sikringsor
 |BekaempelsesfirmaId|Guid|Retrieve the possible values using the method: SearchBekaempelsesfirma|
 |BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string.|
 |Startdato|Datetime|When this Sikringsordning started; if known|
-|Opsigelsesdato<br>Renamed to Ophoersdato from v22.2|Datetime|When this Sikringsordning ended; if it happened|
+|Opsigelsesdato<br>- _Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
 |Ejendom {EjendomUpdate Object}|Ejendomsnummer: Int|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
 |Ejendom {EjendomUpdate Object}|Vejnavn: String|The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
 |Ejendom {EjendomUpdate Object}|Vejkode: Int|A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity.|
