@@ -67,8 +67,8 @@ Search for Sikringsordning for municipality.  This method is used for Municipali
 |Afloebsforholds|Array|Code List can be found here: https://teknik.bbr.dk/kodelister/0/1/0/Afloebsforhold|
 |FromStartDate|Date|Search for sikringsordning startet after this date.|
 |ToStartDate|Date|Search for sikringsordninger startet before this date.|
-|FromOpsigelsesDate_<br>Renamed to FromOphoersdato from v22.2_|Date|Search for sikringsordninger terminated after this date.|
-|ToOpsigelsesDate_<br>Renamed to ToOphoersdato from v22.2_|Date|Search for sikringsordninger terminated before this date.|
+|FromOpsigelsesDate<br>- _Renamed to FromOphoersdato from v22.2_|Date|Search for sikringsordninger terminated after this date.|
+|ToOpsigelsesDate<br>- _Renamed to ToOphoersdato from v22.2_|Date|Search for sikringsordninger terminated before this date.|
 |UpdatedAfterDateTime|Datetime|Search for sikringsordninger created or updated after this date.|
 |UpdatedUntilDateTime|Datetime|Search for sikringsordninger created or updated before this date.|
 
@@ -79,7 +79,7 @@ Search for Sikringsordning for municipality.  This method is used for Municipali
 |BekaempelsesfirmaId|Guid|Retrieve the possible values using the method: SearchBekaempelsesfirma|
 |BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string.|
 |Startdato|Datetime|When this Sikringsordning started; if known|
-|Opsigelsesdato_<br>Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning is no longer applicable|
+|Opsigelsesdato<br>- _Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning is no longer applicable|
 |Ejendom {EjendomUpdate Object}|Ejendomsnummer: String|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
 |Ejendom {EjendomUpdate Object}|Vejnavn: String|The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
 |Ejendom {EjendomUpdate Object}|Vejkode: String|A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity.|
@@ -142,7 +142,7 @@ The UpdateMySikringsordning method will be used to both create and edit Sikrings
 |BekaempelsesfirmaId|Guid|Retrieve the possible values using the method: SearchBekaempelsesfirma|
 |BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string.|
 |Startdato|Datetime|When this Sikringsordning started; if known|
-|Opsigelsesdato_<br>Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
+|Opsigelsesdato<br>- _Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
 |Ejendom {EjendomUpdate Object}|Ejendomsnummer: Int|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
 |Ejendom {EjendomUpdate Object}|Vejnavn: String|The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
 |Ejendom {EjendomUpdate Object}|Vejkode: Int|A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity.|
@@ -187,8 +187,8 @@ This method does not take any input and returns as output only those Sikringsord
 |Afloebsforholds|Array|Code List can be found here: https://teknik.bbr.dk/kodelister/0/1/0/Afloebsforhold|
 |FromStartDate|Date|Search for sikringsordning startet after this date.|
 |ToStartDate|Date|Search for sikringsordninger startet before this date.|
-|FromOpsigelsesDate_<br>Renamed to FromOphoersdato from v22.2_|Date|Search for sikringsordninger terminated after this date.|
-|ToOpsigelsesDate_<br>Renamed to ToOphoersdato from v22.2_|Date|Search for sikringsordninger terminated before this date.|
+|FromOpsigelsesDate<br>- _Renamed to FromOphoersdato from v22.2_|Date|Search for sikringsordninger terminated after this date.|
+|ToOpsigelsesDate<br>- _Renamed to ToOphoersdato from v22.2_|Date|Search for sikringsordninger terminated before this date.|
 |UpdatedAfterDateTime|Datetime|Search for sikringsordninger created or updated after this date.|
 |UpdatedUntilDateTime|Datetime|Search for sikringsordninger created or updated before this date.|
 
@@ -199,7 +199,7 @@ This method does not take any input and returns as output only those Sikringsord
 |BekaempelsesfirmaId|Guid|Retrieve the possible values using the method: SearchBekaempelsesfirma|
 |BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string.|
 |Startdato|Datetime|When this Sikringsordning started; if known|
-|Opsigelsesdato_<br>Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
+|Opsigelsesdato<br>- _Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
 |Ejendom {EjendomUpdate Object}|Ejendomsnummer: String|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
 |Ejendom {EjendomUpdate Object}|Vejnavn: String|The name of the street of the Ejendom. Should be exactly formatted as in DAWA to ensure the system will accept it.|
 |Ejendom {EjendomUpdate Object}|Vejkode: String|A street code that can be found via DAWA. Is combined with Husnr and Postnr to form a distinct identity.|
