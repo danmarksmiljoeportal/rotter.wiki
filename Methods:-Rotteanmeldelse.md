@@ -11,6 +11,9 @@ The UpdateRotteanmeldelse method will be used to both create and edit Rotteanmel
 * Municipalities can add and update Rotteanmeldelse within their own borders.
 * Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to them. 
 * From Version 20.3 the users can specify not only the amount of poison that was used (brought out) to combat the rat occurrence, but also how much of this poison was brought back again after completion. From v21.1 this returned poison information will be required for each type of poison used.
+* From Version 22.2, when logged in user is from a bekæmpelsesfirma OR is an R2-bekæmper then we will have the following extended rule:
+** If user is updating a Rotteanmeldelse and all the array of {Giftanvendelse} objects does not contain at least all of the exact same [RotteanmeldelseGiftAnvendelse] objects as already exist on the database for it, we will throw error: "Du må ikke ændre på allerede indleverede giftanvendelsesobjekter. Hvis du har lavet en fejl må du registrere nye objekter og sidenhen tage de fejlagtige objekter retur når du lukker anmeldelsen."
+** In other words, you cannot allow change of already posted {Giftanvendelse} objects; you can only “edit” these by adding additional {Giftanvendelse} objects OR undo them when completing the rotteanmeldelse by adding appropriate GiftReturned objects.
 
 **Input Object**
 |Properties|Type|Note|
