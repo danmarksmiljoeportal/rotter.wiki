@@ -460,3 +460,43 @@ Identical to Input Object of method: SearchRotteanmeldelse
 |ReasonMessage|String|Descriptive text to explain the code.|
 |ErrorMessage|String|General error message.|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
+
+# Method: GetRotteanmeldelseGiftAnvendelseHistory
+The GetRotteanmeldelseGiftAnvendelseHistory method is used to retrieve log of historical changes that has been done to Giftanvendelse objects on the Rotteanmeldelse.
+
+**Business Rules**
+* Only non-private users can use this method (i.e. only users belonging to municipality, DMP or MST)
+* If user is not authorized then message "Du har ikke adgang til at bruge denne metode."
+* If RotteanmeldelseId is unknown "RotteanmeldelseID findes ikke."
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Rotteanmeldelse that you want log for|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseGiftAnvendelseHistory|Object|Logged item with date and user who did it|
+|RotteanmeldelseGiftAnvendelseHistoryItem|Object|Details of the change using {GiftAnvendelses object}|
+
+# Method: GetRotteanmeldelseBFBemaerkningHistory
+The GetRotteanmeldelseBFBemaerkningHistory method is used to retrieve log of historical changes that has been done to BFBemaerkning objects on the Rotteanmeldelse.
+
+**Business Rules**
+* Only non-private users can use this method (i.e. only users belonging to municipality, DMP or MST)
+* If user is not authorized then message "Du har ikke adgang til at bruge denne metode."
+* If RotteanmeldelseId is unknown "RotteanmeldelseID findes ikke."
+
+**Input Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|Guid|The Rotteanmeldelse that you want log for|
+
+**Output Object**
+|Properties|Type|Note|
+|--|--|--|
+|RotteanmeldelseId|UID|Rotteanmeldelse the log item belongs to|
+|BFBemaerkning|Text|Updated message|
+|AendretAfBrugerID|UID|User who made the change|
+|AndretDato|Datetime|Date and time the change was made|
