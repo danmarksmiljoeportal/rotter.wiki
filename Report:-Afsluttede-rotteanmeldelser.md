@@ -2,7 +2,7 @@
 A chart showing xxx
 
 **Database**
-- Results come from table: **TBD**
+- Results come from table: [report].[AnmeldelseMaaned]
 
 **Access**
 - Report example is found at: https://public-rottereden.miljoeportal.dk/Public
