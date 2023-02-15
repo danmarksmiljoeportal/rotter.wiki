@@ -107,14 +107,12 @@ Sendes til: Kommunen<br>
 
 **Notification type: Når bekæmper har mærket en adresse som fødevarevirksomhed, men adressen ikke er fundet på smileyordningen**<br>
 MessageType=14<br>
-Trigger:<br>
-Trigger algorithm:<br>
+Trigger: Når en bekæmper opretter en rotteanmeldelse hvor adressen ikke er på smileyordningen, men bekæmper har vurderet ejendomme som fødevarevirksomhed.<br>
 Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Når bekæmper har oprettet en anmeldelse på en adresse som også eksisterer på smileyordningen**<br>
 MessageType=15<br>
-Trigger:<br>
-Trigger algorithm:<br>
+Trigger: Når en bekæmper opretter en rotteanmeldelse hvor adressen ikke er på smileyordningen<br>
 Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk<br>
 Sendes til: Kommunen<br>
