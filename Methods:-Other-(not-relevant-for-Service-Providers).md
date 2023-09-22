@@ -42,7 +42,7 @@ A simple method that updates a [Indberetning] record and sets [Status]=2
 |ErrorMessage|String|- General error message<br>- Unknown Indberetning ID: If {IndberetningID} does not exist in [Indberetning]. [ID_Indberetning]<br>- Illegal Status Change Set Status Godkendt: User is only allowed to use the method on [Indberetning] records where Status=1|
 |Errors|String|All errors occurred on server. One service call could fail for multiple errors.|
 
-# Method: 
+# Method: RejectIndberetning
 A simple method that updates a [Indberetning] record and sets [Status]=0.
 
 **Business Rules**
