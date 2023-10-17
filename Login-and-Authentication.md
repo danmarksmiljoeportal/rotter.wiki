@@ -34,12 +34,12 @@ Steps to create a certificate are:
 2. Open command prompt with administrator privileges
 3. Navigate to the folder that contains request.inf file
   Run `certreq -new request.inf mydomain.com.cer`
-  ![image.png](/blob/assets/images/00.png)
-https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/00.png
+  ![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/00.png)
+
 4. Open Microsoft Management Console and Certificate Store
-  ![image.png](/assets/images/01.png)
+  ![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/01.png)
 5. If you are generating the certificate on the same machine that you want to run the sample, you can skip this step. Otherwise, export the certificate with private key to a file named `mydomain.com.pfx`.
-  ![image.png](/assets/images/02.png)
+  ![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/02.png)
 6. Also export the public key to a .cer file. You will need to provide the public key to DMP when you need to establish a trust relationship between your web application and its Miljoeportal.dk identity provider.
 
 ## 1.2. Establish a trust relationship between your app and the identity provider
@@ -49,12 +49,12 @@ You need to send your **mydomain.com signing** (the .cer file which contains the
 ## 1.3. Install certificates to Certificate Store on your server
 
 - Install the **mydomain.com signing** (`mydomain.com.pfx`) to the Personal (My) store
-![image.png](/assets/images/05.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/05.png)
 
 - Grant the access to the certificate for the IIS_IUSRS user. Right click on the certificate => All Tasks -> Manage Private Keys -> Add IIS_IUSRS user
 
 - Install `log-in.miljoeportal.dk.cer` to the Trusted People store
-![image.png](/assets/images/06.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/06.png)
 
 ## 1.4. Set up website configuration
 
@@ -67,7 +67,7 @@ Declare configuration element included in web.config: system.identityModel, syst
 
 2. RotteredenService element
 Contains the information of RotteWS configuration and the STS configuration. You need to use the thumbprint of the **mydomain.com signing** certificate for findValue of the `ActAsCertificate` element.
-![image.png](/assets/images/03.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/03.png)
 
 - RotteWS/ServiceUrl is RotteWS url
   - Prod: https://services-rottereden.miljoeportal.dk/Service.svc
@@ -76,12 +76,12 @@ Contains the information of RotteWS configuration and the STS configuration. You
 - RotteWS/EncryptionCertificate is base64 content of `/certificates/Encryption/services.rottereden.miljoeportal.dk.cer` file.
 
 - Identify/EncryptionCertificate is base64 content of `/certificates/Identify/log-in.miljoeportal.dk.cer` file
-![image.png](/assets/images/04.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/04.png)
 
 - Identify endpoints: RemoteEndpoint, IssuedTokenEndpoint, UserNameEndpoint, CertificateEndpoint
 
 1. system.identityModel and system.identityModel.services elements
-![image.png](/assets/images/07.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/07.png)
 
 - Update mydomain.com for audienceUris and wsFederation/realm element
 - Update `Thumprint of mydomain.com certificate` using the thumbprint of the **mydomain.com signing** certificate.
@@ -89,7 +89,7 @@ Contains the information of RotteWS configuration and the STS configuration. You
 1. Update Application_Start event in Global.asax
 
 Just follow exact code as below
-![image.png](/assets/images/08.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/08.png)
 
 Must enable TLS 1.2 before contacting the service: 
 `ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12`
@@ -99,10 +99,10 @@ Must enable TLS 1.2 before contacting the service:
 `Rotte.WsTrust` library project is located `\src\Exmample\Rotte.WsTrust` consists of WsFed authentication and Rotte service contracts code, download it and add to your web app project as library
 
 `Rotte.WsTrust` already add RotteWS service reference by Visual Studio
-![image.png](/assets/images/09.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/09.png)
 
 In the below code, the `Page_Load` event method shows how get RotteWS service instance from the ActAs security token in the web app
-![image.png](/assets/images/10.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/10.png)
 
 # 2. How to integrate desktop app to the Rotter service
 
@@ -133,7 +133,7 @@ Declare configuration element included in App.config:  RotteredenService
 
 2. RotteredenService element
 Contains the information of RotteWS configuration and Identify configuration
-![image.png](/assets/images/11.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/11.png)
 
 - RotteWS/ServiceUrl is RotteWS url
 \+ Prod: https://services-rottereden.miljoeportal.dk/Service.svc
@@ -148,12 +148,12 @@ Contains the information of RotteWS configuration and Identify configuration
 3. appSettings element
 
 - `PartnerUrl` is url of Partnerorganisationer as example from NatureService, each element is ADFS windows information of each partner: Display name, windows endpoint and identity endpoint
-![image.png](/assets/images/12.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/12.png)
 
 Must enable TLS 1.2 before contacting the service: `ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12`
 
 And example is for loading Partnerorganisationer from `PartnerUrl` as below code
-![image.png](/assets/images/13.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/13.png)
 
 `Rotte.WsTrust` library project is located `\src\Exmample\Rotte.WsTrust` consists of WsFed authentication and Rotte service contracts code, download it and add to your desktop application project as libarary
 `Rotte.WsTrust` already add RotteWS service reference by Visual Studio
@@ -161,17 +161,17 @@ And example is for loading Partnerorganisationer from `PartnerUrl` as below code
 ## 2.2. Login with DMP (Identify) user
 
 Using the username and password is provided by Miljoeportal.dk identity provider system to request the token for RotteWS
-![image.png](/assets/images/14.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/14.png)
 
 
 ## 2.3. Login with Windows Auth (ADFS)
 
 Using Windows domain account of user to get local windows token and coordinate with Identify to issue/exchange the token which access RotteWS. This is overview flow
-![image.png](/assets/images/ADFS_Windows_Auth.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/ADFS_Windows_Auth.png)
 
 Here is the checklist (from Nature) to ensure that your ADFS login will work: https://naturappl.blob.core.windows.net/version3/NatureLoginGuideline.pdf
 
 Finally, the code is as follows:
-![image.png](/assets/images/15.png)
+![image.png](https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/15.png)
 
 In example app, selecting Partnerorganisationer to get windows endpoint and identity endpoint to get local windows token `WsFactory.GetLocalWindowsToken` before exchaning Identify token `WsFactory.ExchangeLocalWindowsTokenToIdentifyToken`. Then we create RotteWS from Identify token
