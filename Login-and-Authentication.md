@@ -34,7 +34,8 @@ Steps to create a certificate are:
 2. Open command prompt with administrator privileges
 3. Navigate to the folder that contains request.inf file
   Run `certreq -new request.inf mydomain.com.cer`
-  ![image.png](/assets/images/00.png)
+  ![image.png](/blob/assets/images/00.png)
+https://github.com/danmarksmiljoeportal/rotter/blob/main/assets/images/00.png
 4. Open Microsoft Management Console and Certificate Store
   ![image.png](/assets/images/01.png)
 5. If you are generating the certificate on the same machine that you want to run the sample, you can skip this step. Otherwise, export the certificate with private key to a file named `mydomain.com.pfx`.
