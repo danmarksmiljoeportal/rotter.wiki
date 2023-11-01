@@ -42,7 +42,7 @@ Sendes til: Kommunen<br>
 
 **Notifikationstype: Anmeldelse blev startet med en gift hvis styrke hverken er "svag" eller "andet"**<br>
 MessageType=6<br>
-Trigger: Når der på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma ikke startes ud med en svag eller "andet" gift.<br>
+Trigger: When a Rat Observation of an R1 or R2 Rat Extermination Company was not started with a Poison where Poison Strength was "weak" or "other".<br>
 Trigger algorithm:<br>
 > Rotteanmeldelse is created/updated WHERE
 > 1) It is created by a Bekæmpelsesfirma/privat bekæmper (BF) AND
