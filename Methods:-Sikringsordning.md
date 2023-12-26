@@ -122,25 +122,13 @@ The UpdateMySikringsordning method will be used to both create and edit Sikrings
 **Business Rules**
 * This method is called with SikringsordningUpdate object.
 * If the identifier of the Sikringsordning business object is set to GUID.EMPTY, then it means that the method will create a new Sikringsordning. If the value is different from GUID.EMPTY, then the method will look to update an existing object. Whenever the method is used, the response will include the SikringsordningID as well as ServiceResult. It is expected that applications using the web service will save the SikringsordningID together with the object so as to later be able to update the object – as well as to ensure that the object was properly updated via the service.
-* There is a special treatment for unknown {Sikringsordning}.{BekaempelsesfirmaCVR}. If the CVR is legal (8 digit number and does not exist in [Bekaempelsesfirma] table, then:
-
-> a. Create new [Bekaempelsesfirma] record; Set:
-> > i. [Bekaempelsesfirma].[Navn] = ”Ukendt {0}” where {0} is now() datetime<br>
-> > ii. [CVR]= {BekaempelsesfirmaCVR}<br>
-> > iii. [IsBekaempelsesfirma]=True<br>
-> > iv. [IsGiftLeverandoer]=False<br>
-> > v. [Active]=False<br>
-
-> b. Send email to all users where [Bruger].[AdminInfoModtager]=True<br>
-> > i. Subject ”Ukendt CVR tilføjet Rottedatabasen”<br>
-> > ii. Text ”Følgende ukendte CVR er tilføjet til Rottedatabasen: {0}” where {0} is the CVR of the new [Bekaempelsesfirma] record<br>
 
 **Input Object**
 |Properties|Type|Note|
 |--|--|--|
 |Id|Guid|Unique identifier|
 |BekaempelsesfirmaId|Guid|Retrieve the possible values using the method: SearchBekaempelsesfirma|
-|BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string.|
+|BekaempelsesfirmaCVR|Guid|Unique and not null or empty; 8 digit string. Must be logged in company!|
 |Startdato|Datetime|When this Sikringsordning started; if known|
 |Opsigelsesdato<br>- _Renamed to Ophoersdato from v22.2_|Datetime|When this Sikringsordning ended; if it happened|
 |Ejendom {EjendomUpdate Object}|Ejendomsnummer: Int|A property number that can be found via DAWA. Is combined with MunicipalityCode to form a distinct identity.|
