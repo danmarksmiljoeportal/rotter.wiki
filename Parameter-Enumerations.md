@@ -18,3 +18,14 @@
 * 7: "Kloak-TV er foretaget inden besøg af rottebekæmper"
 * 8: "Grundejer ønsker ikke røgprøve"
 * 9: "Andet"
+
+### animal
+* 0: ""
+* 1: ""
+* 2: ""
+* 3: ""
+* 4: ""
+* 5: ""
+* 6: ""
+* 7: ""
+* 8: ""
