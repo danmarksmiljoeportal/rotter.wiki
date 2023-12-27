@@ -1,4 +1,4 @@
-# isExterminationPerformed
+### isExterminationPerformed
 
 Enumerations:
 * 0: "Bekæmpelse afventer grundejers forudgående oprydning"
