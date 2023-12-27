@@ -6,3 +6,15 @@
 * 4: "Ingen bekæmpelsespligt - rotter i lukket kloaksystem"
 * 5: "Ingen aktuel rotteforekomst"
 * 6: "Andet"
+
+### noSmokeTestReason
+* 0: "Rottetilholdet skyldes overfladerotter"
+* 1: "Samlebrønd(e) kan ikke findes"
+* 2: "Samlebrønd(e) eksisterer ikke"
+* 3: "Hvis man visuelt kan se at kloakken er faldet sammen"
+* 4: "For stor afstand mellem røgprøvebrønd(e) og ejendom (med rotter)"
+* 5: "Faldstammeudluftning skal først afblændes af VVS installatør"
+* 6: "Ikke alle beboere er hjemme i opgang i etageejendom"
+* 7: "Kloak-TV er foretaget inden besøg af rottebekæmper"
+* 8: "Grundejer ønsker ikke røgprøve"
+* 9: "Andet"
