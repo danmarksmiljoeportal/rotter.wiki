@@ -1,4 +1,4 @@
-### isExterminationPerformed
+### noExterminationReason
 * 0: "Bekæmpelse afventer grundejers forudgående oprydning"
 * 1: "Bekæmpelse afventer grundejers bygningsmæssige foranstaltninger"
 * 2: "Bekæmpelse afventer, at grundejers dyr/husdyr fjernes"
