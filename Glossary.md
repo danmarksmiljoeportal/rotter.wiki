@@ -1,6 +1,6 @@
 | Danish Term | English Term | Description|
 |--|--|--|
-| Bekæmpelsesfirma | Extermination Company | Companies hired by individuals, companies and municipalities to exterminate rats. The type of certification the people doing this work have is called R1 exterminators.|
+| Bekæmpelsesfirma | Extermination Company | Companies hired by individuals, companies and municipalities to exterminate rats. The type of certification the people doing this work have is called R1.|
 | R2-bekæmper | R2 exterminator | A person who is certified to exterminate rats on his own properties. The type of certification is called R2.|
 | DAWA | DAWA | The website which the system uses to ensure validity of addresses. It is expected that Service Providers also validate their addresses against this site before sending them to the web service. For more information: https://dawa.aws.dk/dok/adresser|
 | Sikringsordning | Security Scheme | A contract between a company and a Bekæmpelsesfirma to manage the prevention and extermination of rats on a Property.|
