@@ -20,12 +20,93 @@
 * 9: "Andet"
 
 ### animal
-* 0: ""
-* 1: ""
-* 2: ""
-* 3: ""
-* 4: ""
-* 5: ""
-* 6: ""
-* 7: ""
-* 8: ""
+* 0: "Rotte"
+* 1: "Mus"
+* 2: "Mosegris"
+* 3: "Muldvarp"
+* 4: "Mår"
+* 5: "Pindsvin"
+* 6: "Tudse"
+* 7: "Flagermus"
+* 8: "Andet"
+
+### exterminationMethod
+* 0: "Smækfælder"
+* 1: "Levende fangende fælder"
+* 2: "Elektriske fælder"
+* 3: "Udlægning af gift" (IsPoison)
+* 4: "Andet (f.eks. skydevåben, hund m.m.)"
+
+### injunctionType
+* 0: "Bygninger m.v."
+* 1: "Stikledninger og brønde"
+* 2: "Oprydning inden- og udendørs"
+* 3: "Fuglefodring, dyrehold"
+* 4: "Spiseligt affald"
+* 5: "Foderhåndtering og opbevaring"
+* 6: "Markstakke m.v."
+* 7: "Yderligere undersøgelse"
+* 8: "Vildtfodringspladser"
+* 9: "Andet"
+
+### poison
+* 0: "Chlorophacinon"
+* 1: "Coumatetralyl"
+* 2: "Bromadiolon"
+* 3: "Difenacoum"
+* 4: "Brodifacoum"
+* 5: "Flocoumafen"
+* 6: "Difethialon"
+* 7: "Cholecalciferol"
+
+### poisonType
+* 0: "Ædegift, granuleret, pasta o.lign."
+* 1: "Ædegift, blokprodukt"
+* 2: "Kontaktgift"
+* 3: "Drikkegift"
+
+### ratObserved
+* 0: "Levende"
+* 1: "Døde"
+* 2: "Spor efter rotter"
+
+### reason
+* 0: "Brud på privat stikledning"
+* 1: "Defekt vakuumventil"
+* 2: "Usikret faldstammeudluftning"
+* 3: "Defekt tagnedløb"
+* 4: "Defekt samlebrønd"
+* 5: "Defekt tagbrønd"
+* 6: "Usikret gulvafløb"
+* 7: "Defekt vandlås/manglende vandlås"
+* 8: "Defekte ledninger under eller i bygninger og beboelse"
+* 9: "Defekt offentlig ledning (kommunal/forsyning)"
+* 10: "Defekt offentlig samlebrønd (kommunal/forsyning)"
+* 11: "Usikret ydermur (gulvudluftning, rørgennemføring, sprækker, huller m.v.)"
+* 12: "Utætte døre, porte og vinduer"
+* 13: "Utæt tagkonstruktion"
+* 14: "Bygningsnær plantevækst"
+* 15: "Spiseligt affald udendørs"
+* 16: "Fuglefodring"
+* 17: "Dyrehold (kaniner, fugle m.m.)"
+* 18: "Strejfrotter"
+* 19: "Oplag af diverse materialer"
+* 20: "Åbne land"
+* 21: "Vildtfodringspladser"
+* 22: "Åløb, søer, moser"
+* 23: "Foderspild"
+* 24: "Stenbunker og Vegetation"
+* 25: "Markstakke"
+* 26: "Ensilagestakke"
+* 27: "Andet"
+
+### reasonType
+* 0: "Føderelateret"
+* 1: "Bygningsrelateret"
+* 2: "Afløbsrelateret"
+* 3: "Øvrige Natur-/Kulturrelaterede"
+
+### zone
+* 0: "Landzone"
+* 1: "Byzone"
+* 2: "Sommerhusområde"
