@@ -63,7 +63,6 @@
 * 0: "Ædegift, granuleret, pasta o.lign."
 * 1: "Ædegift, blokprodukt"
 * 2: "Kontaktgift"
-* 3: "Drikkegift"
 
 ### ratObserved
 * 0: "Levende"
