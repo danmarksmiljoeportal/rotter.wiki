@@ -50,14 +50,14 @@
 * 9: "Andet"
 
 ### poison
-* 0: "Chlorophacinon"
-* 1: "Coumatetralyl"
-* 2: "Bromadiolon"
-* 3: "Difenacoum"
-* 4: "Brodifacoum"
-* 5: "Flocoumafen"
-* 6: "Difethialon"
-* 7: "Cholecalciferol"
+* 1: "Chlorophacinon"
+* 2: "Coumatetralyl"
+* 3: "Bromadiolon"
+* 4: "Difenacoum"
+* 5: "Brodifacoum"
+* 6: "Flocoumafen"
+* 7: "Difethialon"
+* 8: "Cholecalciferol"
 
 ### poisonType
 * 0: "Ædegift, granuleret, pasta o.lign."
