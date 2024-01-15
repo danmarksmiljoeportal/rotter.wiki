@@ -13,7 +13,7 @@ You can learn more about using the REST service via Swagger. You can find links 
 | UDV | Swagger | https://?.udv.miljoeportal.dk/swagger/ |
 | UDV | Bekæmper web site | https://bekaemper.udv.miljoeportal.dk/ |
 | UDV | Municipality web site (new) | https://rotte.udv.miljoeportal.dk/ |
-| UDV | Municipality web site (new) | https://rotte.udv.miljoeportal.dk/ |
+| UDV | Municipality web site (old) | https://rottehullet.udv.miljoeportal.dk/ |
 | TEST | REST | https://?.test.miljoeportal.dk/ |
 | TEST | SOAP | https://services-rottereden.test.miljoeportal.dk/Service.svc |
 | TEST | Swagger | https://?.test.miljoeportal.dk/swagger/ |
@@ -33,14 +33,4 @@ You can learn more about using the REST service via Swagger. You can find links 
 | PROD | Municipality web site (new) | https://rotte.miljoeportal.dk/ |
 | PROD | Municipality web site (old) | https://rottehullet.miljoeportal.dk/ |
 
-If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
-
-If you need information on how to get authorized for using the REST endpoint, please click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Authentication-and-Authorisation).
-
-If you need information on how to use the public API to get parcels, please click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Public-Parcel-API-Guideline).
-
-If you need information on the necessary roles and rights in order to use methods in the REST service, please click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Roles).
-
-If you need help to get started using the REST API you can download the sample app from [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Sample-App).
-
-For a general overview of what the different error messages mean you can click [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Errors).
+If you need information on how to get authorized for using the REST endpoint, please click [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Authentication-and-Authorization).
