@@ -9,26 +9,29 @@ You can learn more about using the REST service via Swagger. You can find links 
 | Environment | Type | Endpoint | 
 | ----------- | ---------------- |----| 
 | UDV | REST | https://?.udv.miljoeportal.dk/ |
-| UDV | SOAP | https://?.udv.miljoeportal.dk/ |
+| UDV | SOAP | https://services-rottereden.udv.miljoeportal.dk/Service.svc |
 | UDV | Swagger | https://?.udv.miljoeportal.dk/swagger/ |
-| UDV | Bekæmper web site | https://jord-api.udv.miljoeportal.dk/openapi |
-| UDV | Municipality web site | https://jord-report.udv.miljoeportal.dk/ |
-| TEST | REST | https://?.udv.miljoeportal.dk/ |
-| TEST | SOAP | https://?.udv.miljoeportal.dk/ |
-| TEST | Swagger | https://?.udv.miljoeportal.dk/swagger/ |
-| TEST | Bekæmper web site | https://jord-api.udv.miljoeportal.dk/openapi |
-| TEST | Municipality web site | https://jord-report.udv.miljoeportal.dk/ |
-| DEMO | REST | https://?.udv.miljoeportal.dk/ |
-| DEMO | SOAP | https://?.udv.miljoeportal.dk/ |
-| DEMO | Swagger | https://?.udv.miljoeportal.dk/swagger/ |
-| DEMO | Bekæmper web site | https://jord-api.udv.miljoeportal.dk/openapi |
-| DEMO | Municipality web site | https://jord-report.udv.miljoeportal.dk/ |
-| PROD | REST | https://?.udv.miljoeportal.dk/ |
-| PROD | SOAP | https://?.udv.miljoeportal.dk/ |
-| PROD | Swagger | https://?.udv.miljoeportal.dk/swagger/ |
-| PROD | Bekæmper web site | https://jord-api.udv.miljoeportal.dk/openapi |
-| PROD | Municipality web site | https://jord-report.udv.miljoeportal.dk/ |
-
+| UDV | Bekæmper web site | https://bekaemper.udv.miljoeportal.dk/ |
+| UDV | Municipality web site (new) | https://rotte.udv.miljoeportal.dk/ |
+| UDV | Municipality web site (new) | https://rotte.udv.miljoeportal.dk/ |
+| TEST | REST | https://?.test.miljoeportal.dk/ |
+| TEST | SOAP | https://services-rottereden.test.miljoeportal.dk/Service.svc |
+| TEST | Swagger | https://?.test.miljoeportal.dk/swagger/ |
+| TEST | Bekæmper web site | https://bekaemper.test.miljoeportal.dk/ |
+| TEST | Municipality web site (new) | https://rotte.test.miljoeportal.dk/ |
+| TEST | Municipality web site (old) | https://rottehullet.test.miljoeportal.dk/ |
+| DEMO | REST | https://?.demo.miljoeportal.dk/ |
+| DEMO | SOAP | https://services-rottereden.demo.miljoeportal.dk/Service.svc |
+| DEMO | Swagger | https://?.demo.miljoeportal.dk/swagger/ |
+| DEMO | Bekæmper web site | https://bekaemper.demo.miljoeportal.dk/ |
+| DEMO | Municipality web site (new) | https://rotte.demo.miljoeportal.dk/ |
+| DEMO | Municipality web site (old) | https://rottehullet.demo.miljoeportal.dk/ |
+| PROD | REST | https://?.miljoeportal.dk/ |
+| PROD | SOAP | https://services-rottereden.miljoeportal.dk/Service.svc |
+| PROD | Swagger | https://?.miljoeportal.dk/swagger/ |
+| PROD | Bekæmper web site | https://bekaemper.miljoeportal.dk/ |
+| PROD | Municipality web site (new) | https://rotte.miljoeportal.dk/ |
+| PROD | Municipality web site (old) | https://rottehullet.miljoeportal.dk/ |
 
 If you need information on how to use Swagger, we have added a small guideline [here](https://github.com/danmarksmiljoeportal/DkJord/wiki/Swagger---How-To).
 
