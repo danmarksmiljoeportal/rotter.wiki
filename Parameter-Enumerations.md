@@ -109,3 +109,12 @@
 * 0: "Landzone"
 * 1: "Byzone"
 * 2: "Sommerhusområde"
+
+### tilsynsresultat
+* 0: "Rottefri"
+* 1: "Rotter"
+
+### bekaempelsesfirmaPaabudstype
+* 0: "Henstilling"
+* 1: "Indskærpelse"
+* 2: "Påbud- herunder varsel om påbud"
