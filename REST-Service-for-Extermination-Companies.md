@@ -2,4 +2,16 @@ The following guide presents an introduction to how we expect a system, managing
 
 # Main Data Objects
 
-Systems mainly just need to worry about three main object types, namely Rat Occurrences, Security Schemes, and 
+Systems mainly just need to worry about two main object types, namely Rat Occurrences and Security Schemes.
+
+Rat Occurrences are registrations that cover the entire process of being informed about an observation of a rat, the property information, the follow-up activities, the extermination efforts, and the completion of the efforts. 
+
+Security Schemes contain information about the contracts between Extermination Companies and households for the recurring rat extermination support.
+
+Extermination Companies are responsible for submitting in realtime the updated information they have for both the object types. So it is important to understand both the methods for creating as well as updating data from internal systems to Rottedatabasen. Below we will go through the likely use of the  exposed methods in the Rottedatabasen API.
+
+First step to integration with the API is ensuring authentication and authorization works. You can read more about how this is done [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Authentication-and-Authorization).
+
+# Methods necessary for submitting Security Schemes
+
+
