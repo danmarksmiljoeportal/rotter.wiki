@@ -12,6 +12,6 @@ Extermination Companies are responsible for submitting in realtime the updated i
 
 First step to integration with the API is ensuring authentication and authorization works. You can read more about how this is done [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Authentication-and-Authorization).
 
-# Methods necessary for submitting Security Schemes
+# Integrating Security Schemes
 
-
+The Security Scheme object is relatively simple as its main properties are an address and a start and end date.
