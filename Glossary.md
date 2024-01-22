@@ -26,7 +26,7 @@
 | Ejendomstype  | Property Type | Required information on Ejendom objects. Requires one of 6 strings as value: Tilsynspligtig ejendom; Kommunal institution m.v.; Anden industri; Beboelsesejendom; Privat-, statslig- eller regional institution m.v.; Andet.|
 | Min Ejendom | My Property | An object used for R2 Exterminators to save the properties that belong to them |
 | Årsag | Cause | Short name for 'Cause of Rat Infestation' |
-| Årsager til rotteforekomst | Cause of Rat Infestation |
+| Årsager til rotteforekomst | Causes of Rat Infestation | Causes why rats were observed on a property |
 | Årsagstyper | Cause Type | A top level grouping of Causes of Rat Infestation |
 | Ingen Røgprøve Årsager | No Smoke Test Reasons  | Possible reasons why smoke tests were not done on a Rat Occurrence |
 | Ingen Bekæmpelse Årsager | No Extermination Reasons | Possible reasons why extermination was not carried out on a Rat Occurrence |
