@@ -17,7 +17,9 @@
 | Tilsynsresultater | Supervision Results | Outcomes available as the result of a visit to a regulated property |
 | Kampagne | Visits to regulated properties | Same as 'Besøg på tilsynspligtige ejendomme'. A visit on a specific Ejendom to check for the existence of rats.|
 | Notifikation | Notification | A system generated message to inform municipalities or exterminators about an event. You can read a list of the supported notifications [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Notifications). |
-| Håndhævelse, privat bekæmpelse | Enforcement, private extermination | When the municipality officially sends a warning to an Extermination Company or R2 Exterminator due to improper handling of rat extermination responsibilities |
+| Håndhævelse, privat bekæmpelse | Enforcement, private extermination | When the municipality officially carries out an Enforcement Action towards an Extermination Company or R2 Exterminator due to improper handling of rat extermination responsibilities |
+| Påbud | Injunction | When the municipality officially carries sends an Injunction to an Extermination Company or R2 Exterminator due to improper handling of rat extermination responsibilities |
+| Påbudstyper | Injunction Types | Types of Injunctions presented to Extermination Companies |
 | Godkendt | Approved | The status give by Miljøstyrelsen to Yearly Submission Reports that contain all necessary information |
 | Afvist | Rejected | The status give by Miljøstyrelsen to Yearly Submission Reports that lack necessary information |
 | Ejendom  | Property | Three of the object types all contain property information in a common object format. These three object types are Rat Occurrence, Security Scheme, and Visits to regulated properties |
