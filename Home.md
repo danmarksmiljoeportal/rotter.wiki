@@ -33,4 +33,6 @@ You can learn more about using the REST service via Swagger. You can find links 
 | PROD | Municipality web site (new) | https://rotte.miljoeportal.dk/ |
 | PROD | Municipality web site (old) | https://rottehullet.miljoeportal.dk/ |
 
-If you need information on how to get authorized for using the REST endpoint, please click [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Authentication-and-Authorization).
+If you need information on how to get authorized for using the REST endpoint, click [here](https://github.com/danmarksmiljoeportal/rotter/wiki/Authentication-and-Authorization).
+
+If you need to know how to set up code to integrate to the REST endpoint, click [here] (https://github.com/danmarksmiljoeportal/rotter/wiki/Sample-App).
