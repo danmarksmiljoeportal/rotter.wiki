@@ -11,6 +11,7 @@ With NSwag, you don't need an existing API—you can use third-party APIs that i
 - If there is any issue with `Required = Newtonsoft.Json.Required.DisallowNull` when trying to generate the code (please refer to https://github.com/RicoSuter/NSwag/issues/1991).
 
 # 2. OAuth authorization
+
 The image below describes how the sample app requests authorization code and access token.
 
 ![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/auth%20flow.PNG)
@@ -56,4 +57,3 @@ How to initialize a JordClient:
 After logining with the oidcClient(we've already setup this), httpClient will consume the AccessToken returned after the authorization as a bearer token to create a RotteClient. After creating the RotteClient successfully, you can use all the methods the client exposes itself.
 
 For example: ?Client.IsAliveAsync(), ?Client.GetClaimsAsync()...
-
