@@ -492,3 +492,272 @@ A chart showing xxx
 
 ***
 
+# Rotteanmeldelser (indendørs udendørs)
+A chart showing xxx
+
+**Database**
+- Results come from table: [report].[AnmeldelseAar]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Rotteanmeldelser (rotter andre dyr)
+A chart showing xxx
+
+**Database**
+- Results come from table: [report].[AnmeldelseAar]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Rotteanmeldelser fordelt på ejendomstyper
+A chart showing xxx
+
+**Database**
+- Results come from table: [RotteanmeldelserPerEjendomstype]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Rotteanmeldelser inkl. rotter registreret ved kampagnebesøg i landzone landbrugsejendomme i byzone
+A chart showing xxx
+
+**Database**
+- Results come from table: [report].[AnmeldelseAar]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Rottespærrer på kommunale institutioner
+A chart showing xxx
+
+**Database**
+- Results come from table: [Report].[Rottespaerer]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Rottespærrer på private, statslige og regionale institutioner m.v.
+A chart showing xxx
+
+**Database**
+- Results come from table: [report].[RottespaererPrivate]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Samlede årlige opgørelser af kommunale udgifter
+A chart showing xxx
+
+**Database**
+- Results come from table: [report].[KommuneOmkostninger]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
+
+***
+
+# Udgifter til rottebekæmpelsen
+A chart showing xxx
+
+**Database**
+- Results come from table: [dbo].[Indberetning]
+
+**Access**
+- Report example is found at: https://public-rottereden.miljoeportal.dk/Public
+- REST service response format: Image
+- REST service endpoint: https://public-rest-rottereden.miljoeportal.dk/report/v1/
+- REST service request format: jsonpasync/xxx **TBD**
+
+**Recalculate Logic**
+- No results were manually imported
+- Locked results (meaning they are locked for change): 2015, 2016, 2017
+- Results calculated recurringly: 2018, 2019, 2020, 2021
+
+## Filters
+
+**Kommune (municipality)**
+- "Hele landet" calculates values accross all municipalities
+- 98 municipalities in dropdown
+
+**År (year)**
+- "Fra år" hardcoded to xxx **TBD**
+- "Til år" always current year
+- The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
+
+## Results
+
+**TBD**
