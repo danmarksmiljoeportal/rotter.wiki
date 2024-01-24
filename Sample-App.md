@@ -1,8 +1,8 @@
 # 1. Setup
 
-Sample app: https://github.com/danmarksmiljoeportal/DkJord/tree/master/Sample
+Sample app: {Insert link}
 
-The sample app does a full authorization flow (OAuth2) and then makes a request to [DKJord API (dev)](https://jorddev-api.azurewebsites.net/). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials for the authorization.
+The sample app does a full authorization flow (OAuth2) and then makes a request to [ROTTE API (test (?))](www.google.com). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials for the authorization.
 
 ## How to generate C# API Client from swagger via NSwagStudio
 With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
@@ -22,9 +22,9 @@ The image below describes how the sample app requests authorization code and acc
 5. Client app presents the authorization code at the token endpoint.
 6. Token endpoint validates the authorization code and issues the tokens requested.
 
-# 3. Jord Api Client
+# 3. Rotte Api Client
 
-The JordClient code is generated based on the config.nswag by using NSwagStudio. The client code exposes an easy way to get started consuming API's via a provided end point.
+The RotteClient code is generated based on the config.nswag by using NSwagStudio. The client code exposes an easy way to get started consuming API's via a provided end point.
 
 How to initialize a JordClient:
 
@@ -53,7 +53,7 @@ How to initialize a JordClient:
             return jordClient;
         }
 
-After logining with the oidcClient(we've already setup this), httpClient will consume the AccessToken returned after the authorization as a bearer token to create a JordClient. After creating the JordClient successfully, you can use all the methods the client exposes itself.
+After logining with the oidcClient(we've already setup this), httpClient will consume the AccessToken returned after the authorization as a bearer token to create a RotteClient. After creating the RotteClient successfully, you can use all the methods the client exposes itself.
 
-For example: jordClient.IsAliveAsync(), jordClient.GetClaimsAsync()...
+For example: ?Client.IsAliveAsync(), ?Client.GetClaimsAsync()...
 
