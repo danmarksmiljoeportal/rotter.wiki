@@ -1,4 +1,4 @@
-# General information
+# Afsluttede rotteanmeldelser
 A chart showing xxx
 
 **Database**
@@ -15,7 +15,7 @@ A chart showing xxx
 - Locked results (meaning they are locked for change): 2015, 2016, 2017
 - Results calculated recurringly: 2018, 2019, 2020, 2021
 
-# Filters
+## Filters
 
 **Kommune (municipality)**
 - "Hele landet" calculates values accross all municipalities
@@ -26,6 +26,7 @@ A chart showing xxx
 - "Til år" always current year
 - The year an RA belongs to depends on its anmeldelsesdato i.e. which year it is within: 1/1-{year} to 31/12-{year}
 
-# Results
+## Results
 
 **xxx **TBD**
+
