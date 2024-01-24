@@ -54,5 +54,3 @@ How to initialize a RotteClient:
         }
 
 After logining with the oidcClient(we've already setup this), httpClient will consume the AccessToken returned after the authorization as a bearer token to create a RotteClient. After creating the RotteClient successfully, you can use all the methods the client exposes itself.
-
-For example: ?Client.AccountAsync(), ...
