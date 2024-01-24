@@ -13,7 +13,7 @@ With NSwag, you don't need an existing API—you can use third-party APIs that i
 # 2. OAuth authorization
 The image below describes how the sample app requests authorization code and access token.
 
-![](https://github.com/danmarksmiljoeportal/DkJord/blob/master/auth%20flow.PNG)
+![](https://github.com/danmarksmiljoeportal/rotter/blob/main/RotteAppImage.png)
 
 1. Sample app opens a browser tab with the authorization request ([https://log-in.test.miljoeportal.dk/runtime/oauth2](https://log-in.test.miljoeportal.dk/runtime/oauth2)).
 2. Authorization endpoint receives the authorization request, authenticates the user, and obtains authorization. Authenticating the user may involve chaining to other authentication systems.
