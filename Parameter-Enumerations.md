@@ -117,4 +117,4 @@
 ### bekaempelsesfirmaPaabudstype
 * 0: "Henstilling" || "Recommendation"
 * 1: "Indskærpelse" || "Warning"
-* 2: "Injunction - including notice of injunction" || ""
+* 2: "Påbud - herunder varsel om påbud" || "Injunction - including notice of injunction"
