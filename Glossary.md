@@ -2,12 +2,14 @@
 |--|--|--|
 | Rotteanmeldelse | Rat Occurrence | All data related to both the initial observation of a rat, extermination efforts of the rat, and registration of reasons and injunctions in connection with the occurrence. |
 | Anmeldelsesdato | Reported date | The reported date is the date that the municipality or exterminator received information that rats were observed.|
+| Afslutningsdato | Completed date | The date that the Rat Occurrence is seen as completed |
 | Ejer, lejer eller dennes repræsentant informeret om giftudlægning? | Owner, tenant or their representative informed about poison usage? | Question of Rat Occurrence form |
 | Giftudlægning | Poison usage | When poison is disposed for a Rat Occurrence |
 | Gifthjemtagning | Poison returned | When unused disposed poison was returned again from the Rat Occurrence activity |
 | Bekæmpelsesfirma | Extermination Company | Companies hired by individuals, companies and municipalities to exterminate rats. The type of certification the people doing this work have is called R1.|
 | R2-bekæmper | R2 exterminator | A person who is certified to exterminate rats on his own properties. The type of certification is called R2.|
 | Bekæmper | Exterminator | A person from a Municipality, Bekæmpelsesfirma or a R2-bekæmper who does the actual rat extermination on the Rotteanmeldelse.|
+| Erhvervsdrivende | Business owner | The owner of the business |
 | DAWA | DAWA | The website which the system uses to ensure validity of addresses. It is expected that Service Providers also validate their addresses against this site before sending them to the web service. For more information: https://dawa.aws.dk/dok/adresser |
 | Sikringsordning | Security Scheme | A contract between a company and a Bekæmpelsesfirma to manage the prevention and extermination of rats on a Property.|
 | Serviceudbyder | Service Provider | Systems and applications using the Rotte Web Service for supplying services for their users.|
@@ -40,4 +42,5 @@
 | Myndighed | Authority | A common denomination for Municipalities and Miljøstyrelsen |
 | Modtager | Receiver | Entity who will receive a notification |
 | Dyr | Animals | The type of animal causing a Rat Occurrence |
+
 
