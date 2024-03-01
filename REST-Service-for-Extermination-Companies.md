@@ -35,3 +35,10 @@ When you later want update the Rat Occurrence, you will use this {Id} with the m
 Municipalities might add information to Rat Occurrences that you own when these exist within their borders. If you wish to make sure that such information is updated to your own database, you can use the method POST / RatOccurrence / Search to extract records from the Rotte database. You can use the attribute UpdatedFrom to find records which were updated later than a time stamp on the object on your own database.
 
 If you have Documents attached to your Rat Occurrences, you can use the methods POST / Document to add them and DELETE / Document / {Id} to remove them again. To update a document, you must first delete it, then add it again.
+
+# Advanced Integration Options
+
+Most extended features are accessible from the Rotte web site and need not be implemented into third party systems. But the methods are equally accessible, so you may choose to do so given it fits into your system strategy. 
+* GET / Account - methods to obtain content of user's token.
+* GET / Notification - methods for retrieving important messages from the system to either Municipality users or Extermination users.
+* PUT / RatOccurrence / {Id} / Parent / Reject & Approve - in order to take over Rat Occurrences from R2-Exterminators who have sent them on an R1 Extermination Company for processing
