@@ -50,18 +50,18 @@
 * 9: "Andet" || "Other"
 
 ### poison
-* 1: "Chlorophacinon" || "Chlorophacinone"
-* 2: "Coumatetralyl" || "Coumatetralyl"
-* 3: "Bromadiolon" || "Bromodiolone"
-* 4: "Difenacoum" || "Difenacoum"
-* 5: "Brodifacoum" || "Brodifacoum"
-* 6: "Flocoumafen" || "Flocoumafen"
-* 7: "Difethialon" || "Difethialone"
-* 8: "Cholecalciferol" || "Cholecalciferol"
+* 1: "Chlorophacinon" || "Chlorophacinone" (strength = weak)
+* 2: "Coumatetralyl" || "Coumatetralyl" (strength = weak)
+* 3: "Bromadiolon" || "Bromodiolone" (strength = medium)
+* 4: "Difenacoum" || "Difenacoum" (strength = medium)
+* 5: "Brodifacoum" || "Brodifacoum" (strength = strong)
+* 6: "Flocoumafen" || "Flocoumafen" (strength = strong)
+* 7: "Difethialon" || "Difethialone" (strength = strong)
+* 8: "Cholecalciferol" || "Cholecalciferol" (strength = other)
 
 ### poisonType
-* 0: "Edible poison, granulated, paste etc." || ""
-* 1: "Edible poison, block product" || ""
+* 0: "Ædegift, granuleret, pasta o.lign." || "Edible poison, granulated, paste etc."
+* 1: "Ædegift, blokprodukt" || "Edible poison, block product"
 * 2: "Kontaktgift" || "Contact poison"
 
 ### ratObserved
