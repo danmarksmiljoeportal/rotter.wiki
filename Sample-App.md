@@ -2,7 +2,7 @@
 
 Sample app: https://github.com/danmarksmiljoeportal/rotter/blob/main/Sample.zip
 
-The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [ROTTE API (Test)](https://rotte.test.miljoeportal.dk/api/swagger). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials (Identify connection (Integration) with the information:  `authority`, `client id` and `client secret`, `redirectUri (https://127.0.0.1:7279)`) for the authorization as well as User Accounts with necessary roles for testing the full login process.
+The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [ROTTE API (Test)](https://rotte.test.miljoeportal.dk/api/swagger). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials (Identify connection (Integration) with the information:  `authority`, `client id` and `client secret`, `redirectUri (https://127.0.0.1:7279)`) for the authorization as well as User Accounts with necessary claim types and values for testing the full login process.
 
 ## How to generate C# API Client from swagger via NSwagStudio
 With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
