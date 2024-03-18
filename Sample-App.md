@@ -2,7 +2,7 @@
 
 Sample app: https://github.com/danmarksmiljoeportal/rotter/blob/main/Sample.zip
 
-The sample app does a full authorization flow (OAuth2) and then makes a request to [ROTTE API (test)](https://rotte.test.miljoeportal.dk/api/swagger). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get an account login.
+The sample app does a full authorization flow (OIDC/OAuth2) and then makes a request to [ROTTE API (Test)](https://rotte.test.miljoeportal.dk/api/swagger). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get a set of client credentials (Identify connection (Integration) with the information:  `authority`, `client id` and `client secret`, `redirectUri (https://127.0.0.1:7279)`) for the authorization as well as User Accounts with necessary roles for testing the full login process.
 
 ## How to generate C# API Client from swagger via NSwagStudio
 With NSwag, you don't need an existing API—you can use third-party APIs that incorporate Swagger and generate a client implementation. NSwag allows you to expedite the development cycle and easily adapt to API changes.
@@ -21,7 +21,28 @@ The image below describes how the sample app requests authorization code and acc
 4. Client receives the authorization code from the redirect URI.
 5. Client app presents the authorization code at the token endpoint.
 6. Token endpoint validates the authorization code and issues the tokens requested.
+7. Contact DMP to get Identify connection (Integration) with the information: `authority`, `client id` and `client secret`, `redirectUri (https://127.0.0.1:7279)`
+8. Update `client id` and `client secret`
 
+        private static OidcClient InitializeLoginClient()
+        {
+            int port = 7279;
+
+            string authority = "https://log-in.test.miljoeportal.dk/runtime/oauth2";
+
+            string clientId = "** insert client id **";
+            string clientSecret = "** insert client secret **";
+
+            string redirectUri = string.Format($"https://127.0.0.1:{port}");
+            .......
+            ........
+        }
+
+9. CVR are required by Rotte Api
+
+    The login user must have valid CVR to access Jord api methods:
+
+    In the case, Rotte Api return Forbidden (403), just contact DMP to get correct CVR for the user.
 # 3. Rotte Api Client
 
 The RotteClient code is generated based on the config.nswag by using NSwagStudio. The client code exposes an easy way to get started consuming API's via a provided end point.
