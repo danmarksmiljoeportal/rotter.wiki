@@ -1,6 +1,6 @@
 # 1. Setup
 
-Sample app: https://github.com/danmarksmiljoeportal/rotter/tree/main/Sample
+Sample app: 
 
 The sample app does a full authorization flow (OAuth2) and then makes a request to [ROTTE API (test)](https://rotte.test.miljoeportal.dk/api/swagger). Please contact Danmarks Miljøportal's support at support@miljoeportal.dk to get an account login.
 
