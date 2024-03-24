@@ -20,4 +20,5 @@ Municipalities can add and update Rotteanmeldelse within their own borders. Bek√
 ### Specifying returned poison
 Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
 
+### Editing Used and Returned Poison registrations
 When logged in user is from an Extermination Company OR is an R2 Exterminator, then we will have then User cannot change already submitted Poison Usage or Return records. To correct you must add additional records that adjust the total value.
