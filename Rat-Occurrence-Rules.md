@@ -22,3 +22,17 @@ Users can specify not only the amount of poison that was used (brought out) to c
 
 ### Editing Used and Returned Poison registrations
 When logged in user is from an Extermination Company OR is an R2 Exterminator, then we will have then User cannot change already submitted Poison Usage or Return records. To correct you must add additional records that adjust the total value.
+
+# Final Calculation of Returned Poison Required
+In order to ensure, that a final tally is carried out of poison used as compared to poison returned on a Rat Occurrence record, poison returned records will be required for all poison / poison type combinations, which until the completion date has a net usage of above 0 kilogram. This rule will be applied to the methods for create and update Rat Occurrence records. The rule specifies that:
+
+WHEN
+- A Rat Occurrence's completedDate is NOT NULL and notifiedDate (anmeldelsesdato) is equal to or larger than July 1, 2024.
+THEN
+- The rule requires that there must exist poisonReturneds objects for any combination of poison and poisonType used (poisonUseds) on the Rat Occurrence.
+WHERE:
+- the poisonUseds.Date = completedDate AND
+- the net poison used* on the Rat Occurrence for the poison and poisonType is more than 0 kilogram (* net poison used is calculated as all the used poison/poisonType minus all the returned poison/poisonType on the Rat Occurrence) AND
+- the amount registered must be equal to or above 0 kilogram* (*I.e. if there is no final change for returned poison, you must still register a poisonReturneds record for the poison/poisonType where amount=0).
+ELSE
+- You will not be allowed to register the Rat Occurrence record and get error message "You have to make a final registration of returned poison on the date of completion for any combination of poison/poisontype that you have used on the Rat Occurrence. You are missing final returned poison registrations for the following poison/poisontypes: {poison_1/poisontype_1}, {poison_2/poisontype_2}, ..., {poison_n/poisontype_n}."
