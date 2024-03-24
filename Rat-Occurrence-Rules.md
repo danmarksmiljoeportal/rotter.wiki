@@ -17,7 +17,7 @@ You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on
 ## Restrictions on setting Address or Extermination Company Owner on Rat Occurrences
 Municipalities can add and update Rotteanmeldelse within their own borders. Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to themselves.
 
-## Specifying returned poison
+## Registering Returned Poison
 Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
 
 ## Editing Used and Returned Poison registrations
