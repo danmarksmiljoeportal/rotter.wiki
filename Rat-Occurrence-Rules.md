@@ -9,7 +9,7 @@ You cannot create a Rat Occurrence record on the same address and coordinate per
 ## Continuos Update of Rat Occurrence records
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. 
 
-Municipalities are required to send completed Rotteanmeldelse. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a Completion Date as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to ekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
+Municipalities are required to send completed Rotteanmeldelse. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a Completion Date as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to bekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
 
 ## Avoiding Close Date Proximity records on the same address
 You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on the same address, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Logic being, that you need to reopen and continue the earlier one instead of making a new one.
@@ -45,3 +45,68 @@ WHERE:
 
 ELSE
 - You will not be allowed to register the Rat Occurrence record and get error message "You have to make a final registration of returned poison on the date of completion for any combination of poison/poisontype that you have used on the Rat Occurrence even if that value is 0. You are missing final returned poison registrations for the following poison/poisontypes: {poison_1/poisontype_1}, {poison_2/poisontype_2}, ..., {poison_n/poisontype_n}."
+
+## Follow-up date
+- Each follow-up date value must be unique.
+- Only one follow-up date value can be set in the future.
+- All follow-up date values must be after the reported date.
+- All follow-up date values must be before the completed date.
+
+## Metadata for R2-extermination company
+Find parameter enumerations at https://github.com/danmarksmiljoeportal/rotter/wiki/Parameter-Enumerations
+
+R2-extermination companies can't choose the following when updating Rat Occurrences:
+- Poison with key value: 5, 6, 7
+- Animal with key value: 2, 3, 4, 5, 6, 7, 8
+- All values of NoExterminationReason
+
+## Validate Extermination Performed By
+#### Municipality
+- It must have a value and be within a specified list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
+
+#### Extermination company
+- Automatically set this value based on the token's role with two values `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`.
+
+#### Validation
+  - When value = `Kommunal bekæmpelse - eget personale`:
+    - CompletedDate must be have a value.
+    - ExterminationCompany must be null.
+  -  When value <> `Kommunal bekæmpelse - eget personale`:
+    - ExterminationCompany must have value and existed in database.
+    - When value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma`: ExterminationCompany must be R1
+    - When value = `Privat bekæmpelse (R2-autorisation)` : ExterminationCompany must be R2
+
+
+## Require data request for Create/Update Rat Occurrence record
+#### Required data
+
+- ExterminationMethods: 
+  - Must be entered as input values when IsExterminationPerformed = true.
+  - Value must be unique
+  - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poison used must be specified.
+- Property:
+  - HouseNumber: Must have value
+  - ZIPCode: Must have value and greater than 0
+  - StreetCode & StreetName: At least one of them must have a value.
+  - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
+
+#### Required data for Municipalities
+- Include [Validate Extermination Performed By](#validate-extermination-performed-by)
+- InjunctionTypes, EnforcementType:
+  - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
+  - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
+- Exterminator, AuthorizationNumber:  At least one of them must have a value.
+
+#### Required Data for Extermination Company
+- Can not change Poison Used which was earlier saved to the database already
+
+#### When Complete Rat Occurrence
+
+- Include [Final Calculation of Returned Poison Required](#final-calculation-of-returned-poison-required)
+- IsSmokeTestPerformed, IsIndoor, IsResidentsInformed, Reasons must have value when animal is Rotte
+
+## Handover Rat Occurence
+Can not update rat occurrence which needs to be accepted or was already handed over
+
+## Yearly submission
+When a Rat Occurrence is completed, the yearly submission's status of the year corresponding to the CompletedDate of the authority which control Property must not be 'Reported' or 'Approved'. I.e. you cannot commit Rat Occurrences to municipalities who have already closed the year in question.
