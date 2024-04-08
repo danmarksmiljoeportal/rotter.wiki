@@ -1,4 +1,4 @@
-Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the added validations that you may encounter when committing Rat Occurrence records.
+Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when committing Rat Occurrence records.
 
 ## Avoiding Address Duplicate Rat Occurrence records
 You cannot create more than one Rat Occurrence on the same address at the same time when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
@@ -9,7 +9,7 @@ You cannot create a Rat Occurrence record on the same address and coordinate per
 ## Continuos Update of Rat Occurrence records
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. 
 
-Municipalities are required to send completed Rotteanmeldelse. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a Completion Date as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to bekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
+Municipalities are required to send **completed** Rotteanmeldelse only. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a Completion Date as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to bekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
 
 ## Avoiding Close Date Proximity records on the same address
 You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on the same address, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Logic being, that you need to reopen and continue the earlier one instead of making a new one.
@@ -20,7 +20,7 @@ Municipalities can add and update Rotteanmeldelse within their own borders. Bek�
 ## Registering Returned Poison
 Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
 
-## Editing Used and Returned Poison registrations
+## Editing Used and Returned Poison Registrations
 When logged in user is from an Extermination Company OR is an R2 Exterminator, then we will have then User cannot change already submitted Poison Usage or Return records. To correct you must add additional records that adjust the total value. 
 
 Technical explanation:
@@ -67,19 +67,16 @@ R2-extermination companies can't choose the following when updating Rat Occurren
 #### Extermination company
 - Any value supplied by an Extermination Company will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` or `Privat bekæmpelse (R2-autorisation)`.
 
-#### Additional Validations depending on value chosen for 'Extermination Performed By' Attribute
+#### Additional Validations depending on Value chosen for 'Extermination Performed By' Attribute
   - When value = `Kommunal bekæmpelse - eget personale`:
     - CompletedDate must be have a value.
     - ExterminationCompany must be null.
   -  When value <> `Kommunal bekæmpelse - eget personale`:
-    - ExterminationCompany must have value and existed in database.
+    - ExterminationCompany must have value and exist in database.
     - When value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma`: ExterminationCompany must be R1
     - When value = `Privat bekæmpelse (R2-autorisation)` : ExterminationCompany must be R2
 
-
-## Require data request for Create/Update Rat Occurrence record
-#### Required data
-
+## Required Data for Create/Update Rat Occurrence Request
 - ExterminationMethods: 
   - Must be entered as input values when IsExterminationPerformed = true.
   - Value must be unique
@@ -90,7 +87,7 @@ R2-extermination companies can't choose the following when updating Rat Occurren
   - StreetCode & StreetName: At least one of them must have a value.
   - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
 
-#### Required data for Municipalities
+#### Required Data for Municipalities
 - Include [Validate Extermination Performed By](#validate-extermination-performed-by)
 - InjunctionTypes, EnforcementType:
   - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
