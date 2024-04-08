@@ -52,10 +52,10 @@ ELSE
 - All follow-up date values must be after the reported date.
 - All follow-up date values must be before the completed date.
 
-## Metadata for R2-extermination company
+## Enumeration Limitations for R2-extermination company
 Find parameter enumerations at https://github.com/danmarksmiljoeportal/rotter/wiki/Parameter-Enumerations
 
-R2-extermination companies can't choose the following when updating Rat Occurrences:
+R2-extermination companies cannot choose the following enumerations when updating Rat Occurrences:
 - Poison with key value: 5, 6, 7
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
@@ -67,7 +67,7 @@ R2-extermination companies can't choose the following when updating Rat Occurren
 #### Extermination company
 - Any value supplied by an Extermination Company will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` or `Privat bekæmpelse (R2-autorisation)`.
 
-#### Additional Validations depending on Value chosen for 'Extermination Performed By' Attribute
+#### Additional Validations depending on Value chosen for exterminationPerformedBy Attribute
   - When value = `Kommunal bekæmpelse - eget personale`:
     - CompletedDate must be have a value.
     - ExterminationCompany must be null.
@@ -76,7 +76,7 @@ R2-extermination companies can't choose the following when updating Rat Occurren
     - When value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma`: ExterminationCompany must be R1
     - When value = `Privat bekæmpelse (R2-autorisation)` : ExterminationCompany must be R2
 
-## Required Data for Create/Update Rat Occurrence Request
+## General Required Data for Create/Update Rat Occurrence Request
 - ExterminationMethods: 
   - Must be entered as input values when IsExterminationPerformed = true.
   - Value must be unique
@@ -87,18 +87,47 @@ R2-extermination companies can't choose the following when updating Rat Occurren
   - StreetCode & StreetName: At least one of them must have a value.
   - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
 
-#### Required Data for Municipalities
+## Required Data for Municipalities
 - Include [Validate Extermination Performed By](#validate-extermination-performed-by)
 - InjunctionTypes, EnforcementType:
   - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
   - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
 - Exterminator, AuthorizationNumber:  At least one of them must have a value.
 
-#### Rules when Animal=Rat ('Rotte')
-When user has chosen that a Rat was identified as the Animal on a Rat Occurrence, then we will do some additional checks when setting the Rat Occurrence as complete.  
+## Completion Rules when Animal='Rat' ('Rotte')
+When user has chosen that a Rat was identified as the Animal on a Rat Occurrence, then we will do some additional checks when setting the Rat Occurrence as complete. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
+- When Animal='Rat' AND CompletedDate<>null THEN
+  - isExterminationPerformed property must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null AND isExterminationPerformed=TRUE THEN
+  - exterminationMethods property must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null THEN
+  - ratObserveds property must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null THEN
+  - isIndoor property must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null THEN
+  - reasons must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - isExterminationPerformed must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - noExterminationReason must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - isSmokeTestPerformed must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+- When Animal='Rat' AND CompletedDate<>null AND isSmokeTestPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - noSmokeTestReason must have a value
+  - ELSE throw error message: DK: '???' EN: '???'
+
+
 
 ## Handover Rat Occurrence
-Can not update rat occurrence which needs to be accepted or was already handed over
+A Rat occurrence, which needs to be accepted or was already handed over, cannot be updated.
 
 ## Yearly submission
-When a Rat Occurrence is completed, the yearly submission's status of the year corresponding to the CompletedDate of the authority which control Property must not be 'Reported' or 'Approved'. I.e. you cannot commit Rat Occurrences to municipalities who have already closed the year in question.
+You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
