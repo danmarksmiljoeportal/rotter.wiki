@@ -100,7 +100,7 @@ R2-extermination companies can't choose the following when updating Rat Occurren
 #### Required Data for Extermination Company
 - Can not change Poison Used which was earlier saved to the database already
 
-#### When Complete Rat Occurrence
+#### Rules When Complete Rat Occurrence
 
 - Include [Final Calculation of Returned Poison Required](#final-calculation-of-returned-poison-required)
 - IsSmokeTestPerformed, IsIndoor, IsResidentsInformed, Reasons must have value when animal is Rotte
