@@ -60,14 +60,14 @@ R2-extermination companies can't choose the following when updating Rat Occurren
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
 
-## Validate Extermination Performed By
+## Validate 'Extermination Performed By' Attribute
 #### Municipality
-- It must have a value and be within a specified list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
+- Must choose a value from the following list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
 
 #### Extermination company
-- Automatically set this value based on the token's role with two values `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`.
+- Any value supplied by an Extermination Company will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` or `Privat bekæmpelse (R2-autorisation)`.
 
-#### Validation
+#### Additional Validations depending on value chosen for 'Extermination Performed By' Attribute
   - When value = `Kommunal bekæmpelse - eget personale`:
     - CompletedDate must be have a value.
     - ExterminationCompany must be null.
@@ -97,15 +97,10 @@ R2-extermination companies can't choose the following when updating Rat Occurren
   - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
 - Exterminator, AuthorizationNumber:  At least one of them must have a value.
 
-#### Required Data for Extermination Company
-- Can not change Poison Used which was earlier saved to the database already
+#### Rules when Animal=Rat ('Rotte')
+When user has chosen that a Rat was identified as the Animal on a Rat Occurrence, then we will do some additional checks when setting the Rat Occurrence as complete.  
 
-#### Rules When Complete Rat Occurrence
-
-- Include [Final Calculation of Returned Poison Required](#final-calculation-of-returned-poison-required)
-- IsSmokeTestPerformed, IsIndoor, IsResidentsInformed, Reasons must have value when animal is Rotte
-
-## Handover Rat Occurence
+## Handover Rat Occurrence
 Can not update rat occurrence which needs to be accepted or was already handed over
 
 ## Yearly submission
