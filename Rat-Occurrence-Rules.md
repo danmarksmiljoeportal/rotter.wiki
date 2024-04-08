@@ -78,18 +78,22 @@ R2-extermination companies cannot choose the following enumerations when updatin
   - StreetCode & StreetName: At least one of them must have a value.
   - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
 - notifiedDate is required
+- Exterminator or AuthorizationNumber:  At least one of them must have a value.
 
 ## CREATE/UPDATE: Completion Rules for Municipality Users Only
+- isEnforcementPerformed ....
 - InjunctionTypes, EnforcementType:
   - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
   - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
-- Exterminator, AuthorizationNumber:  At least one of them must have a value.
 
 ## CREATE/UPDATE: Completion Rules when Animal='Rat' ('Rotte') for All User Types
-When user has chosen that a Rat was identified as the Animal on a Rat Occurrence, then we will do some additional checks when setting the Rat Occurrence as complete. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
+When user sets a Rat Occurrence as complete, we will do some final checks that all required data has been added. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
+- When completedDate<>null THEN
+  - animals property must have a value
+  - ELSE throw error message: DK: 'Du skal vælge det dyr der forårsagede anmeldelsen' EN: 'You must select the animal that caused the occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed property must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal indikere om du har udført bekæmpelse i forbindelse med anmeldelsen' EN: 'You must indicate whether you have carried out extermination efforts in connection with the rat occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed is automatically set to TRUE
 - When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE THEN
@@ -110,6 +114,13 @@ When user has chosen that a Rat was identified as the Animal on a Rat Occurrence
 - When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noExterminationReason must have a value
   - ELSE throw error message: DK: '???' EN: '???'
+- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
+  - isExterminationPerformed is automatically set to TRUE
+- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE
+  - ExterminationMethods must have at least one item selected
+  - ELSE throw error message: DK: '???' EN: '???'
+  - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poisonUseds must be specified.
+  - ELSE throw error message: DK: '???' EN: '???'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isSmokeTestPerformed must have a value
   - ELSE throw error message: DK: '???' EN: '???'
@@ -124,12 +135,6 @@ When user has chosen that a Rat was identified as the Animal on a Rat Occurrence
   - ELSE throw error message: DK: '???' EN: '???'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed is automatically set to TRUE
-
-- ExterminationMethods: 
-  - Must be entered as input values when IsExterminationPerformed = true.
-  - Value must be unique
-  - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poison used must be specified.
-
 
 ## Handover Rat Occurrence
 A Rat occurrence, which needs to be accepted or was already handed over, cannot be updated.
