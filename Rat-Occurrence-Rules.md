@@ -1,32 +1,103 @@
-Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when committing Rat Occurrence records.
+Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when working with Rat Occurrence records.
 
-## Duplication Rules
+## Authorization Rules
+Municipalities can create, update and delete rat occurrences within their own borders. R1 Extermination Companies and R2 Exterminators can only create, update, and delete rat occurrences where they are registered as exterminationCompany. 
 
-#### Continuos Update of Rat Occurrence records
-When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication validations as specified below.
+#### Restrictions on Setting Address or Extermination Company Owner on Rat Occurrences
+WHEN a logged in municipality user is creating a rat occurrence THEN
+- If the property of the new rat occurrence after create will be located in a different municipality (as found by DAWA) than the logged in municipality user, then an error is thrown.
+   - DK error message: "Du kan kun oprette rotteanmeldelser i din egen kommune {loggedInUserMunicipality}. Du forsøger at oprette en rotteanmeldelse i {newRatOccurrenceMunicipality}."
+   - EN error message: "You can only create rat occurrences in your own municipality {loggedInUserMunicipality}. You are trying to create a rat occurrence in {newRatOccurrenceMunicipality}." 
 
-#### Setting Coordinate of a Rat Occurrence
-In most cases, you will not have to worry about setting a coordinate for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations explained below.  
+WHEN a logged in municipality user is updating a rat occurrence THEN
+- If the property of an existing rat occurrence before update was located in a different municipality than the logged in municipality user, then an error is thrown.
+   - DK error message: "Du forsøger at opdatere en rotteanmeldelser der ikke tilhører din kommune {loggedInUserMunicipality}. Rotteanmeldelsen du forsøger at opdatere ligger i {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You are trying to update a rat occurrence that does not belong to your municipality {loggedInUserMunicipality}. The rat occurrence you are trying to update is located in {ratOccurrenceBeingUpdatedMunicipality}."
+- If the property of an existing rat occurrence after update will be located in a different municipality than the logged in municipality user, then an error is thrown.
+   - DK error message: "Du forsøger at opdatere en rotteanmeldelse til en anden kommune end din som er {loggedInUserMunicipality}. Du forsøger at opdatere rotteanmeldelsen til at ligge i {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You are trying to update a rat occurrence to belong to a different municipality than yours which is {loggedInUserMunicipality}. You are trying to update the rat occurrence to be located in {ratOccurrenceBeingUpdatedMunicipality}."
 
-#### Avoiding Exact Date and Address Duplicate Rat Occurrence Records
+WHEN a logged in municipality user is deleting a rat occurrence THEN
+- If the occurrence being deleted is located in a different municipality than the logged in municipality user, then an error is thrown.
+   - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører din kommune {loggedInUserMunicipality}. Rotteanmeldelsen du forsøger at slette ligger i {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You are trying to delete a rat occurrence that does not belong to your municipality {loggedInUserMunicipality}. The rat occurrence you are trying to delete is located in {ratOccurrenceBeingUpdatedMunicipality}."
+
+WHEN a logged in extermination company user (both R1 and R2) is creating/updating a rat occurrence THEN
+- We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
+
+WHEN a logged in extermination company user (both R1 and R2) is updating a rat occurrence THEN
+- If the extermination company registered on the rat occurrence before update was from a different extermination company than the logged in extermination company user, then an error is thrown.
+   - DK error message: "Du forsøger at opdatere en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
+   - EN error message: "You are trying to update a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
+
+WHEN a logged in extermination company  user is deleting a rat occurrence THEN
+- If the occurrence being deleted belongs to a different extermination company  than the logged in extermination company  user, then an error is thrown.
+   - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
+   - EN error message: "You are trying to delete a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
+
+#### Remarks
+Municipality users should not be able to edit exterminatorRemarks and R1 and R2 Exterminators should not be able to view or edit municipalityRemarks.
+- If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+- If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+
+#### Handover Rat Occurrence
+A Rat occurrence, which needs to be accepted or was already handed over, cannot be updated.
+
+#### Yearly submission
+You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
+
+#### Update using ID of Rat Occurrence records
+When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication issues as specified later.
+
+If the user tries to update Rat Occurrence using an ID that does not exist, he will be shown the following error:
+- DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
+- EN error message: "The Id you have used '{Id}' does not exist in the system"
+
+If the user tries to update Rat Occurrence using an ID that belongs to a deleted record, he will be shown the following error:
+- DK error message: "Id '{Id}' hører til en slettet rotteanmeldelse og kan derfor ikke opdateres"
+- EN error message: "Id '{Id}' belongs to a deleted rat occurrence and can therefore not be updated"
+
+#### Delete using ID of Rat Occurrence records
+When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to delete the Rat Occurrence, you can do this using this identifier. 
+
+If the user tries to delete a Rat Occurrence using an ID that does not exist, he will be shown the following error:
+- DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
+- EN error message: "The Id you have used '{Id}' does not exist in the system"
+
+If the user tries to delete a Rat Occurrence using an ID that belongs to a deleted record, he will be shown the following error:
+- DK error message: "Id '{Id}' hører til en slettet rotteanmeldelse og kan derfor ikke slettes igen"
+- EN error message: "Id '{Id}' belongs to a deleted rat occurrence and can therefore not be deleted again"
+
+#### Setting Coordinates of a Rat Occurrence
+In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
+
+#### Avoiding Date and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address on the same date when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
 
-#### Avoiding 28 Days Proximity and Address Duplicate Rat Occurrence Records
-You cannot create more than one Rat Occurrence on the same address on within 28 days of each other when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+Error message when trying to create a date and address rat occurrence duplicate:
+- DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
+- EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
+
+#### Avoiding 28 Days Proximity and Address Rat Occurrence Duplicates
+You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 In this scenario, you are expected to reopen the earlier Rat Occurrence and continue the extermination efforts in the context of that record.
 
-If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
+If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties, like airports and industrial sites, you will need to register separate coordinates for the separate instances.
+
+Error message when trying to create a 28 days proximity and address rat occurrence duplicate:
+- DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
+- EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
 
 ## Data Rules
 
-#### General Data Required
-- Property object requires the following data:
+#### Required Core Data
+- The Property object requires the following data:
   - HouseNumber: Must have value
   - ZIPCode: Must have value and greater than 0
-  - StreetCode & StreetName: At least one of them must have a value.
+  - StreetCode or StreetName: At least one of them must have a value.
   - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
 - notifiedDate is required
 - Exterminator or AuthorizationNumber:  At least one of them must have a value.
@@ -38,14 +109,17 @@ The exterminationPerformedBy attribute is required and vital in order to validat
 - WHEN logged in user is from Extermination Company THEN
   - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
 - WHEN exterminationPerformedBy = `Kommunal bekæmpelse - eget personale` THEN:
-    - CompletedDate must be have a value.
+    - completedDate must be have a value.
     - ExterminationCompany must be null.
 - WHEN exterminationPerformedBy <> `Kommunal bekæmpelse - eget personale` THEN:
     - ExterminationCompany must have value and exist in database, AND
         - WHEN value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma` THEN exterminationCompany must be R1
         - WHEN value = `Privat bekæmpelse (R2-autorisation)` THEN exterminationCompany must be R2
 
-#### reportedDate
+#### notifiedDate
+When completedDate<>null THEN notifiedDate must be earlier or same as completedDate or an error will be thrown.
+- DK error message: "Anmeldelsesdato skal være før eller lig afslutningsdato"
+- EN error message: "Notified date must be earlier than or same date as completed date"
 
 #### Follow-up date
 - Each follow-up date value must be unique.
@@ -117,31 +191,6 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - ELSE throw error message: DK: 'Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning' EN: 'You have to specify whether owner, tenant or their representative were informed about poison usage'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed is automatically set to TRUE
-
-## Authorization Rules
-
-#### Restrictions on Setting Address or Extermination Company Owner on Rat Occurrences
-Municipalities can add and update Rotteanmeldelse within their own borders. Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to themselves. Specifically:
-
-If a logged in municipality user is creating a rat occurrence:
-- If the property of the new rat occurrence after create will be located in a different municipality (as found by DAWA) than the logged in municipality user, then an error is thrown.
-
-If a municipality user is updating a rat occurrence:
-- If the property of an existing rat occurrence before update was located in a different municipality than the logged in municipality user, then an error is thrown.
-- If the property of an existing rat occurrence after update will be located in a different municipality than the logged in municipality user, then an error is thrown.
-
-If a logged in extermination company user (both R1 and R2) is creating a rat occurrence:
-- If the extermination company registered on the new rat occurrence after create will be from a different extermination company than the extermination company user, then an error is thrown.
-
-If a logged in extermination company user (both R1 and R2) is updating a rat occurrence:
-- If the extermination company registered on the rat occurrence before update was from a different extermination company than the logged in extermination company user, then an error is thrown.
-- If the extermination company registered on the rat occurrence after update will be from a different extermination company than the logged in extermination company user, then an error is thrown.
-
-#### Handover Rat Occurrence
-A Rat occurrence, which needs to be accepted or was already handed over, cannot be updated.
-
-#### Yearly submission
-You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
 ## Poison Rules
 
