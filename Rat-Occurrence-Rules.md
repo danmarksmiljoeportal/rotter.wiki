@@ -15,8 +15,21 @@ Municipalities are required to send **completed** Rotteanmeldelse only. This mea
 You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on the same address, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Logic being, that you need to reopen and continue the earlier one instead of making a new one.
 
 ## CREATE/UPDATE: Restrictions on setting Address or Extermination Company Owner on Rat Occurrences
-Municipalities can add and update Rotteanmeldelse within their own borders. Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to themselves. Specifically
-- 
+Municipalities can add and update Rotteanmeldelse within their own borders. Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to themselves. Specifically:
+
+If a municipality user is creating a rat occurrence:
+- If the property of the new rat occurrence after create will be from a different municipality than the municipality user, then an error is thrown.
+
+If a municipality user is updating a rat occurrence:
+- If the property of an existing rat occurrence before update was from a different municipality than the municipality user, then an error is thrown.
+- If the property of an existing rat occurrence after update will be from a different municipality than the municipality user, then an error is thrown.
+
+If an extermination company user (both R1 and R2) is creating a rat occurrence:
+- If the extermination company registered on the new rat occurrence after create will be from a different extermination company than the extermination company user, then an error is thrown.
+
+If an extermination company user (both R1 and R2) is updating a rat occurrence:
+- If the extermination company registered on the rat occurrence before update was from a different extermination company than the extermination company user, then an error is thrown.
+- If the extermination company registered on the rat occurrence after update will be from a different extermination company than the extermination company user, then an error is thrown.
 
 ## CREATE/UPDATE: Editing Used and Returned Poison Registrations
 Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
