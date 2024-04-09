@@ -98,14 +98,14 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - Exterminator or AuthorizationNumber:  At least one of them must have a value.
 
 ## CREATE/UPDATE: Completion Rules for Municipality Users Only
-- isEnforcementPerformed ....
-- InjunctionTypes, EnforcementType:
-  - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
-  - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
+When municipalities update any rat occurrence where animal='Rat' AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
+- isEnforcementPerformed must have a value of TRUE or FALSE else error message is thrown.
+  - if isEnforcementPerformed=TRUE THEN InjunctionTypes is required ELSE error message is thrown.
+  - if isEnforcementPerformed=TRUE THEN EnforcementType is required ELSE error message is thrown.
 
 ## CREATE/UPDATE: Completion Rules for All User Types
 When user sets a Rat Occurrence as complete, we will do some final checks that all required data has been added. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
-- When completedDate<>null THEN
+- When completedDate<>null AND THEN
   - animals property must have a value
   - ELSE throw error message: DK: 'Du skal vælge det dyr der forårsagede anmeldelsen' EN: 'You must select the animal that caused the occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
