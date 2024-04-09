@@ -65,8 +65,12 @@ ELSE
 - All follow-up date values must be after the reported date.
 - All follow-up date values must be before the completed date.
 
-## CREATE/UPDATE: Enumeration Limitations for R2-extermination company
+## CREATE/UPDATE: Enumeration Limitations
 Find parameter enumerations at https://github.com/danmarksmiljoeportal/rotter/wiki/Parameter-Enumerations
+
+Users will get an error if they try to use enumerations not listed on the above wiki page.
+- DK error message: "Enumerationen {enumerationNumber} er ikke en lovlig værdien for {enumerationListName}"
+- EN error message: "The enumeration {enumerationNumber} is not a legal value for {enumerationListName}"
 
 R2-extermination companies cannot choose the following enumerations when updating Rat Occurrences:
 - Poison with key value: 5, 6, 7
