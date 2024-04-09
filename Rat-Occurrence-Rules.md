@@ -126,7 +126,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - noSmokeTestReason is automatically set to '9' ("Andet"/"Other")
 - When animal='Rat' AND completedDate<>null AND isSmokeTestPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noSmokeTestReason must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal tilføje en årsag til at der ikke blev udført røgprøve på anmeldelsen' EN: 'You must specify a reason why no smoke test was carried out on the rat occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning' EN: 'You have to specify whether owner, tenant or their representative were informed about poison usage'
