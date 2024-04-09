@@ -96,34 +96,31 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - ELSE throw error message: DK: 'Du skal indikere om du har udført bekæmpelse i forbindelse med anmeldelsen' EN: 'You must indicate whether you have carried out extermination efforts in connection with the rat occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed is automatically set to TRUE
-- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE THEN
-  - exterminationMethods property must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
 - When animal='Rat' AND completedDate<>null THEN
   - ratObserveds property must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en måde hvorpå rotter blev observeret' EN: 'You have to specify at least one way in which rats were observed'
 - When animal='Rat' AND completedDate<>null THEN
   - isIndoor property must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere om rotter blev set indendørs eller udendørs' EN: 'You must specify whether rats were seen indoors or outdoors'
 - When animal='Rat' AND completedDate<>null THEN
   - reasons must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
 - When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noExterminationReason must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed is automatically set to TRUE
-- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE
-  - ExterminationMethods must have at least one item selected
-  - ELSE throw error message: DK: '???' EN: '???'
+- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE THEN
+  - exterminationMethods must have at least one item selected
+  - ELSE throw error message: DK: 'Du skal specificere mindst en bekæmpelsestype der er benyttet på anmeldelsen' EN: 'You must specify at least one extermination method used on the rat occurrence'
   - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poisonUseds must be specified.
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en gift som blev udlagt når du har brugt gift som bekæmpelsesmetode' EN: 'You have to specify at least one used poison when having used poison as extermination method'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isSmokeTestPerformed must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal specificere hvorvidt der er udført røgprøve på anmeldelsen' EN: 'You must specify whether a smoke test was carried out on the rat occurrence'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isSmokeTestPerformed is automatically set to FALSE
   - noSmokeTestReason is automatically set to '9' ("Andet"/"Other")
@@ -132,7 +129,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - ELSE throw error message: DK: '???' EN: '???'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed must have a value
-  - ELSE throw error message: DK: '???' EN: '???'
+  - ELSE throw error message: DK: 'Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning' EN: 'You have to specify whether owner, tenant or their representative were informed about poison usage'
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed is automatically set to TRUE
 
