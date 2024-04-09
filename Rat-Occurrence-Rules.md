@@ -3,7 +3,8 @@ Various rules have been added over the years to ensure that Rat Occurrence data 
 ## Authorization Rules
 Municipalities can create, update and delete rat occurrences within their own borders. R1 Extermination Companies and R2 Exterminators can only create, update, and delete rat occurrences where they are registered as exterminationCompany. 
 
-### Restrictions on Setting Address or Extermination Company Owner on Rat Occurrences
+### Municipality Users Creating, Updating and Deleting Rat Occurrences
+
 WHEN a logged in municipality user is creating a rat occurrence THEN
 - If the property of the new rat occurrence after create will be located in a different municipality (as found by DAWA) than the logged in municipality user, then an error is thrown.
    - DK error message: "Du kan kun oprette rotteanmeldelser i din egen kommune {loggedInUserMunicipality}. Du forsøger at oprette en rotteanmeldelse i {newRatOccurrenceMunicipality}."
@@ -22,6 +23,8 @@ WHEN a logged in municipality user is deleting a rat occurrence THEN
    - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører din kommune {loggedInUserMunicipality}. Rotteanmeldelsen du forsøger at slette ligger i {ratOccurrenceBeingUpdatedMunicipality}."
    - EN error message: "You are trying to delete a rat occurrence that does not belong to your municipality {loggedInUserMunicipality}. The rat occurrence you are trying to delete is located in {ratOccurrenceBeingUpdatedMunicipality}."
 
+### Extermination Company Users Creating, Updating and Deleting Rat Occurrences
+
 WHEN a logged in extermination company user (both R1 and R2) is creating/updating a rat occurrence THEN
 - We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
 
@@ -35,35 +38,41 @@ WHEN a logged in extermination company  user is deleting a rat occurrence THEN
    - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
    - EN error message: "You are trying to delete a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
 
-### Remarks
-Municipality users should not be able to edit exterminatorRemarks and R1 and R2 Exterminators should not be able to view or edit municipalityRemarks.
-- If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
-- If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+### Update using ID of Deleted Rat Occurrence records
 
-### Yearly submission
-You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
-
-### Update using ID of Rat Occurrence records
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication issues as specified later.
-
-If the user tries to update Rat Occurrence using an ID that does not exist, he will be shown the following error:
-- DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
-- EN error message: "The Id you have used '{Id}' does not exist in the system"
 
 If the user tries to update Rat Occurrence using an ID that belongs to a deleted record, he will be shown the following error:
 - DK error message: "Id '{Id}' hører til en slettet rotteanmeldelse og kan derfor ikke opdateres"
 - EN error message: "Id '{Id}' belongs to a deleted rat occurrence and can therefore not be updated"
 
-### Delete using ID of Rat Occurrence records
+If the user tries to update Rat Occurrence using an ID that does not exist, he will be shown the following error:
+- DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
+- EN error message: "The Id you have used '{Id}' does not exist in the system"
+
+### Delete using ID of Deleted Rat Occurrence records
+
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to delete the Rat Occurrence, you can do this using this identifier. 
+
+If the user tries to delete a Rat Occurrence using an ID that belongs to a deleted record, he will be shown the following error:
+- DK error message: "Id '{Id}' hører til en slettet rotteanmeldelse og kan derfor ikke slettes igen"
+- EN error message: "Id '{Id}' belongs to a deleted rat occurrence and can therefore not be deleted again"
 
 If the user tries to delete a Rat Occurrence using an ID that does not exist, he will be shown the following error:
 - DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
 - EN error message: "The Id you have used '{Id}' does not exist in the system"
 
-If the user tries to delete a Rat Occurrence using an ID that belongs to a deleted record, he will be shown the following error:
-- DK error message: "Id '{Id}' hører til en slettet rotteanmeldelse og kan derfor ikke slettes igen"
-- EN error message: "Id '{Id}' belongs to a deleted rat occurrence and can therefore not be deleted again"
+### Remarks
+
+Municipality users should not be able to edit exterminatorRemarks and R1 and R2 Exterminators should not be able to view or edit municipalityRemarks.
+- If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+- If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+
+### Yearly submission
+
+You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
+
+## Avoiding Duplicate Rat Occurrences
 
 ### Setting Coordinates of a Rat Occurrence
 In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
