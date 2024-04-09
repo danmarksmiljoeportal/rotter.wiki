@@ -72,7 +72,7 @@ Municipality users should not be able to edit exterminatorRemarks and R1 and R2 
 
 You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
-## Avoiding Duplicate Rat Occurrences
+## Duplication Rules
 
 ### Setting Coordinates of a Rat Occurrence
 In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
@@ -94,8 +94,8 @@ In this scenario, you are expected to reopen the earlier Rat Occurrence and cont
 If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties, like airports and industrial sites, you will need to register separate coordinates for the separate instances.
 
 Error message when trying to create a 28 days proximity and address rat occurrence duplicate:
-- DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
-- EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
+- DK error message: "Følgende rotteanmeldelser lader til at påbegynde tidligere end 28 dage efter en anmeldelse på samme adresse ('{Id of duplicate}'). Du skal genåbne den tidligere anmeldelse og fortsætte den i stedet for at påbegynde en ny."
+- EN error message: "The following rat occurrence seems to start up less than 28 days after a rat occurrence on the same address ('{Id of duplicate}'). You must reopen the earlier rat occurrence and continue work on it instead of starting up a new one."
 
 ## Data Rules
 
