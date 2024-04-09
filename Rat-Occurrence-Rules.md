@@ -1,18 +1,36 @@
 Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when committing Rat Occurrence records.
 
-## CREATE/UPDATE: Avoiding Address Duplicate Rat Occurrence records
-You cannot create more than one Rat Occurrence on the same address at the same time when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
+## CREATE/UPDATE: Continuos Update of Rat Occurrence records (Duplication Handling)
+When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication validations as specified below.
 
-## CREATE/UPDATE: Avoiding Date Duplicate Rat Occurrence records
-You cannot create a Rat Occurrence record on the same address and coordinate performed by the same R1 Extermination Company or R2 Exterminator within 28 days of another. In this scenario, you are expected to reopen the earlier Rat Occurrence and continue the extermination efforts in the context of that record.
+## CREATE/UPDATE: Setting Coordinate of a Rat Occurrence (Duplication Handling)
+In most cases, you will not have to worry about setting a coordinate for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations explained below.  
 
-## CREATE/UPDATE: Continuos Update of Rat Occurrence records
-When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. 
+## CREATE/UPDATE: Avoiding Exact Date and Address Duplicate Rat Occurrence Records
+You cannot create more than one Rat Occurrence on the same address on the same date when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
-Municipalities are required to send **completed** Rotteanmeldelse only. This means that the Service Provider will receive an error if any data is missing. But, we allow Bekæmpelsesfirmaer and R2-bekæmpere to register Rotteanmeldelse without a Completion Date as to make it possible to use the web service for storing ongoing work. We do although allow Municipalities to edit Rotteanmeldelse belonging to bekæmpelsesfirmaer and R2-bekæmpere within their Municipality even if these do not have an “Afslutningsdato” yet.
+If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
 
-## CREATE/UPDATE: Avoiding Close Date Proximity records on the Same Address
-You cannot create a Rotteanmeldelse within 28 days of another Rotteanmeldelse on the same address, when it was performed by the same Bekæmpelsesfirma or R2 Bekæmper at the same position on the Ejendom. Logic being, that you need to reopen and continue the earlier one instead of making a new one.
+## CREATE/UPDATE: Avoiding 28 Days Proximity and Address Duplicate Rat Occurrence Records
+You cannot create more than one Rat Occurrence on the same address on within 28 days of each other when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+
+In this scenario, you are expected to reopen the earlier Rat Occurrence and continue the extermination efforts in the context of that record.
+
+If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
+
+## CREATE/UPDATE: Validate exterminationPerformedBy Attribute
+The exterminationPerformedBy attribute is required and vital in order to validate that the correct data was supplied for a Rat Occurrence.
+- WHEN logged in user is from Municipality THEN
+    - User must choose a value from the following list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
+- WHEN logged in user is from Extermination Company THEN
+  - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
+- WHEN exterminationPerformedBy = `Kommunal bekæmpelse - eget personale` THEN:
+    - CompletedDate must be have a value.
+    - ExterminationCompany must be null.
+- WHEN exterminationPerformedBy <> `Kommunal bekæmpelse - eget personale` THEN:
+    - ExterminationCompany must have value and exist in database, AND
+        - WHEN value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma` THEN exterminationCompany must be R1
+        - WHEN value = `Privat bekæmpelse (R2-autorisation)` THEN exterminationCompany must be R2
 
 ## CREATE/UPDATE: Restrictions on setting Address or Extermination Company Owner on Rat Occurrences
 Municipalities can add and update Rotteanmeldelse within their own borders. Bekæmpelsesfirma and R2-bekæmpere can only create/update Rotteanmeldelse that belong to themselves. Specifically:
@@ -76,17 +94,6 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - Poison with key value: 5, 6, 7
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
-
-## CREATE/UPDATE: Validate exterminationPerformedBy Attribute
-- When user is from Municipality, then he must choose a value from the following list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
-- When user is from Extermination Company, then any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
-- When value = `Kommunal bekæmpelse - eget personale`:
-    - CompletedDate must be have a value.
-    - ExterminationCompany must be null.
--  When value <> `Kommunal bekæmpelse - eget personale`:
-    - ExterminationCompany must have value and exist in database.
-    - When value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma`: ExterminationCompany must be R1
-    - When value = `Privat bekæmpelse (R2-autorisation)` : ExterminationCompany must be R2
 
 ## CREATE: General Required Data
 - Property object requires the following data:
