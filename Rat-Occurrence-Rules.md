@@ -86,7 +86,7 @@ R2-extermination companies cannot choose the following enumerations when updatin
   - Animal = Rotte: When IsEnforcementPerformed is true, a value must be present, and when it is false, the value should be null 
   - Animal <> Rotte: Automation set IsEnforcementPerformed = (InjunctionTypes have value or EnforcementType have value)
 
-## CREATE/UPDATE: Completion Rules when Animal='Rat' ('Rotte') for All User Types
+## CREATE/UPDATE: Completion Rules for All User Types
 When user sets a Rat Occurrence as complete, we will do some final checks that all required data has been added. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
 - When completedDate<>null THEN
   - animals property must have a value
