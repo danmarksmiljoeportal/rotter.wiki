@@ -38,7 +38,7 @@ WHEN a logged in extermination company  user is deleting a rat occurrence THEN
    - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
    - EN error message: "You are trying to delete a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
 
-### Update using ID of Deleted Rat Occurrence records
+### Update using ID of Deleted Rat Occurrence Records
 
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication issues as specified later.
 
@@ -50,7 +50,7 @@ If the user tries to update Rat Occurrence using an ID that does not exist, he w
 - DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
 - EN error message: "The Id you have used '{Id}' does not exist in the system"
 
-### Delete using ID of Deleted Rat Occurrence records
+### Delete using ID of Deleted Rat Occurrence Records
 
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to delete the Rat Occurrence, you can do this using this identifier. 
 
@@ -70,14 +70,14 @@ Municipality users should not be able to edit exterminatorRemarks and R1 and R2 
 
 ### Yearly submission
 
-You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
+You cannot update rat occurrences with notifiedDate inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
 ## Duplication Rules
 
 ### Setting Coordinates of a Rat Occurrence
 In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
 
-### Avoiding Date and Address Rat Occurrence Duplicates
+### Date and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address on the same date when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
@@ -86,7 +86,7 @@ Error message when trying to create a date and address rat occurrence duplicate:
 - DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
 - EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
 
-### Avoiding 28 Days Proximity and Address Rat Occurrence Duplicates
+### 28 Days Proximity and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 In this scenario, you are expected to reopen the earlier Rat Occurrence and continue the extermination efforts in the context of that record.
