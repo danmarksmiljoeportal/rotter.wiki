@@ -40,9 +40,6 @@ Municipality users should not be able to edit exterminatorRemarks and R1 and R2 
 - If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
 - If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
 
-### Handover Rat Occurrence
-A Rat occurrence, which needs to be accepted or was already handed over, cannot be updated.
-
 ### Yearly submission
 You cannot commit Rat Occurrences with dates inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
