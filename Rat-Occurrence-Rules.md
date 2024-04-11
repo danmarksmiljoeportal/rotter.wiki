@@ -68,6 +68,15 @@ Municipality users should not be able to edit exterminatorRemarks and R1 and R2 
 - If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
 - If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
 
+### Editing or Deleting Handed Over Rat Occurrences
+When a rat occurrence is handed over from an R2 Exterrminator to a municipality or R1 Extermination Company, it is no longer possible to edit or delete the original rat occurrence.
+- If a rat occurrence has a parent and user tries to edit it then throw error message
+   - DK error message: "Denne rotteanmeldelse er blevet overtaget af en anden ansvarlig og kan derfor ikke længere redigeres."
+   - DK error message: "This rat occurrence has been handed over to another responsible entity and can therefore no longer be edited."
+- If a rat occurrence has a parent and user tries to delete it then throw error message
+   - DK error message: "Denne rotteanmeldelse er blevet overtaget af en anden ansvarlig og kan derfor ikke længere slettes."
+   - DK error message: "This rat occurrence has been handed over to another responsible entity and can therefore no longer be deleted."
+
 ### Yearly submission
 
 You cannot update rat occurrences with notifiedDate inside years where the contact Municipality has already closed (officially submitted) the year in question.
