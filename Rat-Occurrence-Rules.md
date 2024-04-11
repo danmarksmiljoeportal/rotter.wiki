@@ -212,7 +212,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
 ### Editing Used and Returned Poison Registrations
 Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
 
-When logged in user is from an Extermination Company OR is an R2 Exterminator, then we will have then User cannot change already submitted Poison Usage or Return records. To correct you must add additional records that adjust the total value. 
+When logged in user is user type R1 Extermination Company OR R2 Exterminator, then the User cannot change already submitted Poison Usage or Return records. To correct discrepancies, you must add additional used or returned poison records to adjust the total value. 
 
 Technical explanation:
 - {poisonUseds} and {poisonReturneds} objects that were saved for a Rat Occurrence earlier, must still exist in the updated Rat Occurrence. I.e. you are not allowed to edit or delete {poisonUseds} and {poisonReturneds} objects when updating. If you want to change total net values used, you will need to add adjustments using additional {poisonUseds} and {poisonReturneds} objects.
