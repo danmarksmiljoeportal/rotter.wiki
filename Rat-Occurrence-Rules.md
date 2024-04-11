@@ -25,6 +25,11 @@ WHEN a logged in municipality user is deleting a rat occurrence THEN
 
 ### Extermination Company Users Creating, Updating and Deleting Rat Occurrences
 
+WHEN a extermination company, who is set as inactive (Aktiv=FALSE) THEN 
+- if a logged in user from that extermination company (both R1 and R2) tries to create, update or delete a rat occurrence, then an error is thrown:
+   - DK error message: "Dit firma er sat som ikke længere aktivt. Kontakt Miljøstyrelsen hvis dette er en fejl."
+   - EN error message: "Your company is registered as no longer being active. Please contact Miljøstyrelsen if this is an error." 
+
 WHEN a logged in extermination company user (both R1 and R2) is creating/updating a rat occurrence THEN
 - We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
 
