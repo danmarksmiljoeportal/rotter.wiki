@@ -86,7 +86,7 @@ You cannot update rat occurrences with notifiedDate inside years where the conta
 ### Setting Coordinates of a Rat Occurrence
 In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
 
-### Date and Address Rat Occurrence Duplicates
+### Exact Date and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address on the same date when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties like airports and industrial sites, you will need to register separate coordinates for the separate instances.
@@ -94,6 +94,13 @@ If you are indeed handling two separate Rat Occurrences on the same address, whi
 Error message when trying to create a date and address rat occurrence duplicate:
 - DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
 - EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
+
+### Overlapping Date and Address Rat Occurrence Duplicates
+You cannot create more than one Rat Occurrence on the same address, performed by the same R1 Extermination Company or R2 Exterminator, and at the same coordinate on the Property when the notifiedDate of one Rat Occurrence is placed within the notifiedDate and completedDate of the other Rat Occurrence. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+
+Error message when trying to create a overlapping date and address rat occurrence duplicate:
+- DK error message: "Følgende rotteanmeldelser lader til at være i samme tidsrum som en anden rotteanmeldelse på samme adresse:'{Id of duplicate}'"
+- EN error message: "The following rat occurrence seems to be in the same time period as another rat occurrence on the same address:'{Id of duplicate}'"
 
 ### Date and Address Incomplete Rat Occurrence Duplicates
 You cannot create a Rat Occurrence when there is another incomplete (no completed date) Rat Occurrence on the same address, on the same date, performed by the same R1 Extermination Company or R2 Exterminator, and on the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
