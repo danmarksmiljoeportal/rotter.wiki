@@ -100,6 +100,13 @@ Error message when trying to create a date and address rat occurrence duplicate:
 - DK error message: "Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{Id of duplicate}'"
 - EN error message: "The following rat occurrence seems to be a duplicate of the one you are trying to create:'{Id of duplicate}'"
 
+### Date and Address Incomplete Rat Occurrence Duplicates
+You cannot create a Rat Occurrence when there is another incomplete (no completed date) Rat Occurrence on the same address, on the same date, performed by the same R1 Extermination Company or R2 Exterminator, and on the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+
+Error message when trying to create a date and address incomplete rat occurrence duplicate:
+- DK error message: "Du kan ikke lave en ny anmeldelse da følgende anmeldelse på samme adresse er ikke afsluttet:'{Id of incomplete duplicate}'"
+- EN error message: "You cannot create a new rat occurrence as the following rat occurrence on the same address has not been completed:'{Id of incomplete duplicate}'"
+
 ### 28 Days Proximity and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
