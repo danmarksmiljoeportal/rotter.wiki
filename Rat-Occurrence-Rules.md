@@ -102,7 +102,7 @@ When a rat occurrence is handed over from an R2 Exterrminator to a municipality 
    - DK error message: "Denne rotteanmeldelse er blevet overtaget af en anden ansvarlig og kan derfor ikke længere slettes."
    - DK error message: "This rat occurrence has been handed over to another responsible entity and can therefore no longer be deleted."
 
-## Duplication Rules
+## Rat Occurrence Duplication Rules
 
 ### Setting Coordinates of a Rat Occurrence
 In most cases, you will not have to worry about setting coordinates for a Rat Occurrence. As long as you specify valid address information, then the Rotte system will use these to look up the coordinates of the property using DAWA's official API. The Rotte System will make sure to attach these coordinates as both the location of the property and the coordinate of the Rat Occurrence. On larger properties, the Rat Occurrence may be far from the property's coordinates as known in DAWA and in this case you may want to supply an exact x and y coordinate to replace the one found by DAWA. Doing this will be important if you need to work on multiple open Rat Occurrence records on the same property at the same time, as you will understand from the validations described below.
@@ -188,7 +188,7 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
 
-### Duplication Enumerable
+### Duplicated Enumerable
 - ExterminationMethods must contain unique values
 - Reason must contains unique values
 - InjunctionTypes must contain unique values
