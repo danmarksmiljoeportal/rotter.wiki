@@ -1,7 +1,7 @@
 Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when working with Rat Occurrence records.
 
 ## Transform Rule
-### R1 An R2 Authorization
+### R1 and R2 Authorization
 - We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
 - WHEN logged in user is from Extermination Company THEN
   - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
