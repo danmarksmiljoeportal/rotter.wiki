@@ -7,6 +7,7 @@ Various rules have been added over the years to ensure that Rat Occurrence data 
   - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
 - InjunctionTypes added is ignored if any
 - When AuthorizationNumber is null or empty, THEN the value is automatically set to AuthorizationNumber of the logged in user
+
 ### R2 Authorization
 - ExterminationPerformedBy is automatically set to `Privat bekæmpelse (R2-autorisation)`
 - When animal='Rat' AND completedDate<>null THEN
