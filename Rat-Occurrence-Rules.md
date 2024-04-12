@@ -1,5 +1,24 @@
 Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when working with Rat Occurrence records.
 
+## Transform Rule
+### R1 An R2 Authorization
+- We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
+- WHEN logged in user is from Extermination Company THEN
+  - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
+- InjunctionTypes is automatically clear value
+- When AuthorizationNumber is null or empty, THEN the value is automatically set to AuthorizationNumber of the logged in user
+### R2 Authorization
+- ExterminationPerformedBy is automatically set to `Privat bekæmpelse (R2-autorisation)`
+- When animal='Rat' AND completedDate<>null THEN
+  - isSmokeTestPerformed is automatically set to FALSE
+  - noSmokeTestReason is automatically set to '9' ("Andet"/"Other")
+
+- When animal='Rat' AND completedDate<>null THEN
+  - isResidentsInformed is automatically set to TRUE
+  
+- When animal='Rat' AND completedDate<>null THEN
+  - isExterminationPerformed is automatically set to TRUE
+
 ## Authorization Rules
 Municipalities can create, update and delete rat occurrences within their own borders. R1 Extermination Companies and R2 Exterminators can only create, update, and delete rat occurrences where they are registered as exterminationCompany. 
 
@@ -25,9 +44,6 @@ WHEN a logged in municipality user is deleting a rat occurrence THEN
 
 ### Extermination Company Users Creating, Updating and Deleting Rat Occurrences
 
-WHEN a logged in extermination company user (both R1 and R2) is creating/updating a rat occurrence THEN
-- We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
-
 WHEN a logged in extermination company user (both R1 and R2) is updating a rat occurrence THEN
 - If the extermination company registered on the rat occurrence before update was from a different extermination company than the logged in extermination company user, then an error is thrown.
    - DK error message: "Du forsøger at opdatere en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
@@ -37,6 +53,19 @@ WHEN a logged in extermination company  user is deleting a rat occurrence THEN
 - If the occurrence being deleted belongs to a different extermination company  than the logged in extermination company  user, then an error is thrown.
    - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
    - EN error message: "You are trying to delete a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
+
+### Remarks
+
+Municipality users should not be able to edit exterminatorRemarks and R1 and R2 Exterminators should not be able to view or edit municipalityRemarks.
+- If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+- If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
+
+## Status Rules
+
+### Yearly submission
+
+You cannot update rat occurrences with notifiedDate inside years where the contact Municipality has already closed (officially submitted) the year in question.
+
 
 ### Update using ID of Deleted Rat Occurrence Records
 
@@ -62,11 +91,6 @@ If the user tries to delete a Rat Occurrence using an ID that does not exist, he
 - DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
 - EN error message: "The Id you have used '{Id}' does not exist in the system"
 
-### Remarks
-
-Municipality users should not be able to edit exterminatorRemarks and R1 and R2 Exterminators should not be able to view or edit municipalityRemarks.
-- If R1 and R2 Exterminators add values for the municipalityRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
-- If a Municipality User adds value for the exterminatorRemarks attribute, these will be ignored on create/update of Rat Occurrence. Whatever the value was before update will be kept as before.
 
 ### Editing or Deleting Handed Over Rat Occurrences
 When a rat occurrence is handed over from an R2 Exterrminator to a municipality or R1 Extermination Company, it is no longer possible to edit or delete the original rat occurrence.
@@ -76,10 +100,6 @@ When a rat occurrence is handed over from an R2 Exterrminator to a municipality 
 - If a rat occurrence has a parent and user tries to delete it then throw error message
    - DK error message: "Denne rotteanmeldelse er blevet overtaget af en anden ansvarlig og kan derfor ikke længere slettes."
    - DK error message: "This rat occurrence has been handed over to another responsible entity and can therefore no longer be deleted."
-
-### Yearly submission
-
-You cannot update rat occurrences with notifiedDate inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
 ## Duplication Rules
 
@@ -120,6 +140,15 @@ Error message when trying to create a 28 days proximity and address rat occurren
 - DK error message: "Følgende rotteanmeldelser lader til at påbegynde tidligere end 28 dage efter en anmeldelse på samme adresse ('{Id of duplicate}'). Du skal genåbne den tidligere anmeldelse og fortsætte den i stedet for at påbegynde en ny."
 - EN error message: "The following rat occurrence seems to start up less than 28 days after a rat occurrence on the same address ('{Id of duplicate}'). You must reopen the earlier rat occurrence and continue work on it instead of starting up a new one."
 
+### Duplication Enumerable
+- ExterminationMethods must be contains unique value
+
+- Reasons must be contains unique value
+
+- InjunctionTypes must be contains unique value
+
+- RatObserveds must be contains unique value
+
 ## Data Rules
 
 ### Required Core Data
@@ -135,8 +164,7 @@ Error message when trying to create a 28 days proximity and address rat occurren
 The exterminationPerformedBy attribute is required and vital in order to validate that the correct data was supplied for a Rat Occurrence.
 - WHEN logged in user is from Municipality THEN
     - User must choose a value from the following list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
-- WHEN logged in user is from Extermination Company THEN
-  - Any value supplied for exterminationPerformedBy Attribute will be ignored and the value will automatically be set to the context type of Extermination Company using the method. I.e. it will automatically be set to either `Privat bekæmpelse (R1-autorisation)` when logged in user is from R1 Extermination Company or `Privat bekæmpelse (R2-autorisation)` when user is R2 Exterminator.
+
 - WHEN exterminationPerformedBy = `Kommunal bekæmpelse - eget personale` THEN:
     - completedDate must be have a value.
     - ExterminationCompany must be null.
@@ -145,7 +173,7 @@ The exterminationPerformedBy attribute is required and vital in order to validat
         - WHEN value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma` THEN exterminationCompany must be R1
         - WHEN value = `Privat bekæmpelse (R2-autorisation)` THEN exterminationCompany must be R2
 
-### notifiedDate
+### NotifiedDate
 When completedDate<>null THEN notifiedDate must be earlier or same as completedDate or an error will be thrown.
 - DK error message: "Anmeldelsesdato skal være før eller lig afslutningsdato"
 - EN error message: "Notified date must be earlier than or same date as completed date"
@@ -179,47 +207,46 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
 - When completedDate<>null AND THEN
   - animals property must have a value
   - ELSE throw error message: DK: 'Du skal vælge det dyr der forårsagede anmeldelsen' EN: 'You must select the animal that caused the occurrence'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
-  - isExterminationPerformed property must have a value
-  - ELSE throw error message: DK: 'Du skal indikere om du har udført bekæmpelse i forbindelse med anmeldelsen' EN: 'You must indicate whether you have carried out extermination efforts in connection with the rat occurrence'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
-  - isExterminationPerformed is automatically set to TRUE
-- When animal='Rat' AND completedDate<>null THEN
-  - ratObserveds property must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en måde hvorpå rotter blev observeret' EN: 'You have to specify at least one way in which rats were observed'
-- When animal='Rat' AND completedDate<>null THEN
-  - isIndoor property must have a value
-  - ELSE throw error message: DK: 'Du skal specificere om rotter blev set indendørs eller udendørs' EN: 'You must specify whether rats were seen indoors or outdoors'
-- When animal='Rat' AND completedDate<>null THEN
-  - reasons must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
-  - isExterminationPerformed must have a value
-  - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
-- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
-  - noExterminationReason must have a value
-  - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
-  - isExterminationPerformed is automatically set to TRUE
+
 - When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE THEN
   - exterminationMethods must have at least one item selected
   - ELSE throw error message: DK: 'Du skal specificere mindst en bekæmpelsestype der er benyttet på anmeldelsen' EN: 'You must specify at least one extermination method used on the rat occurrence'
   - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poisonUseds must be specified.
   - ELSE throw error message: DK: 'Du skal specificere mindst en gift som blev udlagt når du har brugt gift som bekæmpelsesmetode' EN: 'You have to specify at least one used poison when having used poison as extermination method'
+
+- When animal='Rat' AND completedDate<>null THEN
+  - ratObserveds property must have a value
+  - ELSE throw error message: DK: 'Du skal specificere mindst en måde hvorpå rotter blev observeret' EN: 'You have to specify at least one way in which rats were observed'
+
+- When animal='Rat' AND completedDate<>null THEN
+  - isIndoor property must have a value
+  - ELSE throw error message: DK: 'Du skal specificere om rotter blev set indendørs eller udendørs' EN: 'You must specify whether rats were seen indoors or outdoors'
+
+- When animal='Rat' AND completedDate<>null THEN
+  - reasons must have a value
+  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
+
+### Completion Rules for Non-R2 Authorization
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
-  - isSmokeTestPerformed must have a value
-  - ELSE throw error message: DK: 'Du skal specificere hvorvidt der er udført røgprøve på anmeldelsen' EN: 'You must specify whether a smoke test was carried out on the rat occurrence'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
-  - isSmokeTestPerformed is automatically set to FALSE
-  - noSmokeTestReason is automatically set to '9' ("Andet"/"Other")
-- When animal='Rat' AND completedDate<>null AND isSmokeTestPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
-  - noSmokeTestReason must have a value
-  - ELSE throw error message: DK: 'Du skal tilføje en årsag til at der ikke blev udført røgprøve på anmeldelsen' EN: 'You must specify a reason why no smoke test was carried out on the rat occurrence'
+  - isExterminationPerformed must have a value
+  - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
+
+- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - noExterminationReason must have a value
+  - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
+
+
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning' EN: 'You have to specify whether owner, tenant or their representative were informed about poison usage'
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy=`Privat bekæmpelse (R2-autorisation)` THEN
-  - isResidentsInformed is automatically set to TRUE
+  
+- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - isSmokeTestPerformed must have a value
+  - ELSE throw error message: DK: 'Du skal specificere hvorvidt der er udført røgprøve på anmeldelsen' EN: 'You must specify whether a smoke test was carried out on the rat occurrence'
+
+- When animal='Rat' AND completedDate<>null AND isSmokeTestPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+  - noSmokeTestReason must have a value
+  - ELSE throw error message: DK: 'Du skal tilføje en årsag til at der ikke blev udført røgprøve på anmeldelsen' EN: 'You must specify a reason why no smoke test was carried out on the rat occurrence'
 
 ## Poison Rules
 
