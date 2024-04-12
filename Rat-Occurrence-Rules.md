@@ -141,15 +141,6 @@ Error message when trying to create a 28 days proximity and address rat occurren
 - DK error message: "Følgende rotteanmeldelser lader til at påbegynde tidligere end 28 dage efter en anmeldelse på samme adresse ('{Id of duplicate}'). Du skal genåbne den tidligere anmeldelse og fortsætte den i stedet for at påbegynde en ny."
 - EN error message: "The following rat occurrence seems to start up less than 28 days after a rat occurrence on the same address ('{Id of duplicate}'). You must reopen the earlier rat occurrence and continue work on it instead of starting up a new one."
 
-### Duplication Enumerable
-- ExterminationMethods must be contains unique value
-
-- Reasons must be contains unique value
-
-- InjunctionTypes must be contains unique value
-
-- RatObserveds must be contains unique value
-
 ## Data Rules
 
 ### Required Core Data
@@ -197,6 +188,12 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
 
+### Duplication Enumerable
+- ExterminationMethods must contain unique values
+- Reason must contains unique values
+- InjunctionTypes must contain unique values
+- RatObserveds must be contains unique values
+
 ### Completion Rules for Municipality Users Only
 When municipalities update any rat occurrence where animal='Rat' AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
 - isEnforcementPerformed must have a value of TRUE or FALSE else error message is thrown.
@@ -235,7 +232,6 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
 - When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noExterminationReason must have a value
   - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
-
 
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed must have a value
