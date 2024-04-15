@@ -1,6 +1,7 @@
 Various rules have been added over the years to ensure that Rat Occurrence data is dependable and uniform. This page lists the validations that you may encounter when working with Rat Occurrence records.
 
-## Transform Rule
+## Transform Rules
+
 ### R1 and R2 Authorization
 - We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
 - WHEN logged in user is from Extermination Company THEN
@@ -67,7 +68,6 @@ Municipality users should not be able to edit exterminatorRemarks and R1 and R2 
 
 You cannot update rat occurrences with notifiedDate inside years where the contact Municipality has already closed (officially submitted) the year in question.
 
-
 ### Update using ID of Deleted Rat Occurrence Records
 
 When you initially commit a Rat Occurrence via the REST service, you will in the response be given an ID. You must save this ID in your own system so that when you wish to update the Rat Occurrence, you can do this using this identifier. This is important in order to avoid duplication issues as specified later.
@@ -91,7 +91,6 @@ If the user tries to delete a Rat Occurrence using an ID that belongs to a delet
 If the user tries to delete a Rat Occurrence using an ID that does not exist, he will be shown the following error:
 - DK error message: "Det Id du har brugt '{Id}' findes ikke i systemet"
 - EN error message: "The Id you have used '{Id}' does not exist in the system"
-
 
 ### Editing or Deleting Handed Over Rat Occurrences
 When a rat occurrence is handed over from an R2 Exterrminator to a municipality or R1 Extermination Company, it is no longer possible to edit or delete the original rat occurrence.
@@ -123,12 +122,19 @@ Error message when trying to create a overlapping date and address rat occurrenc
 - DK error message: "Følgende rotteanmeldelser lader til at være i samme tidsrum som en anden rotteanmeldelse på samme adresse:'{Id of duplicate}'"
 - EN error message: "The following rat occurrence seems to be in the same time period as another rat occurrence on the same address:'{Id of duplicate}'"
 
-### Date and Address Incomplete Rat Occurrence Duplicates
+### Date and Address Newer Incomplete Rat Occurrence Duplicates
 You cannot create a Rat Occurrence when there is another incomplete (no completed date) Rat Occurrence on the same address, on the same date, performed by the same R1 Extermination Company or R2 Exterminator, and on the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
 Error message when trying to create a date and address incomplete rat occurrence duplicate:
 - DK error message: "Du kan ikke lave en ny anmeldelse da følgende anmeldelse på samme adresse er ikke afsluttet:'{Id of incomplete duplicate}'"
 - EN error message: "You cannot create a new rat occurrence as the following rat occurrence on the same address has not been completed:'{Id of incomplete duplicate}'"
+
+### Date and Address Older Incomplete Rat Occurrence Duplicates
+You cannot create an incomplete Rat Occurrence record (without a completion date), when there is a another complete (with completed date) Rat Occurrence on the same address, with a later notified date, performed by the same R1 Extermination Company or R2 Exterminator, and on the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+
+Error message when trying to create a date and address older incomplete rat occurrence duplicate:
+- DK error message: "Du kan ikke igangsætte en ny ikke-færdiggjort anmeldelse da der findes en senere færdiggjort anmeldelse på samme adresse:'{Id of later completed duplicate}'"
+- EN error message: "You cannot initiate a new non-completed rat occurrence as there exists a later completed rat occurrence on the same address:'{Id of later completed duplicate}'"
 
 ### 28 Days Proximity and Address Rat Occurrence Duplicates
 You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
