@@ -1,7 +1,7 @@
 The Rotte REST API is user specific, i.e. the scope of commands and queries are determined by the user's organization specified in the attached access token.
 
 ## Security and Authorization 
-The Rotte REST API is secured using Danmarks Miljøportal's identity provider, that requires a set of client credentials. Please contact Danmarks Mlijøportal's support at support@miljoeportal.dk to get a client id and client secret for authorization.
+The Rotte REST API is secured using codeflow with Danmarks Miljøportal's identity provider. This means that you need to operate with a federated authentication provider set up in Danmarks Miljøportal's identity provider - typically AD and ADFS - to get issued a user token with the necessary claim types required to access relevant Rotte API methods.
 
 In order to communicate with the API, the code has to use the OAUTH codeflow against the endpoint. That means you have to contact DMP for registration on the DMP useradm for both test and production environments.
 
