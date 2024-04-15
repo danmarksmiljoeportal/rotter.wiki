@@ -125,7 +125,7 @@ Error message when trying to create a overlapping date and address rat occurrenc
 ### Date and Address Newer Incomplete Rat Occurrence Duplicates
 You cannot create a Rat Occurrence when there is another incomplete (no completed date) Rat Occurrence on the same address, on the same date, performed by the same R1 Extermination Company or R2 Exterminator, and on the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
 
-Error message when trying to create a date and address incomplete rat occurrence duplicate:
+Error message when trying to create a date and address newer incomplete rat occurrence duplicate:
 - DK error message: "Du kan ikke lave en ny anmeldelse da følgende anmeldelse på samme adresse er ikke afsluttet:'{Id of incomplete duplicate}'"
 - EN error message: "You cannot create a new rat occurrence as the following rat occurrence on the same address has not been completed:'{Id of incomplete duplicate}'"
 
@@ -136,16 +136,27 @@ Error message when trying to create a date and address older incomplete rat occu
 - DK error message: "Du kan ikke igangsætte en ny ikke-færdiggjort anmeldelse da der findes en senere færdiggjort anmeldelse på samme adresse:'{Id of later completed duplicate}'"
 - EN error message: "You cannot initiate a new non-completed rat occurrence as there exists a later completed rat occurrence on the same address:'{Id of later completed duplicate}'"
 
-### 28 Days Proximity and Address Rat Occurrence Duplicates
-You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record.
+### 28 Days Newer Proximity and Address Rat Occurrence Duplicates
+You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record. 28 days newer proximity means that the notified date of the new rat occurrence you are creating is less than 28 days since the completed date of the duplicate rat occurrence.
 
 In this scenario, you are expected to reopen the earlier Rat Occurrence and continue the extermination efforts in the context of that record.
 
 If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties, like airports and industrial sites, you will need to register separate coordinates for the separate instances.
 
-Error message when trying to create a 28 days proximity and address rat occurrence duplicate:
+Error message when trying to create a 28 days newer proximity and address rat occurrence duplicate:
 - DK error message: "Følgende rotteanmeldelser lader til at påbegynde tidligere end 28 dage efter en anmeldelse på samme adresse ('{Id of duplicate}'). Du skal genåbne den tidligere anmeldelse og fortsætte den i stedet for at påbegynde en ny."
 - EN error message: "The following rat occurrence seems to start up less than 28 days after a rat occurrence on the same address ('{Id of duplicate}'). You must reopen the earlier rat occurrence and continue work on it instead of starting up a new one."
+
+### 28 Days Older Proximity and Address Rat Occurrence Duplicates
+You cannot create more than one Rat Occurrence on the same address within 28 days of completion date of another when it was performed by the same R1 Extermination Company or R2 Exterminator at the same coordinate on the Property. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. So generally, two apartments in the same building is interpreted as the same address. Same coordinate is interpreted as the same {position.x} and {position.y} of the rat occurrence record. 28 days older proximity means that the completed date of the new rat occurrence you are creating is less than 28 days before the notified date of the duplicate rat occurrence.
+
+In this scenario, you are expected to reopen the later Rat Occurrence, change its start date and continue the extermination efforts in the context of that record.
+
+If you are indeed handling two separate Rat Occurrences on the same address, which fx can happen on large properties, like airports and industrial sites, you will need to register separate coordinates for the separate instances.
+
+Error message when trying to create a 28 days older proximity and address rat occurrence duplicate:
+- DK error message: "Følgende rotteanmeldelser lader til at slutte mindre end 28 dage frem til startdatoen af en anmeldelse på samme adresse ('{Id of duplicate}'). Du skal genåbne den senere anmeldelse og opdatere den i stedet for at påbegynde en ny."
+- EN error message: "The following rat occurrence seems to end less than 28 days before the notified date of a rat occurrence on the same address ('{Id of duplicate}'). You must reopen the later rat occurrence and update it instead of starting up a new one."
 
 ## Data Rules
 
