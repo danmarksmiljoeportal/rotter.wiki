@@ -28,21 +28,21 @@ Municipalities can create, update and delete rat occurrences within their own bo
 
 WHEN a logged in municipality user is creating a rat occurrence THEN
 - If the property of the new rat occurrence after create will be located in a different municipality (as found by DAWA) than the logged in municipality user, then an error is thrown.
-   - DK error message: "Du kan kun oprette rotteanmeldelser i din egen kommune {loggedInUserMunicipality}. Du forsøger at oprette en rotteanmeldelse i {newRatOccurrenceMunicipality}."
-   - EN error message: "You can only create rat occurrences in your own municipality {loggedInUserMunicipality}. You are trying to create a rat occurrence in {newRatOccurrenceMunicipality}." 
+   - DK error message: "Du har kun oprette poster for ejendomme i din egen kommune. Din myndighed er {loggedInUserMunicipality}. Du forsøger at oprette en post med ejendom der ligger i {newRatOccurrenceMunicipality}."
+   - EN error message: "You only have the right to create records for properties in your own municipality. Your authority is {loggedInUserMunicipality}. You are trying to create a record in {newRatOccurrenceMunicipality}." 
 
 WHEN a logged in municipality user is updating a rat occurrence THEN
 - If the property of an existing rat occurrence before update was located in a different municipality than the logged in municipality user, then an error is thrown.
-   - DK error message: "Du forsøger at opdatere en rotteanmeldelser der ikke tilhører din kommune {loggedInUserMunicipality}. Rotteanmeldelsen du forsøger at opdatere ligger i {ratOccurrenceBeingUpdatedMunicipality}."
-   - EN error message: "You are trying to update a rat occurrence that does not belong to your municipality {loggedInUserMunicipality}. The rat occurrence you are trying to update is located in {ratOccurrenceBeingUpdatedMunicipality}."
+   - DK error message: "Du forsøger at opdatere ejendom til en anden kommune end din som er {loggedInUserMunicipality}. Du forsøger at opdatere en ejendom der ligger i {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You only have the right to update properties in your own municipality. Your authority is {loggedInUserMunicipality}. You are trying to update a record in {ratOccurrenceBeingUpdatedMunicipality}."
 - If the property of an existing rat occurrence after update will be located in a different municipality than the logged in municipality user, then an error is thrown.
-   - DK error message: "Du forsøger at opdatere en rotteanmeldelse til en anden kommune end din som er {loggedInUserMunicipality}. Du forsøger at opdatere rotteanmeldelsen til at ligge i {ratOccurrenceBeingUpdatedMunicipality}."
-   - EN error message: "You are trying to update a rat occurrence to belong to a different municipality than yours which is {loggedInUserMunicipality}. You are trying to update the rat occurrence to be located in {ratOccurrenceBeingUpdatedMunicipality}."
+   - DK error message: "Du har kun ret til at opdatere ejendomme i din egen kommune. Din myndighed er {loggedInUserMunicipality}. Du forsøger at opdatere en ejendom der tilhører {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You are trying to update a record to belong to a different municipality than yours which is {loggedInUserMunicipality}. You are trying to update a record in {ratOccurrenceBeingUpdatedMunicipality}."
 
 WHEN a logged in municipality user is deleting a rat occurrence THEN
 - If the occurrence being deleted is located in a different municipality than the logged in municipality user, then an error is thrown.
-   - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører din kommune {loggedInUserMunicipality}. Rotteanmeldelsen du forsøger at slette ligger i {ratOccurrenceBeingUpdatedMunicipality}."
-   - EN error message: "You are trying to delete a rat occurrence that does not belong to your municipality {loggedInUserMunicipality}. The rat occurrence you are trying to delete is located in {ratOccurrenceBeingUpdatedMunicipality}."
+   - DK error message: "Du forsøger at slette en post der ikke tilhører din kommune {loggedInUserMunicipality}. Posten du forsøger at slette ligger i {ratOccurrenceBeingUpdatedMunicipality}."
+   - EN error message: "You are trying to delete a record that does not belong to your municipality {loggedInUserMunicipality}. The record you are trying to delete is located in {ratOccurrenceBeingUpdatedMunicipality}."
 
 ### Extermination Company Users Creating, Updating and Deleting Rat Occurrences
 
