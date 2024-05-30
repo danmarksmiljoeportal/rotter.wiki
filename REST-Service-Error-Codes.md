@@ -1,4 +1,4 @@
-#### 1. Common Error
+#### 1. Common Errors
 | Error Code | English | Danish | Description |
 | -| -| -| -|
 | 5 | Input sent to API is invalid | Inputtet sendt til API er ugyldigt ||
@@ -12,7 +12,7 @@
 | 13 | Unknown Error | Ukendt fejl ||
 | 14 | Year is invalid | Årstal er ugyldigt ||
 
-#### 2. Authorization, Authentication Error
+#### 2. Authorization, Authentication Errors
 | Error Code | English | Danish | Description |
 | -| -| -| -|
 | 100 | Your token does not contain CVR and therefore you cannot access the site. | Dit token indeholder ikke CVR og du kan derfor ikke få adgang til sitet. ||
@@ -32,7 +32,7 @@
 | 116 | The username you are trying to update does not exist in the database. | Det brugernavn du forsøger at opdatere eksisterer ikke i databasen. ||
 | 117 | There is another user with the same authorization number. This is not legal. | Der findes en anden bruger med samme autorisationsnummer. Dette er ikke lovligt. ||
 
-#### 3. Rat Occurrence Error
+#### 3. Rat Occurrence Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 200 | The Id you have used '{0}' does not exist in the system | Det Id du har brugt '{0}' findes ikke i systemet |{0} will replace by id of resource which you use in request |
@@ -119,7 +119,7 @@
 | 350 | Document was not found | Dokumentet blev ikke fundet ||
 | 351 | Document content is empty | Dokumentets indhold er tomt ||
 
-#### 4. Extermination Company Enforcement, Extermination Company Error
+#### 4. Extermination Company Enforcement, Extermination Company Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 400 | Private extermination could not be found | Privat bekæmpelse kunne ikke findes i databasen ||
@@ -139,7 +139,7 @@
 | 512 | A token from an Extermination Company is required to perform the action | Der kræves et token fra et bekæmpelsesfirma for at udføre handlinger ||
 | 513 | It is must be R1 | Det skal være R1 ||
 
-#### 5. Authority, Property, Population Error
+#### 5. Authority, Property, Population Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 600 | Authority cannot be found | Kommunen ikke fundet ||
@@ -149,7 +149,7 @@
 | 604 | The value for coordinate system is not legal. Legal values are UTM32N (32632), Standard (25832), WebMarcator (3857), LatLon (4322), or Null. | Værdien for koordinatsystem er ikke lovlige. Lovlige værdier er UTM32N (32632), Standard (25832), WebMarcator (3857), LatLon (4322) eller Null. ||
 | 605 | Population is invalid | Befolkningen er ugyldig ||
 
-#### 6. SecurityScheme Error
+#### 6. Security Scheme Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 700 | Security Scheme not found | Sikringsordningen kunne ikke findes ||
@@ -165,7 +165,7 @@
 | 710 | Expiry date is earlier than start date for one or more of the Security Schemes that you are trying to update. | Ophørsdatoen er tidligere end startdato for en eller flere af de sikringsordninger du forsøger at opdatere. ||
 | 711 | Latest property inspection date must not be in the future. | Seneste bygningsgennemgang udført dato må ikke være i fremtiden. ||
 
-#### 7. Yearlysubmission Error
+#### 8. Yearly Submission Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 800 | You can no longer delete this Rat Occurrence as it belongs to a Yearly Submission for the municipality that has already been submitted or approved. | Du kan ikke længere slette denne rotteanmeldelse da den tilhører et indberetningsår for kommunen som allerede er indleveret eller godkendt. ||
@@ -217,7 +217,7 @@
 | 846 | Injunction - Extermination | Påbud - bekæmpelse ||
 | 847 | Municipality can not update status approve | Kommunen kan ikke opdatere status godkende ||
 
-#### 9. ApiCredential, Supervision, Notification, NotificationSubscriptions  Error
+#### 9. Api Credentials, Supervision, Notifications, Notification Subscriptions  Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 1000 | Api credential not found | Api credential kunne ikke findes ||
@@ -231,7 +231,7 @@
 | 1401 | You must choose at least one type of notification message that each email subscribes to. | Du skal vælge en mindst type notifikationsbesked som hver email abonnerer på. ||
 | 1402 | The email has already been used before as a recipient and cannot be used again. | The email has already been used before as a recipient and cannot be used again. ||
 
-#### 9. Property Error
+#### 9. Property Errors
 | Error Code | English | Danish | Description | 
 | -| -| -| -|
 | 1500 | This address could not be recognized. Check that you have given us the correct information and try again. | Denne adresse kunne ikke genkendes. Tjek at du har givet os de korrekte oplysninger og prøv igen. ||
