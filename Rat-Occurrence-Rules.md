@@ -275,7 +275,8 @@ Technical explanation:
 
 ### Date Required for Returned Poison
 With the newest version of the system, the Returned Poison record will require values specified for all attributes of the returnedPoisons objects including date (which was not required for earlier versions):
-- The date, amount, poison and poisonType attributes will all be required.
+- The amount, poison and poisonType attributes will all be required.
+- The date will also be required IF the reported date (Anmeldelsesdato) is >='July 1, 2024'
 
 ### Final Calculation of Returned Poison Required
 In order to ensure, that a final tally is carried out of poison used as compared to poison returned on a Rat Occurrence record, poison returned records will be required for all poison / poison type combinations, which until the completion date has a net usage of above 0 kilogram. This rule will be applied to the methods for create and update Rat Occurrence records. The rule specifies that:
