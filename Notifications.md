@@ -2,28 +2,28 @@
 MessageType=0<br>
 Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
 Trigger algorithm:<br>
-Message: Bekæmper fra {firma} har oprettet en ny rotteanmeldelse<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Kommune informeres om afsluttet anmeldelse**<br>
 MessageType=1<br>
 Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.<br>
 Trigger algorithm: <br>
-Message: Bekæmper fra {firma} har afsluttet en rotteanmeldelse<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har afsluttet en rotteanmeldelse.<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
 MessageType=2<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
 Trigger algorithm:<br>
-Message: Bekæmper fra {firma} har ikke afsluttet rotteanmeldelse indenfor 35 dage<br>
+Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
 Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
 
 **Notification type: Kommune informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
 MessageType=3<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
 Trigger algorithm:<br>
-Message: <br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 35 dage.<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 50 dage**<br>
@@ -37,7 +37,7 @@ Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
 MessageType=5<br>
 Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 50 dage.<br>
 Trigger algorithm:<br>
-Message: Den private bekæmper {firma} har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
 Sendes til: Kommunen<br>
 
 **Notifikationstype: Anmeldelse blev startet med en gift hvis styrke hverken er "svag" eller "andet"**<br>
@@ -50,35 +50,35 @@ Trigger algorithm:<br>
 > 3) All the RotteanmeldelseGiftAnvendelse object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
 > 4) A messageType=6 notification does not exist already for the Rotteanmeldelse
 
-Message: Bekæmper fra {firma} ikke startet med en svag gift<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) ikke startet med en svag gift<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Bekæmper har skiftet fra en type gift til en anden på samme anmeldelse**<br>
 MessageType=7<br>
 Trigger: Når der skiftes til brug af en ny type gift på den samme rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
 Trigger algorithm:<br>
-Message: Bekæmper fra {firma} har skiftet gifttype<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har skiftet gifttype<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Bekæmpelsesfirma har brugt mere eller mindre gift end anbefalet**<br>
 MessageType=8<br>
 Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma. Lige nu er øvre grænse for alle gifte sat til 100 kg. Der er ikke sat nogen nedre grænse, hvorfor alle værdier ned til 0 godkendes. Negative værdier tillades ikke.<br>
 Trigger algorithm:<br>
-Message: Bekæmper fra {firma} har brugt mere eller mindre gift end anbefalet<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere eller mindre gift end anbefalet<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Privat bekæmper har bedt om at kommunen overtager bekæmpelsen ift en anmeldelse**<br>
 MessageType=9<br>
 Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til kommunen.<br>
 Trigger algorithm:<br>
-Message: Bekæmper fra {firma} har bedt kommunen overtage bekæmpelsen<br>
+Message: Bekæmper fra {childRatOccurrence ExterminationCompany Name} (CVR: {childRatOccurrence ExterminationCompany Cvr}) har bedt kommunen overtage bekæmpelsen<br>
 Sendes til: Kommunen<br>
 
 **Notification type: Privat bekæmper har bedt om at et bekæmpelsesfirma overtager bekæmpelsen ift en anmeldelse**<br>
 MessageType=10<br>
 Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til et bekæmpelsesfirma.<br>
 Trigger algorithm:<br>
-Message:<br>
+Message: Bekæmper fra {childRatOccurrence ExterminationCompany Name} (CVR: {childRatOccurrence ExterminationCompany Cvr}) har R1-autoriseret om at overtage bekæmpelsen<br>
 Sendes til: Bekæmpelsesfirma<br>
 
 **Notification type: Bekæmper har oprettet en anmeldelse hvis årsag er interessant for kommunen**<br>
@@ -114,5 +114,5 @@ Sendes til: Kommunen<br>
 **Notification type: Når bekæmper har oprettet en anmeldelse på en adresse som også eksisterer på smileyordningen**<br>
 MessageType=15<br>
 Trigger: Når en bekæmper opretter en rotteanmeldelse hvor adressen ikke er på smileyordningen<br>
-Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk<br>
+Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk.<br>
 Sendes til: Kommunen<br>
