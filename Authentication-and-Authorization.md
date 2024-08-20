@@ -35,13 +35,15 @@ When the user returns to the client via the redirect URL, the application will g
 
 Some claims are required and some are optional in the token user gets access with.
 
-##Required Claim
+## Required Claims
+
 | Claim type | Description |
 |-|-|
 |dk:gov:saml:attribute/CvrNumberIdentifier| This claim contains the CVR number, which identifies the user's role in the Rotte system|
 |name| Name of user, which use identity user in Rotte system.|
 
-##Optional Claim
+## Optional Claims
+
 | Claim type | Description |
 |-|-|
 |urn:oid/0.9.2342.19200300.100.1.3| This claim contains the email of user|
