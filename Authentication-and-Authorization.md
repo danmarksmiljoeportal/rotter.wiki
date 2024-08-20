@@ -30,3 +30,20 @@ OpenID Connect defines a discovery mechanism, called OpenID Connect Discovery, w
 The identity provider supports the OAuth 2.0 / OpenID Connect flow Authorization code. The Authorization Code grant type is used by confidential and public clients to exchange an authorization code for an access token.
 
 When the user returns to the client via the redirect URL, the application will get the authorization code from the URL that can be used to request an access token (and refresh token if needed).
+
+# Claims
+
+Some claims are required and some are optional in the token user gets access with.
+
+##Required Claim
+| Claim type | Description |
+|-|-|
+|dk:gov:saml:attribute/CvrNumberIdentifier| This claim contains the CVR number, which identifies the user's role in the Rotte system|
+|name| Name of user, which use identity user in Rotte system.|
+
+##Optional Claim
+| Claim type | Description |
+|-|-|
+|urn:oid/0.9.2342.19200300.100.1.3| This claim contains the email of user|
+|http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname| NemUserId when user login by NemID.|
+|urn:oid/2.5.4.3| use for detect user who is login by Nem. |
