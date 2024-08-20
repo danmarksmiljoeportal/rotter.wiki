@@ -39,13 +39,13 @@ Some claims are required and some are optional in the token user gets access wit
 
 | Claim type | Description |
 |-|-|
-|dk:gov:saml:attribute/CvrNumberIdentifier| This claim contains the CVR number, which identifies the user's role in the Rotte system|
-|name| Name of user, which use identity user in Rotte system.|
+|dk:gov:saml:attribute/CvrNumberIdentifier| This claim contains the CVR number, which identifies the user's organisation and role in the Rotte system |
+|name| Name of user, which is used to identity user in Rotte system|
 
 ## Optional Claims
 
 | Claim type | Description |
 |-|-|
 |urn:oid/0.9.2342.19200300.100.1.3| This claim contains the email of user|
-|http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname| NemUserId when user login by NemID.|
-|urn:oid/2.5.4.3| use for detect user who is login by Nem. |
+|http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname| Id when user is logged in by MitID|
+|urn:oid/2.5.4.3| Used to detect users who are logged in by MitID |
