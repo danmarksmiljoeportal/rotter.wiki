@@ -6,7 +6,12 @@ Various rules have been added over the years to ensure that Security Scheme data
 We will ignore any value specified for exterminationCompany and instead automatically set it to the logged in user's extermination company as identified from his access token.
 
 ## Authorization Rules
-Municipalities can create, update and delete security schemes within their own borders. R1 Extermination Companies can only create, update, and delete security schemes where they are registered as exterminationCompany. 
+- Municipalities can create, update and delete security schemes within their own borders.
+- Municipalities can only retrieve records that belong to their Municipality.
+- R1 Extermination Companies can only get, create, update, and delete security schemes where they are registered as exterminationCompany. 
+- R2 Exterminators cannot retrieve any at all.
+- Administration and Read Only can retrieve all.
+
 
 ## Avoiding Address Duplicate Security Scheme records
 You cannot create more than one Security Scheme on the same address at the same startDate by the same R1 Extermination Company. Same address is in the system interpreted as the same streetName, houseNumber and zipCode. 
