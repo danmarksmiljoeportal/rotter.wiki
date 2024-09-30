@@ -4,7 +4,7 @@ Notifications relevant for any specific Municipality or Extermination Company wi
 ![image](https://github.com/user-attachments/assets/eca1e57a-87f2-4e4b-8f5f-09e06019a230)
 
 ## Glossary
-R1: R1 Extermination Company
+R1: R1 Extermination Company<br>
 R2: R2 Private Exterminator
 
 ## Notification Types
