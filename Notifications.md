@@ -18,7 +18,7 @@ A created notification needs not necessarily be sent immediately, but may be set
 
 **Notification type: The municipality is informed of a new Rat Occurrence**<br>
 MessageType=0<br>
-Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality<br>
+Description: When R1 or R2 creates a new Rat Occurrence on a property that belongs to the municipality<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user
@@ -130,7 +130,7 @@ Trigger algorithm:
 > 2) The array of Poison Types on the Rat Occurrence before and after update is different
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted **AND there is just one poison type used on Rat Occurrence** THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har skiftet gifttype<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -146,7 +146,7 @@ Trigger algorithm:
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
-Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere eller mindre gift end anbefalet<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere gift end anbefalet<br>
 Send to: Municipality of the Rat Occurrence<br>
 
 ---
@@ -184,11 +184,11 @@ Trigger algorithm:
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) At least one reason AND
-> 3) the reason value in list `('Brud på privat stikledning', 'Defekt vakuumventil', 'Usikret faldstammeudluftning', 'Defekt tagnedløb', 'Defekt samlebrønd', 'Defekt tagbrønd', 'Usikret gulvafløb', 'Defekt vandlås/manglende vandlås', 'Defekte ledninger under eller i bygninger og beboelse', 'Defekt offentlig ledning (kommunal/forsyning)', 'Defekt offentlig samlebrønd (kommunal/forsyning)')`
+> 3) the reason value is in the list `('Brud på privat stikledning', 'Defekt vakuumventil', 'Usikret faldstammeudluftning', 'Defekt tagnedløb', 'Defekt samlebrønd', 'Defekt tagbrønd', 'Usikret gulvafløb', 'Defekt vandlås/manglende vandlås', 'Defekte ledninger under eller i bygninger og beboelse', 'Defekt offentlig ledning (kommunal/forsyning)', 'Defekt offentlig samlebrønd (kommunal/forsyning)')` AND
 > 4) **A messageType=11 notification does not exist already for the rat occurrence  (Not implement yet, create duplication notification when create or update RO)** 
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted AND **reason value is no longer in the list above** THEN delete notification<br>
 Message: Bekæmper fra {firma} har noteret at årsagen til anmeldelsen er: {årsag}<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -198,13 +198,13 @@ Send to: Municipality of the Rat Occurrence<br>
 MessageType=12<br>
 Description: It is possible for R1 and R2 to be notified by the system before a follow-up date. The user can set the number of days notice. When this notice period occurs, a notification is sent.<br>
 Trigger algorithm: 
-> When user create or update rat occurrence, the notification for followup date will be re-caculate
-> 1. Delete all notification which has not sent. 
-> 2. Create new notification from followup date which is not sent
-> 3. Remove notification duplicate content with sent notification (for case user change reminderDays and make it duplicate)
+> When user created or updates rat occurrence (where completedDate is not null), the notifications for followup date will be re-calculated
+> 1. Delete all notifications which have not been sent AND 
+> 2. Create new notifications using array of followup dates AND
+> 3. Remove notification duplicates (in case user has changed reminderDays and thereby created duplicates)
 
-Execution date: ?<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Execution date: One per future follow up date + set reminderDays<br>
+Cancel check: IF Rat Occurrence is deleted **OR completedDate is not NULL** THEN delete notification<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
 Send to: R1 or R2 that created the Rat Occurrence<br>
 
@@ -212,12 +212,11 @@ Send to: R1 or R2 that created the Rat Occurrence<br>
 
 **Notification type: Send to the municipality if it has not submitted new or edited existing Rat Occurrences in the system for 14 days or more**<br>
 MessageType=13<br>
-Description: If the municipality has not created/edited any rat reports for 14 days, a warning is sent that the system may be down.<br>
+Description: If the municipality has not created/updated any rat reports for 14 days, a warning is sent that the system may be down.<br>
 Trigger algorithm: 
->Trigger is run everyday and checks for each Municipality(x) IF
-> 1) Any Rotteanmeldelse(y) belonging to Municipality(x) exists where [AendretAfBrugerId] belongs to Municipality(x) AND
-> 2) Rotteanmeldelse(y)'s [OprettetDato]< now - 14 days AND
-> 3) [AendretAfBrugerId] is not null
+>Trigger is run everyday and checks for each Municipality(x) IF NO Rotteanmeldelse(y) belonging to Municipality(x) exists WHERE
+> 1) (Rotteanmeldelse(y)'s [AendretAfBrugerId] belongs to Municipality(x) **OR Rotteanmeldelse(y)'s [OprettetAfBrugerId] belongs to Municipality(x)**) AND
+> 2) ((Rotteanmeldelse(y)'s [OprettetDato]> now - 14 days) **OR (Rotteanmeldelse(y)'s [AendretDato]> now - 14 days)**)
 
 Execution date: Current date<br>
 Cancel check: N/A<br>
@@ -228,7 +227,7 @@ Send to: Municipality of the Rat Occurrence<br>
 
 **Notification type: When an address is specified as a food business, but the address is not found on Smileyordningen**<br>
 MessageType=14<br>
-Description: When R1 and R2 a rat report where the address is on Smileyordningen, but the exterminator has assessed properties as a food business.<br>
+Description: When R1 and R2 submits a Rat Occurrence where the address is on Smileyordningen, but the user has assessed the property as a food business.<br>
 Trigger algorithm:
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
