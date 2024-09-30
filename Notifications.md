@@ -8,48 +8,53 @@ R1: R1 Extermination Company<br>
 R2: R2 Private Exterminator
 
 ## Notification Types
-In the following we list all the types of notifications that exist in the system. Notifications are created and queued based on triggers. Triggers are usually events in the system like a Rat Occurrence record being created or updated and having a certain combination of data. When the daily service collects notifications to send, it will do a final cancellation check to see whether the notification is still relevant. This final check is called the _Cancel check_.
+In the following we list all the types of notifications that exist in the system. Notifications are created and queued based on triggers. Triggers are usually events in the system like a Rat Occurrence record being created or updated and having a certain combination of data.
 
+When the daily service collects notifications to send, it will do a final cancellation check to see whether the notification is still relevant. This final check is called the _Cancel check_. In most cases, if the notification is no longer relevant, it will be deleted.
 
-**Notification type: The municipality is informed of a new notification**<br>
+A created notification needs not necessarily be sent immediately, but may be set with an _Execution date_ in the future. Some notifications can be created for the future as to make sure they are ready in case they are needed. If they are no longer needed, the _Cancel check_ will make sure to remove them.
+
+**Notification type: The municipality is informed of a new Rat Occurrence**<br>
 MessageType=0<br>
-Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality.<br>
+Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user
 
+Execution date: Current date
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
-Send to: Municipality<br>
+Send to: Municipality of the Rat Occurrence<br>
 
 ---
 
-**Notification type: The municipality is informed of the completed report**<br>
+**Notification type: The municipality is informed of completed Rat Occurrence**<br>
 MessageType=1<br>
 Description: When Rat Occurrence that belongs to the municipality is completed.<br>
 Trigger algorithm: 
-> RatOccurrence is updated WHERE
-> 1) It is created by a R1 or R2 user AND
-> 2) The completedate of rat occurrence is updated from NULL to have value
+> RatOccurrence is updated **OR created** WHERE
+> 1) CreatedByUser is an R1 or R2 user AND
+> 2) The completedate of rat occurrence is updated from NULL to having a value
 
-Cancel check: Rat occurrence is deleted at execute time (job everyday)<br>
+Execution date: Current date
+Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har afsluttet en rotteanmeldelse.<br>
-Send to: Municipality<br>
+Send to: Municipality of the Rat Occurrence<br>
 
 ---
 
-**Notification type: The extermination company is informed of reports that have not been completed within 35 days**<br>
+**Notification type: The extermination company is informed of Rat Occurrences that have not been completed within 35 days**<br>
 MessageType=2<br>
-Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
+Description: When a Rat Occurrence where CreatedByUser is R1 or R2 user has not been completed within 35 days.<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
-> 1) It is created by a R1 or R2 user AND
-> 2) The completedate of rat occurrence is NULL
-> 3) The notification will send after 35 days
+> 1) CreatedByUser is an R1 or R2 user AND
+> 2) The CompletedDate of Rat Occurrence is NULL
 
-Cancel check: Rat occurrence is deleted or completed at execute time (job everyday)<br>
+Execution date: In 35 days
+Cancel check: Rat Occurrence is deleted or has a CompletedDate<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
-Send to: R1 or R2 user<br>
+Send to: R1 or R2 that created the Rat Occurrence<br>
 
 ---
 
