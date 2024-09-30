@@ -215,8 +215,8 @@ MessageType=13<br>
 Description: If the municipality has not created/updated any rat reports for 14 days, a warning is sent that the system may be down.<br>
 Trigger algorithm: 
 >Trigger is run everyday and checks for each Municipality(x) IF NO Rotteanmeldelse(y) belonging to Municipality(x) exists WHERE
-> 1) (Rotteanmeldelse(y)'s [AendretAfBrugerId] belongs to Municipality(x) **AND Rotteanmeldelse(y)'s [OprettetAfBrugerId] belongs to Municipality(x)**) AND
-> 2) ((Rotteanmeldelse(y)'s [OprettetDato]> now - 14 days) **OR (Rotteanmeldelse(y)'s [AendretDato]> now - 14 days)**)
+> 1) (Rotteanmeldelse(y)'s [AendretAfBrugerId] belongs to Municipality(x) **OR Rotteanmeldelse(y)'s [OprettetAfBrugerId] belongs to Municipality(x)**) AND
+> 2) ((Rotteanmeldelse(y)'s [OprettetDato]> now - 14 days) **AND (Rotteanmeldelse(y)'s [AendretDato]> now - 14 days)**)
 
 Execution date: Current date<br>
 Cancel check: N/A<br>
