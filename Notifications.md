@@ -66,10 +66,10 @@ Description: When a rat occurrence belonging to R1 or R2 user has not yet been c
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
-> 2) The completedate of rat occurrence is NULL
+> 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 35 days<br>
-Cancel check: Rat occurrence is deleted or completed at execute time (job everyday)<br>
+Cancel check: IF Rat Occurrence is deleted or has a CompletedDate THEN **delete notification**<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 35 dage.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -81,13 +81,12 @@ Description: When a rat occurrence belonging to R1 or R2 user has not yet been c
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) It is created by a R1 or R2 user AND
-> 2) The completedate of rat occurrence is NULL
-> 3) The notification will send after 50 days
+> 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 50 days<br>
-Cancel check: Rat occurrence is deleted or completed at execute time (job everyday)<br>
+Cancel check: IF Rat Occurrence is deleted or has a CompletedDate THEN **delete notification**<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 50 dage siden anmeldelse<br>
-Send to: R1 or R2 user<br>
+Send to: R1 or R2 that created the Rat Occurrence<br>
 
 ---
 
@@ -96,11 +95,10 @@ MessageType=5<br>
 Description:When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
 Trigger algorithm: 
 > 1) It is created by a R1 or R2 user AND
-> 2) The completedate of rat occurrence is NULL
-> 3) The notification will send after 50 days
+> 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 50 days<br>
-Cancel check: Rat occurrence is deleted or completed at execute time (job everyday)<br>
+Cancel check: IF Rat Occurrence is deleted or has a CompletedDate THEN **delete notification**<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -175,7 +173,7 @@ Trigger algorithm:
 Execution date: Current date<br>
 Cancel check: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {childRatOccurrence ExterminationCompany Name} (CVR: {childRatOccurrence ExterminationCompany Cvr}) har R1-autoriseret om at overtage bekæmpelsen<br>
-Send to: R1 user<br>
+Send to: R1 that is responsible Extermination Company of the Rat Occurrence<br>
 
 ---
 
@@ -208,7 +206,7 @@ Trigger algorithm:
 Execution date: ?<br>
 Cancel check: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
-Send to: R1 or R2 user<br>
+Send to: R1 or R2 that created the Rat Occurrence<br>
 
 ---
 
