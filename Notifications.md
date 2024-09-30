@@ -1,118 +1,234 @@
-**Notification type: Kommune informeres om ny anmeldelse**<br>
+**Note:** 
+- we have a job will be executed everyday at 8AM and 13 PM (UTC +0)
+- R1 user: Extermination company
+- R2 user: Private Exterminator
+---
+
+**Notification type: The municipality is informed of a new notification**<br>
 MessageType=0<br>
-Trigger: Når en privat rottebekæmper eller bekæmpelsesfirma opretter en ny rotteanmeldelse.<br>
-Trigger algorithm:<br>
+Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality.<br>
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
+
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Kommune informeres om afsluttet anmeldelse**<br>
+---
+
+**Notification type: The municipality is informed of the completed report**<br>
 MessageType=1<br>
-Trigger: Når en privat rottebekæmper afslutter en rotteanmeldelse.<br>
-Trigger algorithm: <br>
+Description: When Rat Occurrence that belongs to the municipality is completed.<br>
+Trigger algorithm: 
+> RatOccurrence is updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) The completedate of rat occurrence is updated from NULL to have value
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har afsluttet en rotteanmeldelse.<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
+---
+
+**Notification type: The extermination company is informed of reports that have not been completed within 35 days**<br>
 MessageType=2<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
-Trigger algorithm:<br>
+Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
+Trigger algorithm: 
+> RatOccurrence is created WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) The completedate of rat occurrence is NULL
+> 3) The notification will send after 35 days
+
+Cancel algorithm: Rat occurrence is deleted or completed at execute time (job everyday)<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
-Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
+Send to: R1 or R2 user<br>
 
-**Notification type: Kommune informeres om anmeldelse der ikke er afsluttet indenfor 35 dage**<br>
+---
+
+**Notification type: The municipality is informed of reports that have not been completed within 35 days**<br>
 MessageType=3<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 35 dage.<br>
-Trigger algorithm:<br>
+Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
+Trigger algorithm: 
+> RatOccurrence is created WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) The completedate of rat occurrence is NULL
+> 3) The notification will send after 35 days
+
+Cancel algorithm: Rat occurrence is deleted or completed at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 35 dage.<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Bekæmpelsesfirma informeres om anmeldelse der ikke er afsluttet indenfor 50 dage**<br>
+---
+
+**Notification type: The extermination company is informed of reports that have not been completed within 50 days**<br>
 MessageType=4<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 50 dage.<br>
-Trigger algorithm:<br>
+Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
+Trigger algorithm: 
+> RatOccurrence is created WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) The completedate of rat occurrence is NULL
+> 3) The notification will send after 50 days
+
+Cancel algorithm: Rat occurrence is deleted or completed at execute time (job everyday)<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 50 dage siden anmeldelse<br>
-Sendes til: Privat rottebekæmper eller bekæmpelsesfirma (påmindelse)<br>
+Send to: R1 or R2 user<br>
 
-**Notification type: Kommune informeres om anmeldelse der ikke er afsluttet indenfor 50 dage**<br>
+---
+
+**Notification type: The municipality is informed of reports that have not been completed within 50 days**<br>
 MessageType=5<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma endnu ikke er færdiggjort indenfor 50 dage.<br>
-Trigger algorithm:<br>
-Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
-Sendes til: Kommunen<br>
+Description:When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
+Trigger algorithm: 
+> 1) It is created by a R1 or R2 user AND
+> 2) The completedate of rat occurrence is NULL
+> 3) The notification will send after 50 days
 
-**Notifikationstype: Anmeldelse blev startet med en gift hvis styrke hverken er "svag" eller "andet"**<br>
+
+Cancel algorithm: Rat occurrence is deleted or completed at execute time (job everyday)<br>
+Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
+Send to: Municipality<br>
+
+---
+
+**Notifikationstype: Report was started with a poison whose strength is neither "weak" nor "other"**<br>
 MessageType=6<br>
-Trigger: When a Rat Observation of an R1 or R2 Rat Extermination Company was not started with a Poison where Poison Strength was "weak" or "other".<br>
+Description: When a rat occurrence of an R1 or R2 user was not started with a Poison where Poison Strength was "weak" or "other".<br>
 Trigger algorithm:<br>
-> Rotteanmeldelse is created/updated WHERE
-> 1) It is created by a Bekæmpelsesfirma/privat bekæmper (BF) AND
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
 > 2) At least one related RotteanmeldelseGiftAnvendelse object AND
 > 3) All the RotteanmeldelseGiftAnvendelse object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
-> 4) A messageType=6 notification does not exist already for the Rotteanmeldelse
+> 4) **A messageType=6 notification does not exist already for the rat occurrence  (Not implement yet, create duplication notification when create or update RO)** 
 
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) ikke startet med en svag gift<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Bekæmper har skiftet fra en type gift til en anden på samme anmeldelse**<br>
+---
+
+**Notification type: Fighter has switched from one type of poison to another on the same report**<br>
 MessageType=7<br>
-Trigger: Når der skiftes til brug af en ny type gift på den samme rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma.<br>
-Trigger algorithm:<br>
+Description: When changing to the use of a new type of poison on the same rat occurrence belonging to a R1 or R2 user.<br>
+Trigger algorithm: 
+> RatOccurrence is updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) It has different of poison type between the request and existed entity
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har skiftet gifttype<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Bekæmpelsesfirma har brugt mere eller mindre gift end anbefalet**<br>
+---
+
+**Notification type: Control company has used more or less poison than recommended**<br>
 MessageType=8<br>
-Trigger: Når der benyttes mere eller mindre gift end de grænseværdier der er sat i rottehullet på en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma. Lige nu er øvre grænse for alle gifte sat til 100 kg. Der er ikke sat nogen nedre grænse, hvorfor alle værdier ned til 0 godkendes. Negative værdier tillades ikke.<br>
-Trigger algorithm:<br>
+Description: When more or less poison is used than the limit values ​​set in the rat hole on a rat occurrence belonging to a R1 or R2 user. Right now, the upper limit for all poisons is set at 100 kg. No lower limit has been set, which is why all values ​​down to 0 are accepted. Negative values ​​are not allowed.<br>
+Trigger algorithm: 
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 3) That rat occurrence have any RotteanmeldelseGiftAnvendelse which has amount greater than 100 kg
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere eller mindre gift end anbefalet<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Privat bekæmper har bedt om at kommunen overtager bekæmpelsen ift en anmeldelse**<br>
+---
+
+**Notification type: A private exterminator has asked the municipality to take over the extermination in relation to a report**<br>
 MessageType=9<br>
-Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til kommunen.<br>
-Trigger algorithm:<br>
+Description: When a R2 user wants to hand over a rat occurrence to the municipality.<br>
+Trigger algorithm: 
+> When R2 handover a rat occurrence to municipality
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {childRatOccurrence ExterminationCompany Name} (CVR: {childRatOccurrence ExterminationCompany Cvr}) har bedt kommunen overtage bekæmpelsen<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Privat bekæmper har bedt om at et bekæmpelsesfirma overtager bekæmpelsen ift en anmeldelse**<br>
+---
+
+**Notification type: Private exterminator has asked that an extermination company take over the extermination in relation to a report**<br>
 MessageType=10<br>
-Trigger: Når en privat rottebekæmper vil overdrage en rotteanmeldelse til et bekæmpelsesfirma.<br>
-Trigger algorithm:<br>
+Description: When a R2 user wants to transfer a rat occurrence to an R1 user.<br>
+Trigger algorithm:
+> When R2 handover a rat occurrence to R1 user
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {childRatOccurrence ExterminationCompany Name} (CVR: {childRatOccurrence ExterminationCompany Cvr}) har R1-autoriseret om at overtage bekæmpelsen<br>
-Sendes til: Bekæmpelsesfirma<br>
+Send to: R1 user<br>
 
-**Notification type: Bekæmper har oprettet en anmeldelse hvis årsag er interessant for kommunen**<br>
+---
+
+**Notification type: Bekæmper has created a report whose cause is of interest to the municipality**<br>
 MessageType=11<br>
-Trigger: Når en rotteanmeldelse tilhørende privat rottebekæmper eller bekæmpelsesfirma får sat en årsag til rotteanmeldelse som i administrationssiderne i rottehullet er markeret med et hak i “notifikation”. Det vil sige en årsag som menes interessant for kommunen. Senest er de årsagstyper der er markeret som interessante, alle dem som er afløbsrelaterede.<br>
-Trigger algorithm:<br>
+Description: When a rat report belonging to a R1 and R2 is given a reason for the rat report, which is marked with a tick in "notification" configuration. That is, a cause that is considered interesting for the municipality. Most recently, the cause types marked as interesting are all those that are drain-related.<br>
+Trigger algorithm: 
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) At least one reason AND
+> 3) the reason value in list `('Brud på privat stikledning', 'Defekt vakuumventil', 'Usikret faldstammeudluftning', 'Defekt tagnedløb', 'Defekt samlebrønd', 'Defekt tagbrønd', 'Usikret gulvafløb', 'Defekt vandlås/manglende vandlås', 'Defekte ledninger under eller i bygninger og beboelse', 'Defekt offentlig ledning (kommunal/forsyning)', 'Defekt offentlig samlebrønd (kommunal/forsyning)')`
+> 4) **A messageType=11 notification does not exist already for the rat occurrence  (Not implement yet, create duplication notification when create or update RO)** 
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Bekæmper fra {firma} har noteret at årsagen til anmeldelsen er: {årsag}<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Notifikation om, at det er tid til at følge op på en anmeldelse**<br>
+---
+
+**Notification type: Notification that it is time to follow up on a review**<br>
 MessageType=12<br>
-Trigger: Det er muligt for privat rottebekæmper og bekæmpelsesfirma at blive notificeret af systemet før en opfølgningsdato. Bruger kan selv sætte antal dages varsel. Når denne varselsperiode indtræffer, så sendes notifikation.<br>
-Trigger algorithm:<br>
+Description: It is possible for R1 and R2 to be notified by the system before a follow-up date. The user can set the number of days notice. When this notice period occurs, a notification is sent.<br>
+Trigger algorithm: 
+> When user create or update rat occurrence, the notification for followup date will be re-caculate
+> 1. Delete all notification which has not sent. 
+> 2. Create new notification from followup date which is not sent
+> 3. Remove notification duplicate content with sent notification (for case user change reminderDays and make it duplicate)
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
-Sendes til: Privat rottebekæmper og bekæmpelsesfirma<br>
+Send to: R1 or R2 user<br>
 
-**Notification type: Sendes til kommunen hvis den ikke har indleveret nye eller redigeret eksisterende anmeldelser i rottehullet i 14 dage eller mere**<br>
+---
+
+**Notification type: Send to the municipality if it has not submitted new or edited existing reviews in the rat hole for 14 days or more**<br>
 MessageType=13<br>
-Trigger: Hvis kommunen ikke har oprettet/redigeret nogen rotteanmeldelse i 14 dage, så sendes en advarsel om at systemet muligvis er nede.<br>
-Trigger algorithm: Trigger is run nightly and checks for each Municipality(x) IF<br>
-> Any Rotteanmeldelse(y) belonging to Municipality(x) exists where [AendretAfBrugerId] belongs to Municipality(x) AND
-> Rotteanmeldelse(y)'s [AendretDato]< now - 14 days
+Description: If the municipality has not created/edited any rat reports for 14 days, a warning is sent that the system may be down.<br>
+Trigger algorithm: 
+>Trigger is run everyday and checks for each Municipality(x) IF
+> 1) Any Rotteanmeldelse(y) belonging to Municipality(x) exists where [AendretAfBrugerId] belongs to Municipality(x) AND
+> 2) Rotteanmeldelse(y)'s [OprettetDato]< now - 14 days AND
+> 3) [AendretAfBrugerId] is not null
 
+Cancel algorithm: N/A<br>
 Message: Vær opmærksom på, at det er {antal dage} dage siden jeres kommune senest har indleveret eller opdateret en rotteanmeldelse i rottehullet. Denne notifikation indeholder et link til den seneste rotteanmeldelse der blev modtaget af Rottedatabasen fra jeres myndighed.<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
 
-**Notification type: Når bekæmper har mærket en adresse som fødevarevirksomhed, men adressen ikke er fundet på smileyordningen**<br>
+---
+
+**Notification type: When combatants have marked an address as a food business, but the address is not found on the smiley scheme**<br>
 MessageType=14<br>
-Trigger: Når en bekæmper opretter en rotteanmeldelse hvor adressen ikke er på smileyordningen, men bekæmper har vurderet ejendomme som fødevarevirksomhed.<br>
-Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
-Sendes til: Kommunen<br>
+Description: When R1 and R2 a rat report where the address is on the smiley scheme, but the exterminator has assessed properties as a fødevarevirksomhed.<br>
+Trigger algorithm:
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) Has PropertyType = `fødevarevirksomhed` but `IsSmiley = false` AND 
+> 3) A messageType=14 notification does not exist already for the rat occurrence
 
-**Notification type: Når bekæmper har oprettet en anmeldelse på en adresse som også eksisterer på smileyordningen**<br>
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
+Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
+Send to: Municipality<br>
+
+---
+
+**Notification type: When rat occurrence is created at an address that also exists on the smiley scheme**<br>
 MessageType=15<br>
-Trigger: Når en bekæmper opretter en rotteanmeldelse hvor adressen ikke er på smileyordningen<br>
+Description: When rat occurrence is created where the address is on the smiley scheme<br>
+Trigger algorithm:
+> RatOccurrence is created/updated WHERE
+> 1) It is created by a R1 or R2 user AND
+> 2) where the address is on the smiley scheme AND 
+> 3) A messageType=15 notification does not exist already for the rat occurrence 
+
+Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk.<br>
-Sendes til: Kommunen<br>
+Send to: Municipality<br>
