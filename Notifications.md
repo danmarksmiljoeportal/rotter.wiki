@@ -17,7 +17,7 @@ Description: When R1 or R2 creates a new rat occurrence on a property that belon
 
 Trigger algorithm: 
 > RatOccurrence is created WHERE
-> 1) Created by user is an R1 or R2 user AND
+> 1) Created by user is an R1 or R2 user
 
 Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 
