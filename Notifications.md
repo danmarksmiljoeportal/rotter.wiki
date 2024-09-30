@@ -3,6 +3,10 @@ Each day at 8:00 and 13:00 UTC, a service will look for notifications to be sent
 Notifications relevant for any specific Municipality or Extermination Company will be combined into an email per user of that organisation with relevant notifications. Users of municipalities may receive different content if they have chosen to subscribe to only select notification types.
 ![image](https://github.com/user-attachments/assets/eca1e57a-87f2-4e4b-8f5f-09e06019a230)
 
+## Glossary
+R1: R1 Extermination Company
+R2: R2 Private Exterminator
+
 ## Notification Types
 
 **Notification type: The municipality is informed of a new notification**<br>
@@ -12,8 +16,8 @@ MessageType=0<br>
 Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality.<br>
 
 Trigger algorithm: 
-> RatOccurrence is created/updated WHERE
-> 1) It is created by a R1 or R2 user AND
+> RatOccurrence is created WHERE
+> 1) Created by user is an R1 or R2 user AND
 
 Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 
