@@ -3,6 +3,7 @@ Each day at 8:00 and 13:00 UTC, a service will look for notifications to be sent
 Notifications relevant for any specific Municipality or Extermination Company will be combined into an email per user of that organisation with relevant notifications. Users of municipalities may receive different content if they have chosen to subscribe to only select notification types.
 ![image](https://github.com/user-attachments/assets/eca1e57a-87f2-4e4b-8f5f-09e06019a230)
 
+## Notification Types
 
 **Notification type: The municipality is informed of a new notification**<br>
 MessageType=0<br>
