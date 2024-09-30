@@ -6,14 +6,19 @@ Notifications relevant for any specific Municipality or Extermination Company wi
 ## Notification Types
 
 **Notification type: The municipality is informed of a new notification**<br>
+
 MessageType=0<br>
+
 Description: When R1 or R2 creates a new rat occurrence on a property that belongs to the municipality.<br>
+
+Trigger algorithm: 
 > RatOccurrence is created/updated WHERE
 > 1) It is created by a R1 or R2 user AND
 
 Cancel algorithm: Rat occurrence is deleted at execute time (job everyday)<br>
 
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
+
 Send to: Municipality<br>
 
 ---
