@@ -161,15 +161,18 @@ Error message when trying to create a 28 days older proximity and address rat oc
 ## Data Rules
 
 ### Required Core Data
-- The Property object requires the following data:
-  - HouseNumber: Must have value
-  - ZIPCode: Must have value and greater than 0
-  - StreetCode or StreetName: At least one of them must have a value.
-  - PropertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
+- The property object requires the following data:
+  - houseNumber: Must have value
+  - zipCode: Must have value and greater than 0
+  - streetCode or StreetName: At least one of them must have a value.
+  - propertyType2: It must have a value and be within a specified list: [`Tilsynspligtig ejendom`, `Beboelsesejendom`, `Fødevarevirksomhed`, `Anden industri`, `Kommunal institution m.v.`, `Privat-, statslig- eller regional institution m.v.`, `Andet`]
 - notifiedDate is required
-- Exterminator or AuthorizationNumber:  At least one of them must have a value.
+- exterminator or authorizationNumber:  At least one of them must have a value.
+- When isExterminationPerformed = true
+  - noExterminationReason must be NULL 
+  - ELSE throw error message: DK: 'Når bekæmpelse er foretaget så skal du ikke indsende en årsag til at det ikke blev foretaget' EN: 'When extermination was performed you should not send in a reason for why it was not performed'
 
-### exterminationPerformedBy Attribute Required
+### ExterminationPerformedBy Attribute Required
 The exterminationPerformedBy attribute is required and vital in order to validate that the correct data was supplied for a Rat Occurrence.
 - WHEN logged in user is from Municipality THEN
     - User must choose a value from the following list: [`Kommunal bekæmpelse - eget personale`, `Kommunal bekæmpelse - bekæmpelsesfirma`, `Privat bekæmpelse (R1-autorisation)`, `Privat bekæmpelse (R2-autorisation)`]
@@ -181,13 +184,13 @@ The exterminationPerformedBy attribute is required and vital in order to validat
     - ExterminationCompany must have value and exist in database, AND
         - WHEN value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma` THEN exterminationCompany must be R1
         - WHEN value = `Privat bekæmpelse (R2-autorisation)` THEN exterminationCompany must be R2
-
-### NotifiedDate
+### Date 
+##### NotifiedDate
 When completedDate<>null THEN notifiedDate must be earlier or same as completedDate or an error will be thrown.
 - DK error message: "Anmeldelsesdato skal være før eller lig afslutningsdato"
 - EN error message: "Notified date must be earlier than or same date as completed date"
 
-### Follow-up date
+##### Follow-up date
 - Each follow-up date value must be unique.
 - Only one follow-up date value can be set in the future.
 - All follow-up date values must be after the reported date.
@@ -205,19 +208,21 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - Animal with key value: 2, 3, 4, 5, 6, 7, 8
 - All values of NoExterminationReason
 
-### Duplicated Enumerable
+##### Duplicated Enumerable
 - ExterminationMethods must contain unique values
 - Reason must contains unique values
 - InjunctionTypes must contain unique values
 - RatObserveds must be contains unique values
 
-### Completion Rules for Municipality Users Only
+
+### Completion Rules
+##### For Municipality Users Only
 When municipalities update any rat occurrence where animal='Rat' AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
 - isEnforcementPerformed must have a value of TRUE or FALSE else error message is thrown.
   - if isEnforcementPerformed=TRUE THEN InjunctionTypes is required ELSE error message is thrown.
   - if isEnforcementPerformed=TRUE THEN EnforcementType is required ELSE error message is thrown.
 
-### Completion Rules for All User Types
+##### For All User Types
 When user sets a Rat Occurrence as complete, we will do some final checks that all required data has been added. A Rat Occurrence is seen as set completed when completedDate is NOT NULL. In this situation we will validate the following rules.
 - When completedDate<>null AND THEN
   - animals property must have a value
@@ -241,7 +246,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - reasons must have a value
   - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
 
-### Completion Rules for Non-R2 Authorization
+##### For Non-R2 Authorization
 - When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
