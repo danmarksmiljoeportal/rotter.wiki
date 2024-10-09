@@ -213,7 +213,7 @@ MessageType=12<br>
 Description: It is possible for R1 and R2 to be notified by the system before a follow-up date. The user can set the number of days notice. When this notice period occurs, a notification is sent.<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence.<br>
 Trigger algorithm: 
-> When user created or updates rat occurrence (where completedDate is not null), the notifications for followup date will be re-calculated
+> When user created or updates rat occurrence (where completedDate is null), the notifications for followup date will be re-calculated
 > 1. Create new notifications using array of followup dates AND
 > 2. Remove notification duplicates (in case user has changed reminderDays and thereby created duplicates)
 
