@@ -16,7 +16,7 @@ You can learn more about using the REST service via Swagger. You can find links 
 | UDV | Municipality web site (old) | https://rottehullet.udv.miljoeportal.dk/ |
 | TEST | REST | https://rotte.test.miljoeportal.dk/api/ |
 | TEST | SOAP | https://services-rottereden.test.miljoeportal.dk/Service.svc |
-| TEST | Swagger | https://rotte.test.miljoeportal.dk/swagger/api/ |
+| TEST | Swagger | https://rotte.test.miljoeportal.dk/api/swagger/ |
 | TEST | Bekæmper web site | https://bekaemper.test.miljoeportal.dk/ |
 | TEST | Municipality web site (new) | https://rotte.test.miljoeportal.dk/ |
 | TEST | Municipality web site (old) | https://rottehullet.test.miljoeportal.dk/ |
