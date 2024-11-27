@@ -12,9 +12,9 @@ For now, we only need to consider the date part of the datetime value for the li
 - SecurityScheme
   - StartDate
   - ExpiryDate
-  - PropertyInspection ??
+  - PropertyInspection
 
-That means you only need to send us a date, as described in the Swagger documentation at https://rotte.udv.miljoeportal.dk/api/swagger.
+That means you need to send us a date, as described in the Swagger documentation at https://rotte.udv.miljoeportal.dk/api/swagger.
 For example: 
 - "completedDate": "2024-11-26"
 
@@ -25,17 +25,62 @@ For example:
     - "completedDate": "2024-11-26T00:00:00"
     - "completedDate": "2024-11-26T01:00:00Z"
     - "completedDate": "2024-11-26T02:00:00.000Z"
-- Next version of Rotte system (in 3-6 months)
-  - Request of api post still accept the datetime value (format above) but will remove the time part of datetime value 
-  - Api get will return only date part of datetime
-    - "completedDate": "2024-11-26"
-  - Filter of api get still receive datetime value but will remove the time part of datetime value 
-    - notifiedDateFrom
-    - notifiedDateTo
-    - completedDateFrom
-    - completedDateTo
-    - startDateFrom
-    - startDateTo
-    - expiryDateTo
-    - expiryDateFrom
+- Next version of Rotte system
+  - Request of api still accept the datetime value (format above) but will remove the time part of datetime value
+    - Example:
+      Api POST `RatOccurrence` with request
+      ```
+      {
+        ...
+            "notifiedDate": "2024-11-26T05:00:00Z", 
+            "completedDate": "2024-11-26T01:12:00.000Z", 
+        ...
+      }
+      ```
+      Will become the object below in our system
+      ```
+      {
+        ...
+            "notifiedDate": "2024-11-26", 
+            "completedDate": "2024-11-26", 
+        ...
+      }
+      ```
+      The api GET `RatOccurrence/{id}` will return 
+       ```
+      {
+        ...
+            "notifiedDate": "2024-11-26T00:00:00Z", 
+            "completedDate": "2024-11-26T00:00:00Z", 
+        ...
+      }
+      ```
+
+  - List API Impact
+    - Api POST `RatOccurrence` and PUT `RatOccurrence/{id}` 
+      - NotifiedDate
+      - CompletedDate
+      - FollowUpDates
+      - PoisonUsed.Date
+      - PoisonReturned.Date
+    - Api POST `RatOccurrence/Search`
+      - NotifiedDateFrom
+      - NotifiedDateTo
+      - CompletedDateFrom
+      - CompletedDateTo
+    - Api POST `SecurityScheme` and PUT `SecurityScheme/{id}`
+      - StartDate
+      - ExpiryDate
+      - PropertyInspection
+    - Api POST `SecurityScheme/Mass`
+      - StartDate
+      - ExpiryDate
+      - PropertyInspection
+    - Api PUT `SecurityScheme/Mass`
+      - ExpiryDate
+    - Api GET `SecurityScheme`
+      - StartDateFrom
+      - StartDateTo
+      - ExpiryDateFrom
+      - ExpiryDateTo
   
