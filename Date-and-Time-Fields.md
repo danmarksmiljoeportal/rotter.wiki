@@ -33,7 +33,7 @@ For a future version we will consider only receiving and sending the date part f
 
 ## Considerations for a future version:
 
-Request of api will still accept the datetime value (format above) but will remove the time part of datetime values in responses.
+Request of api will still accept the datetime value (format above) as well as date only also but will remove the time part of datetime values in responses.
     - Example:
       Api POST `RatOccurrence` with request
       ```
