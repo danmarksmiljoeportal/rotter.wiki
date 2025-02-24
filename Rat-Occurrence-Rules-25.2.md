@@ -15,7 +15,7 @@ Various rules have been added over the years to ensure that Rat Occurrence data 
   - isSmokeTestPerformed is automatically set to FALSE
   - noSmokeTestReason is automatically set to '9' ("Andet"/"Other")
 
-- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
+- When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null THEN
   - isResidentsInformed is automatically set to TRUE
   
 - When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
