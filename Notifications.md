@@ -266,7 +266,8 @@ Trigger algorithm:
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) where the address is on the smiley scheme AND 
-> 3) A messageType=15 notification does not exist already for the rat occurrence 
+> 3) A messageType=15 notification does not exist already for the rat occurrence AND
+> 4) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
