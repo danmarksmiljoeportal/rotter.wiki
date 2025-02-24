@@ -18,7 +18,7 @@ Various rules have been added over the years to ensure that Rat Occurrence data 
 - When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
   - isResidentsInformed is automatically set to TRUE
   
-- When animal='Rat' AND completedDate<>null THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
   - isExterminationPerformed is automatically set to TRUE
 
 ## Authorization Rules
@@ -51,7 +51,7 @@ WHEN a logged in extermination company user (both R1 and R2) is updating a rat o
    - DK error message: "Du forsøger at opdatere en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
    - EN error message: "You are trying to update a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
 
-WHEN a logged in extermination company  user is deleting a rat occurrence THEN
+WHEN a logged in extermination company user is deleting a rat occurrence THEN
 - If the occurrence being deleted belongs to a different extermination company  than the logged in extermination company  user, then an error is thrown.
    - DK error message: "Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {loggedInUserExterminationCompany}."
    - EN error message: "You are trying to delete a rat occurrence that does not belong to your company {loggedInUserExterminationCompany}."
@@ -214,10 +214,9 @@ R2-extermination companies cannot choose the following enumerations when updatin
 - InjunctionTypes must contain unique values
 - RatObserveds must be contains unique values
 
-
 ### Completion Rules
 ##### For Municipality Users Only
-When municipalities update any rat occurrence where animal='Rat' AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
+When municipalities update any rat occurrence where animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
 - isEnforcementPerformed must have a value of TRUE or FALSE else error message is thrown.
   - if isEnforcementPerformed=TRUE THEN InjunctionTypes is required ELSE error message is thrown.
   - if isEnforcementPerformed=TRUE THEN EnforcementType is required ELSE error message is thrown.
@@ -228,34 +227,34 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - animals property must have a value
   - ELSE throw error message: DK: 'Du skal vælge det dyr der forårsagede anmeldelsen' EN: 'You must select the animal that caused the occurrence'
 
-- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=TRUE THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null AND isExterminationPerformed=TRUE THEN
   - exterminationMethods must have at least one item selected
   - ELSE throw error message: DK: 'Du skal specificere mindst en bekæmpelsestype der er benyttet på anmeldelsen' EN: 'You must specify at least one extermination method used on the rat occurrence'
   - If the value of ExterminationMethods is 3 (Udlægning af gift), at least one poisonUseds must be specified.
   - ELSE throw error message: DK: 'Du skal specificere mindst en gift som blev udlagt når du har brugt gift som bekæmpelsesmetode' EN: 'You have to specify at least one used poison when having used poison as extermination method'
 
-- When animal='Rat' AND completedDate<>null THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
   - ratObserveds property must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en måde hvorpå rotter blev observeret' EN: 'You have to specify at least one way in which rats were observed'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en måde hvorpå rotter eller mus blev observeret' EN: 'You have to specify at least one way in which rats or mice were observed'
 
-- When animal='Rat' AND completedDate<>null THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
   - isIndoor property must have a value
-  - ELSE throw error message: DK: 'Du skal specificere om rotter blev set indendørs eller udendørs' EN: 'You must specify whether rats were seen indoors or outdoors'
+  - ELSE throw error message: DK: 'Du skal specificere om rotter eller mus blev set indendørs eller udendørs' EN: 'You must specify whether rats or mice were seen indoors or outdoors'
 
-- When animal='Rat' AND completedDate<>null THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null THEN
   - reasons must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotte- eller musforekomst' EN: 'You must specify at least one reason for the occurrence of rats or mice'
 
 ##### For Non-R2 Authorization
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isExterminationPerformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
 
-- When animal='Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noExterminationReason must have a value
   - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
 
-- When animal='Rat' AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+- When animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - isResidentsInformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning' EN: 'You have to specify whether owner, tenant or their representative were informed about poison usage'
   
