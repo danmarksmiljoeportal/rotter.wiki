@@ -249,7 +249,8 @@ Trigger algorithm:
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) Has PropertyType = `fødevarevirksomhed` AND
 > 3) `IsSmiley = false` AND 
-> 3) A messageType=14 notification does not exist already for the Rat Occurrence
+> 4) A messageType=14 notification does not exist already for the Rat Occurrence AND
+> 5) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
