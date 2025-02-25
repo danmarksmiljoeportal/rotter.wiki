@@ -241,9 +241,9 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - isIndoor property must have a value
   - ELSE throw error message: DK: 'Du skal specificere om rotter eller mus blev set indendørs eller udendørs' EN: 'You must specify whether rats or mice were seen indoors or outdoors'
 
-- When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null THEN
+- When animal= 'Rat' AND completedDate<>null THEN
   - reasons must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotte- eller musforekomst' EN: 'You must specify at least one reason for the occurrence of rats or mice'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
 
 ##### For Non-R2 Authorization
 - When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
