@@ -23,8 +23,7 @@ Collect more Info when Animal is Mouse
 - - - No label changes needed
 - - isExterminationPerformed
 - - - No label change
-
-Some attributes will not be required for Animal=Mouse and will thus still differ from Animal=Rat. These are:
+- Some attributes will not be required for Animal=Mouse and will thus still differ from Animal=Rat. These are:
 - - isSmokeTestPerformed
 - - noSmokeTestReason
 - - noExterminationReason
