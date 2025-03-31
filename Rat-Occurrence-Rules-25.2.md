@@ -250,7 +250,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - isExterminationPerformed must have a value
   - ELSE throw error message: DK: 'Du skal sætte ja eller nej til om bekæmpelse er foretaget' EN: 'You have to answer yes or no to whether extermination was carried out'
 
-- When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
+- When animal= 'Rat' AND completedDate<>null AND isExterminationPerformed=FALSE AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
   - noExterminationReason must have a value
   - ELSE throw error message: DK: 'Du skal specificere en årsag til at der ikke blev udført bekæmpelse' EN: 'You have to specify a reason for why extermination efforts were not performed'
 
