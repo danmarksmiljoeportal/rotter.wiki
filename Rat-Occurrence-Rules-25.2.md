@@ -216,7 +216,7 @@ R2-extermination companies cannot choose the following enumerations when updatin
 
 ### Completion Rules
 ##### For Municipality Users Only
-When municipalities update any rat occurrence where animal=**(**'Rat'** or 'Mouse')** AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
+When municipalities update any rat occurrence where animal=**(**'Rat' **or 'Mouse')** AND completedDate<>null then we want to know if any enforcement (håndhævelse) was carried out on it. Therefore the following validations are done:
 - isEnforcementPerformed must have a value of TRUE or FALSE else error message is thrown.
   - if isEnforcementPerformed=TRUE THEN InjunctionTypes is required ELSE error message is thrown.
   - if isEnforcementPerformed=TRUE THEN EnforcementType is required ELSE error message is thrown.
