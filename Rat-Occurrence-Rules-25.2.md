@@ -243,7 +243,7 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
 
 - When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null THEN
   - reasons must have a value
-  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotteforekomst' EN: 'You must specify at least one reason for the occurrence of rats'
+  - ELSE throw error message: DK: 'Du skal specificere mindst en årsag til at der har været rotte- eller museforekomst' EN: 'You must specify at least one reason for the occurrence of rats or mice'
 
 ##### For Non-R2 Authorization
 - When animal= **(**'Rat' **or 'Mouse')** AND completedDate<>null AND exterminationPerformedBy<>`Privat bekæmpelse (R2-autorisation)` THEN
