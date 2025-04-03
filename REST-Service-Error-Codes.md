@@ -1,21 +1,22 @@
 #### 1. Common Errors
 | Error Code | English | Danish | Description |
-| -| -| -| -|
+|---|---|---|---|
 | 5 | Input sent to API is invalid | Inputtet sendt til API er ugyldigt ||
 | 6 | Error from DAWA service: {0} | Fejlbesked fra DAWA servicen: {0} | {0} will replace by fully error from DAWA |
 | 7 | You cannot update resources which you do not own | Du kan ikke opdatere ressourcer du ikke ejer ||
-| 8 | You cannot undo deletion of resources which you do not own | Du kan ikke omgøre sletning for ressources du ikke ejer ||
+| 8 | You cannot get resources which you do not own | Du kan ikke hente ressourcer du ikke ejer ||
 | 9 | Cannot delete resources which you do not own | Du kan ikke slette ressourcer du ikke ejer ||
 | 10 | Invalid Email Format | Ugyldigt e-mail-format ||
 | 11 | Duplicate emails {0} | Dublerede e-mails {0} | {0} will replace by duplicate email |
-| 12 | Field {0} is required | Feltet {0} er påkrævet | {0} will replace by |
+| 12 | Field {0} is required | Feltet {0} er påkrævet | {0} will replace by field name |
 | 13 | Unknown Error | Ukendt fejl ||
 | 14 | Year is invalid | Årstal er ugyldigt ||
+| 15 | You do not have permission to access this resource. | Du har ikke tilladelse til at få adgang til denne ressource. ||
 
 #### 2. Authorization, Authentication Errors
 | Error Code | English | Danish | Description |
-| -| -| -| -|
-| 100 | Your token does not contain CVR and therefore you cannot access the site. | Dit token indeholder ikke CVR og du kan derfor ikke få adgang til sitet. ||
+|---|---|---|---|
+| 100 | Your token does not contain CVR or Name and therefore you cannot access the site. | Dit token indeholder ikke CVR eller navn og du kan derfor ikke få adgang til sitet. ||
 | 101 | Your token does not contain Name and you cannot therefore access the site. | Dit token indeholder ikke Name og du kan derfor ikke få adgang til sitet. ||
 | 102 | Your token does not contain Email and you cannot therefore access the site. | Dit token indeholder ikke Email og du kan derfor ikke få adgang til sitet. ||
 | 103 | Your company is registered as inactive. Contact us if you think this is an error. | Dit firma er registreret som ikke-aktivt. Kontakt os hvis du mener dette er en fejl. ||
@@ -33,18 +34,18 @@
 | 117 | There is another user with the same authorization number. This is not legal. | Der findes en anden bruger med samme autorisationsnummer. Dette er ikke lovligt. ||
 
 #### 3. Rat Occurrence Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 200 | The Id you have used '{0}' does not exist in the system | Det Id du har brugt '{0}' findes ikke i systemet |{0} will replace by id of resource which you use in request |
 | 201 | Id '{0}' belongs to a deleted rat occurrence. | Id '{0}' hører til en slettet rotteanmeldelse. | {0} will replace by id of rat occurrence |
-| 202 | You cannot delete a Rat Occurrence that has not been accepted | Du kan ikke slette en rotteanmeldelse som mangler at blive godkendt |
-| 203 | You cannot restore a Rat Occurrence that has not been accepted | Du kan ikke genskabe en rotteanmeldelse som ikke er blevet slettet ||
+| 202 | You cannot delete a Rat Occurrence that has not been accepted | Du kan ikke slette en rotteanmeldelse som mangler at blive godkendt ||
+| 203 | You cannot restore a Rat Occurrence that has not been deleted | Du kan ikke genskabe en rotteanmeldelse som ikke er blevet slettet ||
 | 204 | The Rat Occurrence is missing property information | Der mangler information på rotteanmeldelsen ||
 | 205 | You cannot complete this action because reporting year for the municipality has already been submitted or approved. | Du kan ikke færdiggøre denne handling da den vedrører en indberetning for en kommune og år som allerede er blevet indsendt eller godkendt. ||
 | 206 | You cannot accept Rat Occurrences that do not belong to your own authority or your company. | Du kan ikke acceptere rotteanmeldelser der ikke hører til din egen myndighed eller dit firma. ||
 | 207 | You cannot accept Rat Occurrences that have not been taken over or that have already been rejected or accepted. | Du kan ikke acceptere rotteanmeldelser som ikke er overtaget eller som allerede er afslået eller accepteret. ||
-| 208 | You are trying to delete a rat occurrence that does not belong to your company {0} | Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {0} | {0} will replace by |
-| 209 | You are trying to create a document of rat occurrence that does not belong to your company {0} | Du forsøger at oprette et dokument om rotteforekomst der ikke tilhører dit firma {0} | {0} will replace by |
+| 208 | You are trying to delete a rat occurrence that does not belong to your company {0} | Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {0} | {0} will replace by company name |
+| 209 | You are trying to create a document of rat occurrence that does not belong to your company {0} | Du forsøger at oprette et dokument om rotteforekomst der ikke tilhører dit firma {0} | {0} will replace by company name |
 | 210 | You cannot delegate a Rat Occurrence that you yourself have taken over from other parties. | Du kan ikke videredelegere en Rotteanmeldelse som du selv har overtaget fra andre parter. ||
 | 211 | You cannot delegate Rat Occurrences that have already been delegated. | Du kan ikke videregive rotteanmeldelser der allerede er videregivet. ||
 | 212 | You can only delegate not completed Rat Occurrences. Make sure to remove the completion date of the Rat Occurrence before you delegate it. | Du kan kun videregive ikke-afsluttede rotteanmeldelser. Sørg for at fjerne afslutningsdato på rotteanmeldelsen før du videregiver den. ||
@@ -72,7 +73,7 @@
 | 234 | The following rat occurrence seems to be in the same time period as another rat occurrence on the same address: '{0}' | Følgende rotteanmeldelser lader til at være i samme tidsrum som en anden rotteanmeldelse på samme adresse:'{0}' |{0} will replace by id of rat occurrence|
 | 235 | The following rat occurrence seems to be a duplicate of the one you are trying to create:'{0}' | Følgende rotteanmeldelser lader til at være et duplikat af den du forsøger at oprette:'{0}'. |{0} will replace by id of rat occurrence|
 | 236 | You do not have rights to edit this Rat Occurrence due to ownership or municipal affiliation. | Du har ikke rettigheder til at redigere denne Rotteanmeldelse grundet ejerskab eller kommunetilhør. ||
-| 237 | You must specify at least one  InjunctionTypes  when enforcement is completed | Du skal specificere mindst en håndhævelseskategori når der er gennemført håndhævelse ||
+| 237 | You must specify at least one InjunctionTypes when enforcement is completed | Du skal specificere mindst en håndhævelseskategori når der er gennemført håndhævelse ||
 | 238 | You must specify at least one enforcement type when enforcement is completed | Du skal specificere mindst en håndhævelsestype når der er gennemført håndhævelse ||
 | 239 | You cannot set a completion date to before any of the follow-up dates added to the Rat Occurrence. | Du kan ikke sætte afslutningsdato til tidligere end nogen af de opfølgningsdatoer der findes på rotteanmeldelsen. ||
 | 240 | The submitted CVR number is not valid | Det indsendte CVR nummer er ikke gyldigt. ||
@@ -81,7 +82,7 @@
 | 243 | You can only set a value for enforcement type when you have agreed that enforcement has been carried out. | Du kan kun sætte en værdi for håndhævelsestype når du har sagt ja til at der er gennemført håndhævelse. ||
 | 244 | You must specify whether enforcement has been carried out | Du skal specificere hvorvidt der er gennemført håndhævelse ||
 | 245 | You must specify an extermination responsible. | Du skal specificere en bekæmpelsesudførende. ||
-| 246 | You cannot take home more poison than you have used for a Rat Occurrence. Poison consumption and poison return are always in the context of the same report. | Du kan ikke hjemtage mere gift end du har lagt ud for en rotteanmeldelse. Gift forbrug og gift hjemtagning er altid i konteksten af samme anmeldelse. ||
+| 246 | For the poison {0} of poison type {1}, you are on the {2} trying to return more poison than what you have totally used. | For giften {0} af gifttypen {1} forsøger du den {2} at hjemtage mere gift end der totalt har været lagt ud. |{0} will replace by poison's name, {1} by poison type name, {2} by date |
 | 247 | You cannot take home poisons that have not been used in the same Rat Occurrence. Poison consumption and poison returned are always in the context of the same report. | Du kan ikke hjemtage gifte som ikke har været anvendt i samme rotteanmeldelse. Gift forbrug og gift hjemtagning er altid i konteksten af samme anmeldelse. ||
 | 248 | You may schedule a maximum of one future follow-up visit at a time. | Du må maksimalt planlægge ét fremtidigt opfølgningsbesøg ad gangen. ||
 | 249 | Returned poison must always be a positive number | Hjemtaget gift skal altid være et positivt tal ||
@@ -94,7 +95,7 @@
 | 256 | You may not choose an extermination company when the extermination is carried out by your own staff. | Du må ikke vælge et bekæmpelsesfirma når bekæmpelsen udføres af eget personale. ||
 | 257 | Your entered CVR number cannot be found in the CVR register. | Dit indtastede CVR nummer kan ikke findes i CVR-registeret. ||
 | 258 | Only Extermination Companies may save unfinished Rat Occurrences. You must set a completed date to save. | Kun private bekæmpere må gemme ikke-afsluttede rotteanmeldelser. Du skal sætte en afslutningsdato for at gemme. ||
-| 259 | You may schedule a one follow-up visit before report day at a time. | Du kan planlægge et opfølgningsbesøg før rapportdagen ad gangen. ||
+| 259 | You cannot plan a follow-up visit with a date earlier than the Reported Date. | Du kan ikke planlægge et opfølgningsbesøg der ligger før anmeldelsesdatoen. ||
 | 260 | Notified date must not be earlier than dates of used or returned poisons. | Anmeldelsesdato må ikke være tidligere end datoer for udlagt eller hjemtaget gift. ||
 | 261 | You have to make a final registration of returned poison on the date of completion for any combination of poison/poisontype that you have used over 0 kg of on the Rat Occurrence. This final registration is allowed to be 0 if nothing was returned. You are missing final returned poison registrations for the following poison/poisontypes: {0}. | Du skal indlevere en endeligt registrering af hjemtaget gift på afslutningsdatoen for alle kombinationer af gift/gifttype hvoraf du har brugt mere end 0 kg på rotteanmeldelsen. Disse endelige hjemtagede registreringer må godt sættes til 0 kg hvis intet blev hjemtaget. Du mangler endelige hjemtagningsregistreringer for følgende gift/gifttyper: {0}. | {0} will replace by poison's name/ poisontype's name|
 | 262 | You must specify either exterminator responsible or authorization number under responsibility context field. | Du skal specificere enten bekæmper eller autorisationsnummer under ansvarskontekst. ||
@@ -103,25 +104,29 @@
 | 265 | Your company is registered as an R2 Exterminator and one of the poisons you are trying to submit can only be used by municipalities or R1 Exterminators. | Dit firma er registreret som R2 bekæmper og en af de gifte du forsøger at indlevere må kun bruges af myndigheder eller R1 bekæmpere. ||
 | 266 | You must select the animal that caused the occurrence | Du skal vælge det dyr der forårsagede anmeldelsen ||
 | 267 | You have to answer yes or no to whether extermination was carried out. | Du skal sætte ja eller nej til om bekæmpelse er foretaget. ||
-| 268 | You have to specify at least one way in which rats were observed | Du skal specificere mindst en måde hvorpå rotter blev observeret. ||
-| 269 | You must specify whether rats were seen indoors or outdoors | Du skal specificere om rotter blev set indendørs eller udendørs ||
-| 270 | You must specify at least one reason for the occurrence of rats | Du skal specificere mindst en årsag til at der har været rotteforekomst ||
+| 268 | You have to specify at least one way in which rats or mice were observed | Du skal specificere mindst en måde hvorpå rotter eller mus blev observeret ||
+| 269 | You must specify whether rats or mice were seen indoors or outdoors | Du skal specificere om rotter eller mus blev set indendørs eller udendørs ||
+| 270 | You must specify at least one reason for the occurrence of rats or mice | Du skal specificere mindst en årsag til at der har været rotte - eller museforekomst ||
 | 271 | You have to specify a reason for why extermination efforts were not performed | Du skal specificere en årsag til at der ikke blev udført bekæmpelse ||
 | 272 | You must specify at least one extermination method used on the rat occurrence | Du skal specificere mindst en bekæmpelsestype der er benyttet på anmeldelsen ||
 | 273 | You have to specify at least one used poison when having used poison as extermination method | Du skal specificere mindst en gift som blev udlagt når du har brugt gift som bekæmpelsesmetode ||
-| 274 | ou must specify whether a smoke test was carried out on the rat occurrence | Du skal specificere hvorvidt der er udført røgprøve på anmeldelsen ||
+| 274 | You must specify whether a smoke test was carried out on the rat occurrence | Du skal specificere hvorvidt der er udført røgprøve på anmeldelsen ||
 | 275 | You have to specify whether owner, tenant or their representative were informed about poison usage | Du skal sætte en værdi for hvorvidt ejer, lejer eller dennes repræsentant blev informeret om giftudlægning ||
 | 276 | You must specify a reason why no smoke test was carried out on the rat occurrence | Du skal tilføje en årsag til at der ikke blev udført røgprøve på anmeldelsen ||
 | 277 | Your company is registered as an R2 Exterminator and one of the reasons for no extermination efforts you are trying to submit can only be used by municipalities or R1 Exterminators. | Dit firma er registreret som R2 bekæmper og en af de årsager du forsøger at sætte må kun bruges af myndigheder eller R1 bekæmpere. ||
 | 278 | Poison Date At Later Than Completed Date | Giftdato på senere end afslutningsdato dato ||
 | 279 | You are trying to update a rat occurrence that does not belong to your company {0}. | Du forsøger at opdatere en rotteanmeldelser der ikke tilhører dit firma {0}. | {0} will replace by your company name|
 | 280 | You are trying to delete a rat occurrence that does not belong to your company {0}. | Du forsøger at slette en rotteanmeldelser der ikke tilhører dit firma {0}. | {0} will replace by your company name|
+| 281 | When extermination was performed you should not send in a reason for why it was not performed | Når bekæmpelse er foretaget så skal du ikke indsende en årsag til at det ikke blev foretaget ||
 | 350 | Document was not found | Dokumentet blev ikke fundet ||
 | 351 | Document content is empty | Dokumentets indhold er tomt ||
+| 352 | You must define date for returned poison | Du skal definere dato for returneret gift ||
+| 353 | Duplicate values exist for property {0} | Der findes duplikerede værdier for egenskaben {0} | {0} will replace by metadata name|
+| 354 | Fvst mail could not be found | Fvst mail kunne ikke findes i databasen ||
 
 #### 4. Extermination Company Enforcement, Extermination Company Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 400 | Private extermination could not be found | Privat bekæmpelse kunne ikke findes i databasen ||
 | 401 | The following required fields are missing in your Extermination Company Injunction: {0} | Der mangler følgende påkrævede felter i dit bekæmpelsesfirma påbud: {0} | {0} will replace by required field name|
 | 500 | The Extermination Company you specified does not exist in our database | Dit angivne bekæmpelsesfirma findes ikke i vores database ||
@@ -140,8 +145,8 @@
 | 513 | It is must be R1 | Det skal være R1 ||
 
 #### 5. Authority, Property, Population Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 600 | Authority cannot be found | Kommunen ikke fundet ||
 | 601 | Authority cannot be found in the database which has the Municipality Code from DAWA | Myndigheden kunne ikke findes i databasen med den kommunekode der blev modtaget fra DAWA ||
 | 602 | PropertyType2 is invalid | Ejendomstypen er ikke gyldig ||
@@ -150,8 +155,8 @@
 | 605 | Population is invalid | Befolkningen er ugyldig ||
 
 #### 6. Security Scheme Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 700 | Security Scheme not found | Sikringsordningen kunne ikke findes ||
 | 701 | You cannot create a duplicate Security Scheme. Security Schemes with the same address must have different start dates and Extermination Companies. | Du kan ikke oprette en duplikeret sikringsordning. Sikringsordninger med samme adresse skal have forskellig startdato og bekæmpelsesfirma. ||
 | 702 | Security Scheme is missing property information | Sikringsordningen mangler ejendom ||
@@ -164,10 +169,13 @@
 | 709 | Mass updating of security schemes can only be done by Extermination Companies. | Masseopdatering af sikringsordninger kan kun gøres af bekæmpelsesfirmaer. ||
 | 710 | Expiry date is earlier than start date for one or more of the Security Schemes that you are trying to update. | Ophørsdatoen er tidligere end startdato for en eller flere af de sikringsordninger du forsøger at opdatere. ||
 | 711 | Latest property inspection date must not be in the future. | Seneste bygningsgennemgang udført dato må ikke være i fremtiden. ||
+| 712 | You are trying to create a document of security scheme that does not belong to your company {0} | Du forsøger at oprette et dokument om sikringsordninger der ikke tilhører dit firma {0} | {0} will replace by your company name |
+| 713 | Only accept pdf, doc, docx | Accepter kun pdf, doc, docx ||
 
-#### 8. Yearly Submission Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+#### 7. Yearly Submission Errors
+*Note: Codes 817-846 correspond to field labels in the system, not traditional error messages.*
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 800 | You can no longer delete this Rat Occurrence as it belongs to a Yearly Submission for the municipality that has already been submitted or approved. | Du kan ikke længere slette denne rotteanmeldelse da den tilhører et indberetningsår for kommunen som allerede er indleveret eller godkendt. ||
 | 801 | The ID you specified for the Yearly Submission does not exist and it can therefore not be updated. | Det ID der indsendes for indberetningen findes ikke og indberetningen kan derfor ikke opdateres. ||
 | 802 | You can only approve Yearly Submissions if the status is 'Submitted'. | Du kan kun godkende indberetninger hvis status er "Indberettet". ||
@@ -216,28 +224,29 @@
 | 845 | Injunction - Security Scheme | Påbud - sikringsordning ||
 | 846 | Injunction - Extermination | Påbud - bekæmpelse ||
 | 847 | Municipality can not update status approve | Kommunen kan ikke opdatere status godkende ||
+| 848 | The required fields are missing in your Yearly Submission | Der mangler påkrævede felter i din indberetning ||
 
-#### 9. Api Credentials, Supervision, Notifications, Notification Subscriptions  Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+#### 8. Api Credentials, Supervision, Notifications, Notification Subscriptions Errors
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 1000 | Api credential not found | Api credential kunne ikke findes ||
 | 1001 | Api credential name already existed | Api credential navnet findes allerede ||
 | 1050 | Supervision could not be found | Tilysn kunne ikke findes i databasen ||
 | 1051 | You can no longer update this Visit to a Regulated Property as it belongs to a Yearly Submission for the municipality which has already been submitted or approved. | Du kan ikke længere opdatere denne kampagne da den tilhører et indberetningsår for kommunen som allerede er indleveret eller godkendt. ||
 | 1052 | Missing visit date | Manglende besøgsdato ||
-| 1300 | Notification could not be found | Notifikation kunne ikke være ||
+| 1300 | Notification could not be found | Notifikation kunne ikke findes || *(Corrected DK based on ResX)*
 | 1350 | Report type could not be found | Rapporttype kunne ikke findes ||
 | 1400 | You need to fill in the email for one or more recipients. | Du mangler at udfylde email for en eller flere modtagere. ||
 | 1401 | You must choose at least one type of notification message that each email subscribes to. | Du skal vælge en mindst type notifikationsbesked som hver email abonnerer på. ||
 | 1402 | The email has already been used before as a recipient and cannot be used again. | The email has already been used before as a recipient and cannot be used again. ||
 
 #### 9. Property Errors
-| Error Code | English | Danish | Description | 
-| -| -| -| -|
+| Error Code | English | Danish | Description |
+|---|---|---|---|
 | 1500 | This address could not be recognized. Check that you have given us the correct information and try again. | Denne adresse kunne ikke genkendes. Tjek at du har givet os de korrekte oplysninger og prøv igen. ||
 | 1501 | Street name is not correct | Vejnavnet er ikke korrekt ||
 | 1502 | Street code is not correct | Vejkoden er ikke korrekt ||
-| 1503 | The following required fields are missing from your property: {0} | Der mangler følgende påkrævede felter i din ejendom: {0} | {0} will replace by field name which missing|
+| 1503 | The following required fields are missing from your property: {0} | Der mangler følgende påkrævede felter i din ejendom: {0} | {0} will replace by field name which missing|
 | 1504 | Property type must be in this list ({0}) | Ejendomstype skal være i denne liste ({0}) | {0} will replace by list valid of property type|
 | 1505 | Enrich Ejendom.Afloebsforhold from https://sg.bbr.dk/External/DAFGateway/ejendomsrelation error: {0} | Berige Ejendom.Afloebsforhold frahttps://sg.bbr.dk/External/DAFGateway/ejendomsrelation error: {0} | {0} will replace by error from bbr service|
 | 1506 | Property NotFound Data From https://sg.bbr.dk/External/DAFGateway/ejendomsrelation | Property NotFound Data From https://sg.bbr.dk/External/DAFGateway/ejendomsrelation DK ||
