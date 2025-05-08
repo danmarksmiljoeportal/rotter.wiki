@@ -25,6 +25,7 @@ Pre-trigger action: N/A<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user
+> 2) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
@@ -41,6 +42,7 @@ Trigger algorithm:
 > RatOccurrence is updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The completedate of rat occurrence is updated from NULL to having a value
+> 3) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
@@ -121,7 +123,8 @@ Trigger algorithm:<br>
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) it has at least one related RotteanmeldelseGiftAnvendelse object AND
 > 3) All the RotteanmeldelseGiftAnvendelse object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
-> 4) **A messageType=6 notification does not already exist for the Rat Occurrence** 
+> 4) A messageType=6 notification does not already exist for the Rat Occurrence AND
+> 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
@@ -137,7 +140,8 @@ Pre-trigger action: Delete any non-executed notification of this message type be
 Trigger algorithm: 
 > RatOccurrence is updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
-> 2) The array of Poison Types on the Rat Occurrence before and after update is different
+> 2) The array of Poison Types on the Rat Occurrence before and after update is different AND
+> 3) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
@@ -153,7 +157,8 @@ Pre-trigger action: Delete any non-executed notification of this message type be
 Trigger algorithm: 
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
-> 2) That Rat Occurrence have RotteanmeldelseGiftAnvendelse with amount greater than 100 kg
+> 2) That Rat Occurrence have RotteanmeldelseGiftAnvendelse with amount greater than 100 kg AND
+> 3) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
@@ -199,7 +204,8 @@ Trigger algorithm:
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) At least one reason AND
 > 3) the reason value is in the list `('Brud på privat stikledning', 'Defekt vakuumventil', 'Usikret faldstammeudluftning', 'Defekt tagnedløb', 'Defekt samlebrønd', 'Defekt tagbrønd', 'Usikret gulvafløb', 'Defekt vandlås/manglende vandlås', 'Defekte ledninger under eller i bygninger og beboelse', 'Defekt offentlig ledning (kommunal/forsyning)', 'Defekt offentlig samlebrønd (kommunal/forsyning)')` AND
-> 4) **A messageType=11 notification does not exist already for the rat occurrence  (Not implement yet, create duplication notification when create or update RO)** 
+> 4) A messageType=11 notification does not exist already for the rat occurrence AND
+> 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
