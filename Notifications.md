@@ -23,9 +23,10 @@ MessageType=0<br>
 Description: When R1 or R2 creates a new Rat Occurrence on a property that belongs to the municipality<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
-> RatOccurrence is created WHERE
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user
 > 2) Animal = 'Rat'
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -39,10 +40,11 @@ MessageType=1<br>
 Description: When Rat Occurrence that belongs to the municipality is completed.<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
-> RatOccurrence is updated WHERE
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
-> 2) The completedate of rat occurrence is updated from NULL to having a value
-> 3) Animal = 'Rat'
+> 2) The completedate of rat occurrence is updated from NULL to having a value AND
+> 3) Animal = 'Rat' AND
+> 4) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -54,11 +56,12 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notification type: The extermination company is informed of Rat Occurrences that have not been completed within 35 days**<br>
 MessageType=2<br>
 Description: When a Rat Occurrence where CreatedByUser is R1 or R2 user has not been completed within 35 days.<br>
-Pre-trigger action: has a CompletedDate THEN delete notification<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
-> RatOccurrence is created WHERE
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: In 35 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -72,9 +75,10 @@ MessageType=3<br>
 Description: When a Rat Occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
-> RatOccurrence is created WHERE
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: In 35 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -88,9 +92,10 @@ MessageType=4<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
-> RatOccurrence is created WHERE
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: In 50 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -104,8 +109,10 @@ MessageType=5<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
 Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
+> RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence
 
 Execution date: In 50 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -123,8 +130,8 @@ Trigger algorithm:<br>
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) it has at least one related RotteanmeldelseGiftAnvendelse object AND
 > 3) All the RotteanmeldelseGiftAnvendelse object related with lowest Date have Styrke NOT IN (0,3) (_i.e "Andet" or "Svag_) AND
-> 4) A messageType=6 notification does not already exist for the Rat Occurrence AND
-> 5) Animal = 'Rat' 
+> 4) Non-existed executed notification of this message type belonging to same Rat Occurrence AND
+> 5) Animal = 'Rat'
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted<br>
@@ -144,7 +151,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har skiftet gifttype<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -204,7 +211,7 @@ Trigger algorithm:
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) At least one reason AND
 > 3) the reason value is in the list `('Brud på privat stikledning', 'Defekt vakuumventil', 'Usikret faldstammeudluftning', 'Defekt tagnedløb', 'Defekt samlebrønd', 'Defekt tagbrønd', 'Usikret gulvafløb', 'Defekt vandlås/manglende vandlås', 'Defekte ledninger under eller i bygninger og beboelse', 'Defekt offentlig ledning (kommunal/forsyning)', 'Defekt offentlig samlebrønd (kommunal/forsyning)')` AND
-> 4) A messageType=11 notification does not exist already for the rat occurrence AND
+> 4) Non-existed executed notification of this message type belonging to same Rat Occurrence AND
 > 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
@@ -255,7 +262,7 @@ Trigger algorithm:
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) Has PropertyType = `fødevarevirksomhed` AND
 > 3) `IsSmiley = false` AND 
-> 4) A messageType=14 notification does not exist already for the Rat Occurrence AND
+> 4) Non-existed executed notification of this message type belonging to same Rat Occurrence AND
 > 5) Animal = 'Rat'
 
 Execution date: Current date<br>
@@ -273,7 +280,7 @@ Trigger algorithm:
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) where the address is on the smiley scheme AND 
-> 3) A messageType=15 notification does not exist already for the rat occurrence AND
+> 3) Non-existed executed notification of this message type belonging to same Rat Occurrence AND
 > 4) Animal = 'Rat'
 
 Execution date: Current date<br>
