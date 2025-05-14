@@ -21,7 +21,7 @@ Sometimes, we will remove any non-executed notifications (ExecutedDate=NULL) bef
 **Notification type: The municipality is informed of a new Rat Occurrence**<br>
 MessageType=0<br>
 Description: When R1 or R2 creates a new Rat Occurrence on a property that belongs to the municipality<br>
-Pre-trigger action: Animal <> 'Rat' THEN delete notification<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user
@@ -70,7 +70,7 @@ Send to: R1 or R2 that created the Rat Occurrence<br>
 **Notification type: The municipality is informed of Rat Occurrences that have not been completed within 35 days**<br>
 MessageType=3<br>
 Description: When a Rat Occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
-Pre-trigger action: has a CompletedDate THEN delete notification<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
@@ -86,7 +86,7 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notification type: The extermination company is informed of Rat Occurrences that have not been completed within 50 days**<br>
 MessageType=4<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
-Pre-trigger action: has a CompletedDate THEN delete notification<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
@@ -102,7 +102,7 @@ Send to: R1 or R2 that created the Rat Occurrence<br>
 **Notification type: The municipality is informed of Rat Occurrences that have not been completed within 50 days**<br>
 MessageType=5<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
-Pre-trigger action: has a CompletedDate THEN delete notification<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
