@@ -28,7 +28,7 @@ Trigger algorithm:
 > 2) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -45,7 +45,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har afsluttet en rotteanmeldelse.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -127,7 +127,7 @@ Trigger algorithm:<br>
 > 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) ikke startet med en svag gift<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -144,7 +144,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har skiftet gifttype<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -161,7 +161,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere gift end anbefalet<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -208,7 +208,7 @@ Trigger algorithm:
 > 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Bekæmper fra {firma} har noteret at årsagen til anmeldelsen er: {årsag}<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -259,7 +259,7 @@ Trigger algorithm:
 > 5) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -277,6 +277,6 @@ Trigger algorithm:
 > 4) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
 Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk.<br>
 Send to: Municipality of the Rat Occurrence<br>
