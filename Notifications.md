@@ -21,14 +21,14 @@ Sometimes, we will remove any non-executed notifications (ExecutedDate=NULL) bef
 **Notification type: The municipality is informed of a new Rat Occurrence**<br>
 MessageType=0<br>
 Description: When R1 or R2 creates a new Rat Occurrence on a property that belongs to the municipality<br>
-Pre-trigger action: N/A<br>
+Pre-trigger action: Animal <> 'Rat' THEN delete notification<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user
 > 2) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har oprettet en ny rotteanmeldelse.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -37,7 +37,7 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notification type: The municipality is informed of completed Rat Occurrence**<br>
 MessageType=1<br>
 Description: When Rat Occurrence that belongs to the municipality is completed.<br>
-Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence.<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm: 
 > RatOccurrence is updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
@@ -45,7 +45,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har afsluttet en rotteanmeldelse.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -54,14 +54,14 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notification type: The extermination company is informed of Rat Occurrences that have not been completed within 35 days**<br>
 MessageType=2<br>
 Description: When a Rat Occurrence where CreatedByUser is R1 or R2 user has not been completed within 35 days.<br>
-Pre-trigger action: N/A<br>
+Pre-trigger action: has a CompletedDate THEN delete notification<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 35 days<br>
-Cancel check: IF Rat Occurrence is deleted OR has a CompletedDate THEN **delete notification**<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
 Send to: R1 or R2 that created the Rat Occurrence<br>
 
@@ -70,14 +70,14 @@ Send to: R1 or R2 that created the Rat Occurrence<br>
 **Notification type: The municipality is informed of Rat Occurrences that have not been completed within 35 days**<br>
 MessageType=3<br>
 Description: When a Rat Occurrence belonging to R1 or R2 user has not yet been completed within 35 days.<br>
-Pre-trigger action: N/A<br>
+Pre-trigger action: has a CompletedDate THEN delete notification<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 35 days<br>
-Cancel check: IF Rat Occurrence is deleted OR has a CompletedDate THEN **delete notification**<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 35 dage.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -86,14 +86,14 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notification type: The extermination company is informed of Rat Occurrences that have not been completed within 50 days**<br>
 MessageType=4<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
-Pre-trigger action: N/A<br>
+Pre-trigger action: has a CompletedDate THEN delete notification<br>
 Trigger algorithm: 
 > RatOccurrence is created WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 50 days<br>
-Cancel check: IF Rat Occurrence is deleted OR has a CompletedDate THEN **delete notification**<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 50 dage siden anmeldelse<br>
 Send to: R1 or R2 that created the Rat Occurrence<br>
 
@@ -102,13 +102,13 @@ Send to: R1 or R2 that created the Rat Occurrence<br>
 **Notification type: The municipality is informed of Rat Occurrences that have not been completed within 50 days**<br>
 MessageType=5<br>
 Description: When a rat occurrence belonging to R1 or R2 user has not yet been completed within 50 days.<br>
-Pre-trigger action: N/A<br>
+Pre-trigger action: has a CompletedDate THEN delete notification<br>
 Trigger algorithm: 
 > 1) CreatedByUser is an R1 or R2 user AND
 > 2) The CompletedDate of Rat Occurrence is NULL
 
 Execution date: In 50 days<br>
-Cancel check: IF Rat Occurrence is deleted OR has a CompletedDate THEN **delete notification**<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har ikke afsluttet rotteanmeldelse indenfor 50 dage<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -117,7 +117,7 @@ Send to: Municipality of the Rat Occurrence<br>
 **Notifikationstype: Rat Occurrences was started with a poison where strength is neither "weak" nor "other"**<br>
 MessageType=6<br>
 Description: When a Rat Occurrence of an R1 or R2 user was not started with a Poison where Poison Strength is "weak" or "other".<br>
-Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence.<br>
+Pre-trigger action: Delete any non-executed notification of this message type belonging to same Rat Occurrence<br>
 Trigger algorithm:<br>
 > RatOccurrence is created/updated WHERE
 > 1) CreatedByUser is an R1 or R2 user AND
@@ -127,7 +127,7 @@ Trigger algorithm:<br>
 > 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) ikke startet med en svag gift<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -161,7 +161,7 @@ Trigger algorithm:
 > 3) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} (CVR: {firma Cvr}) har brugt mere gift end anbefalet<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -208,7 +208,7 @@ Trigger algorithm:
 > 5) Animal = 'Rat' 
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Bekæmper fra {firma} har noteret at årsagen til anmeldelsen er: {årsag}<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -224,7 +224,7 @@ Trigger algorithm:
 > 2. Remove notification duplicates (in case user has changed reminderDays and thereby created duplicates)
 
 Execution date: One per future follow up date (by date) - reminderDays<br>
-Cancel check: IF Rat Occurrence is deleted **OR completedDate is not NULL** THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
 Send to: R1 or R2 that created the Rat Occurrence<br>
 
@@ -259,7 +259,7 @@ Trigger algorithm:
 > 5) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
@@ -277,6 +277,6 @@ Trigger algorithm:
 > 4) Animal = 'Rat'
 
 Execution date: Current date<br>
-Cancel check: IF Rat Occurrence is deleted or Animal <> 'Rat' THEN delete notification<br>
+Cancel check: IF Rat Occurrence is deleted<br>
 Message: Der er registreret en anmeldelse på adressen {adresse} hvor der også er registreret en virksomhed omfattet af smileyordningen. Du kan undersøge nærmere på www.findsmiley.dk.<br>
 Send to: Municipality of the Rat Occurrence<br>
