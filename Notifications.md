@@ -66,7 +66,9 @@ Trigger algorithm:
 Execution date: In 35 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
-Send to: R1 or R2 that created the Rat Occurrence<br>
+Send to: 
+> If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
+> If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)<br>
 
 ---
 
@@ -100,7 +102,9 @@ Trigger algorithm:
 Execution date: In 50 days<br>
 Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 50 dage siden anmeldelse<br>
-Send to: R1 or R2 that created the Rat Occurrence<br>
+Send to: 
+> If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
+> If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)<br>
 
 ---
 
@@ -233,7 +237,9 @@ Trigger algorithm:
 Execution date: One per future follow up date (by date) - reminderDays<br>
 Cancel check: IF Rat Occurrence is deleted<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
-Send to: R1 or R2 that created the Rat Occurrence<br>
+Send to: 
+> If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
+> If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)<br>
 
 ---
 
