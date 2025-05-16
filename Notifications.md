@@ -68,7 +68,7 @@ Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 35 dage siden anmeldelse<br>
 Send to: 
 > 1) If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
-> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)
+> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF) then send to this one.
 <br>
 
 ---
@@ -105,7 +105,7 @@ Cancel check: IF Rat Occurrence is deleted<br>
 Message: Påmindelse om at rotteanmeldelsen på adressen {adresse} skal afsluttes hurtigst muligt og der er nu allerede gået 50 dage siden anmeldelse<br>
 Send to: 
 > 1) If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
-> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)
+> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF) then send to this one.
 <br>
 
 ---
@@ -241,7 +241,7 @@ Cancel check: IF Rat Occurrence is deleted<br>
 Message: Husk du skal lave opfølgende bekæmpelse på rotteanmeldelse den {opfølgningsdato} på adressen {adresse}<br>
 Send to: 
 > 1) If RatOccurrence has one or more Rotteanmeldelse_BekaemperNotificationEmails, then send to these.
-> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF)
+> 2) If RatOccurrence does not have any Rotteanmeldelse_BekaemperNotificationEmails, BUT it has values for BF_notificationEmails (not sure what this table is called, but the one storing the array of emails who will all be informed on the BF) then send to this one.
 <br>
 
 ---
