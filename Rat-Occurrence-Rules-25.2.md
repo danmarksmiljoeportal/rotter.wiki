@@ -266,33 +266,12 @@ When user sets a Rat Occurrence as complete, we will do some final checks that a
   - noSmokeTestReason must have a value
   - ELSE throw error message: DK: 'Du skal tilføje en årsag til at der ikke blev udført røgprøve på anmeldelsen' EN: 'You must specify a reason why no smoke test was carried out on the rat occurrence'
 
-## Poison Rules
-
-### Editing Used and Returned Poison Registrations
-Users can specify not only the amount of poison that was used (brought out) to combat the Rat occurrence, but also how much of this poison was brought back again after completion.
-
-When logged in user is user type R1 Extermination Company OR R2 Exterminator, then the User cannot change already submitted Poison Usage or Return records. To correct discrepancies, you must add additional used or returned poison records to adjust the total value. 
-
-Technical explanation:
-- {poisonUseds} and {poisonReturneds} objects that were saved for a Rat Occurrence earlier, must still exist in the updated Rat Occurrence. I.e. you are not allowed to edit or delete {poisonUseds} and {poisonReturneds} objects when updating. If you want to change total net values used, you will need to add adjustments using additional {poisonUseds} and {poisonReturneds} objects.
-- the way the code tests this is to compared the existing {poisonUseds} and {poisonReturneds} objects on the database with the {poisonUseds} and {poisonReturneds} objects on the Update Rat Occurrence request. If the former records do not all exist in the latter objects, then an error message will be returned. 
-
-### Date Required for Returned Poison
-With the newest version of the system, the Returned Poison record will require values specified for all attributes of the returnedPoisons objects including date (which was not required for earlier versions):
-- The amount, poison and poisonType attributes will all be required.
-- The date will also be required IF the reported date (Anmeldelsesdato) is >'July 1, 2024'
-
-### Final Calculation of Returned Poison Required
-In order to ensure, that a final tally is carried out of poison used as compared to poison returned on a Rat Occurrence record, poison returned records will be required for all poison / poison type combinations, which until the completion date has a net usage of above 0 kilogram. This rule will be applied to the methods for create and update Rat Occurrence records. The rule specifies that:
-
-WHEN
-- A Rat Occurrence's completedDate is NOT NULL and notifiedDate (anmeldelsesdato) is equal to or larger than July 1, 2024.
-THEN
-- The rule requires that there must exist poisonReturneds objects for any combination of poison and poisonType used (poisonUseds) on the Rat Occurrence.
-WHERE:
-- the poisonUseds.Date = completedDate AND
-- the net poison used* on the Rat Occurrence for the poison and poisonType is more than 0 kilogram (* net poison used is calculated as all the used poison/poisonType minus all the returned poison/poisonType on the Rat Occurrence) AND
-- the amount registered must be equal to or above 0 kilogram* (*I.e. if there is no final change for returned poison, you must still register a poisonReturneds record for the poison/poisonType where amount=0)
-
-ELSE
-- You will not be allowed to register the Rat Occurrence record and get error message "You have to make a final registration of returned poison on the date of completion for any combination of poison/poisontype that you have used on the Rat Occurrence even if that value is 0. You are missing final returned poison registrations for the following poison/poisontypes: {poison_1/poisontype_1}, {poison_2/poisontype_2}, ..., {poison_n/poisontype_n}."
+## BFEmails Rule
+### Setup on Creation
+When creating a new Rat Occurrence, users can set a `BFEmails` to receive notifications.
+Conditions:
+- The extermination is performed by an **R1 Extermination Company** or an **R2 Exterminator**.
+- `BFEmails` can **only be set during creation** of the Rat Occurrence.
+### Not Editable on Update
+- Once set, `BFEmails` **cannot be changed** using the update Rat Occurrence API.
+- To change the email later, use a **separate API** dedicated to managing notification emails.
