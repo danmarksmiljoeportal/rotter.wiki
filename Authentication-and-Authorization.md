@@ -48,4 +48,3 @@ Some claims are required and some are optional in the token user gets access wit
 |-|-|
 |urn:oid/0.9.2342.19200300.100.1.3| This claim contains the email of user|
 |http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname| Name of user when user is logged in by MitID|
-|urn:oid/2.5.4.3| Used to detect users who are logged in by MitID |
