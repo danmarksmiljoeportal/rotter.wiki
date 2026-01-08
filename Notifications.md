@@ -277,7 +277,7 @@ Trigger algorithm:
 
 Execution date: Current date<br>
 Cancel check: IF Rat Occurrence is deleted<br>
-Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Kommunen skal underrette fødevarestyrelsen herom.<br>
+Message: Der er på adressen {adresse} ikke registreret en fødevarevirksomhed omfattet af smileyordning, men bekæmperen vurderer, at det er en fødevarevirksomhed. Danmarks Miljøportal har underrettet Fødevarestyrelsen herom via mailnotifikation.<br>
 Send to: Municipality of the Rat Occurrence<br>
 
 ---
