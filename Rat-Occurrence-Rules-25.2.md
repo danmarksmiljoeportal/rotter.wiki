@@ -184,6 +184,14 @@ The exterminationPerformedBy attribute is required and vital in order to validat
     - ExterminationCompany must have value and exist in database, AND
         - WHEN value = `Privat bekæmpelse (R1-autorisation)` or value = `Kommunal bekæmpelse - bekæmpelsesfirma` THEN exterminationCompany must be R1
         - WHEN value = `Privat bekæmpelse (R2-autorisation)` THEN exterminationCompany must be R2
+
+### Poison Usage Requires an Extermination Method
+- When poisonUseds has at least one item THEN
+  - exterminationMethods must have at least one item selected
+  - ELSE throw error message: DK: 'Du skal specificere mindst en bekæmpelsestype
+    når der er brugt gift' EN: 'You must specify at least one extermination
+    method when poison is used'
+
 ### Date 
 ##### NotifiedDate
 When completedDate<>null THEN notifiedDate must be earlier or same as completedDate or an error will be thrown.
